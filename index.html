@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --night:#0d1b2a;
@@ -297,6 +297,80 @@ h1 span:hover{animation:bob .6s ease}
 .letter .close:active{transform:translateY(4px);box-shadow:0 2px 0 #0b2e23}
 .letter .x{position:absolute;top:10px;right:14px;border:0;background:none;font-size:1.6rem;color:#a07a55;cursor:pointer;line-height:1}
 
+/* ---------- ziua 1: bilet de îmbarcare ---------- */
+.ticket{
+  --tk:#e8892b;--tk-2:#c96a14;--navy:#1d2a44;--paper:#fdf6e8;
+  position:relative;width:min(400px,100%);max-height:92vh;overflow:auto;
+  background:var(--paper);color:var(--navy);border-radius:20px;text-align:left;
+  box-shadow:0 30px 80px rgba(0,0,0,.6);
+  transform:translateY(90px) scale(.92);opacity:0;
+  transition:transform .8s cubic-bezier(.2,1.3,.4,1), opacity .5s;
+  scrollbar-width:none;
+}
+.ticket::-webkit-scrollbar{display:none}
+.modal.show .ticket{transform:none;opacity:1}
+.ticket .x{position:absolute;top:8px;right:12px;border:0;background:none;font-size:1.6rem;color:#fff;cursor:pointer;line-height:1;z-index:3}
+.t-head{
+  background:linear-gradient(135deg,var(--tk),var(--tk-2));color:#fff;padding:18px 22px 16px;border-radius:20px 20px 0 0;
+  position:relative;overflow:hidden;
+}
+.t-head::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% -20%,rgba(255,255,255,.35),transparent 55%);pointer-events:none}
+.t-brand{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;opacity:.95}
+.t-flight{font-style:italic;font-size:1.05rem;margin-top:2px}
+.t-route{display:flex;align-items:center;gap:10px;margin-top:12px}
+.t-route div:not(.t-path){text-align:center;line-height:1}
+.t-route b{display:block;font-size:2.4rem;font-weight:600;letter-spacing:.02em}
+.t-route small{font-size:.75rem;letter-spacing:.3em}
+.t-path{flex:1;position:relative;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.85) 0 6px,transparent 6px 12px)}
+.t-path .plane{position:absolute;top:50%;left:0;transform:translate(-50%,-55%);font-size:1.3rem;animation:fly 3.2s ease-in-out infinite alternate}
+@keyframes fly{from{left:8%}to{left:92%}}
+.t-body{padding:18px 20px 14px}
+.t-top{display:flex;gap:16px;align-items:flex-start}
+.t-photo{position:relative;flex:0 0 42%;margin:4px 0 0}
+.t-photo img{
+  display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 40%;border-radius:6px;
+  border:5px solid #fff;box-shadow:0 8px 18px rgba(29,42,68,.25);transform:rotate(-3deg);
+}
+.stamp{
+  position:absolute;right:-12px;bottom:-10px;width:64px;height:64px;border-radius:50%;
+  display:grid;place-items:center;text-align:center;line-height:1.05;
+  font-size:.6rem;font-weight:600;letter-spacing:.12em;color:#b7372f;
+  border:2px solid #b7372f;outline:1px dashed #b7372f;outline-offset:-6px;
+  background:rgba(253,246,232,.72);transform:rotate(-16deg);
+  opacity:0;animation:stamp .45s 1s cubic-bezier(.3,1.8,.5,1) forwards;
+}
+@keyframes stamp{from{opacity:0;transform:rotate(-16deg) scale(2.2)}to{opacity:.92;transform:rotate(-16deg) scale(1)}}
+.t-fields{flex:1;display:flex;flex-direction:column;gap:12px;padding-top:2px}
+.f label,.t-note label,.stub label{display:block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#8a7a5e;margin-bottom:2px}
+.f span{display:block;font-weight:600;font-size:1.02rem;line-height:1.25}
+.f-row{display:flex;gap:14px}
+.f.wide{margin-top:14px}
+.f.wide span{font-weight:400;font-size:.98rem}
+.perf{position:relative;height:0;border-top:2px dashed #d8c6a3;margin:6px 20px}
+.perf::before,.perf::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:#141b26}
+.perf::before{left:-33px}.perf::after{right:-33px}
+.t-note{padding:16px 22px 14px}
+.t-note p{font-family:"Caveat",cursive;font-size:1.42rem;line-height:1.3;white-space:pre-line}
+.stub{padding:16px 22px 18px;transition:transform .9s cubic-bezier(.2,1.2,.3,1), box-shadow .6s;transform-origin:0 0;background:var(--paper);border-radius:0 0 20px 20px}
+.stub p{font-size:1rem;line-height:1.4;margin-bottom:12px}
+.stub p b{color:var(--tk-2)}
+.barcode{height:42px;border-radius:2px;
+  background:repeating-linear-gradient(90deg,var(--navy) 0 2px,transparent 2px 4px,var(--navy) 4px 7px,transparent 7px 9px,var(--navy) 9px 10px,transparent 10px 14px,var(--navy) 14px 17px,transparent 17px 19px)}
+.code{font-size:.7rem;letter-spacing:.35em;text-align:center;margin-top:4px;color:#8a7a5e}
+.stub.torn{transform:translateY(22px) rotate(-3deg);box-shadow:0 14px 30px rgba(0,0,0,.35);border-radius:14px}
+.stub.torn .barcode{opacity:.35}
+.stub .got{display:none;font-family:"Caveat",cursive;font-size:1.5rem;color:var(--tk-2);text-align:center;margin-top:6px}
+.stub.torn .got{display:block}
+.tear-wrap{padding:6px 20px 22px;text-align:center}
+.tear{
+  border:0;cursor:pointer;font:inherit;font-weight:600;background:var(--tk);color:#fff;padding:.75em 1.6em;border-radius:99px;
+  box-shadow:0 6px 0 var(--tk-2),0 10px 18px rgba(0,0,0,.2);transition:transform .15s,box-shadow .15s;
+}
+.tear:active{transform:translateY(4px);box-shadow:0 2px 0 var(--tk-2)}
+.tear[disabled]{background:#5d8a6f;box-shadow:0 6px 0 #3e6450;cursor:default}
+.ticket.has-torn .tear-wrap{padding-top:34px}
+@media (max-width:350px){.t-top{flex-direction:column}.t-photo{flex-basis:auto;width:60%;margin:0 auto 8px}}
+
 /* ---------- toast ---------- */
 .toast{
   position:fixed;left:50%;bottom:28px;z-index:70;transform:translate(-50%,30px);opacity:0;
@@ -365,6 +439,56 @@ footer span{color:var(--red)}
     <blockquote id="mQuote"></blockquote>
     <div class="sign" id="mSign">cu toată dragostea ♥</div>
     <button class="close" id="mClose">Păstrez în inimă ✨</button>
+  </div>
+</div>
+
+<div class="modal" id="tModal" role="dialog" aria-modal="true" aria-label="Ziua 1: bilet de îmbarcare">
+  <div class="ticket" id="ticket">
+    <button class="x" id="tX" aria-label="Închide">×</button>
+    <div class="t-head">
+      <div class="t-brand">🎫 Bilet de îmbarcare</div>
+      <div class="t-flight">Zborul Decembrie</div>
+      <div class="t-route">
+        <div><b>01</b><small>DEC</small></div>
+        <div class="t-path"><span class="plane">✈️</span></div>
+        <div><b>24</b><small>DEC</small></div>
+      </div>
+    </div>
+    <div class="t-body">
+      <div class="t-top">
+        <figure class="t-photo"><img src="img/ziua1.jpg" alt="Diuța"><span class="stamp">PASAGER<br>VIP</span></figure>
+        <div class="t-fields">
+          <div class="f"><label>Pasager</label><span>Diuța Puța</span></div>
+          <div class="f"><label>Destinație</label><span>24 decembrie</span></div>
+          <div class="f-row">
+            <div class="f"><label>Poarta</label><span>1</span></div>
+            <div class="f"><label>Loc</label><span>lângă mine</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="f wide"><label>Escale</label><span>24 de surprize, câte una pe zi</span></div>
+      <div class="f wide"><label>Bagaj permis</label><span>o poșetuță mică și o glugă de babă</span></div>
+    </div>
+    <div class="perf"></div>
+    <div class="t-note">
+      <label>Notă de la căpitan</label>
+      <p>Neata, bebedos!
+
+E prima zi din calendar și încerc să fac ceva cât mai drăguț pentru diuța. Vei avea 24 de zile cu chestii drăguțe și surprize, și sper să-i placă la bebeu, că e mic și oricum nu știe prea multe.
+
+Am pus tot suflețelul în asta și sper să fie primit cu bine.
+
+Te iubesc tare, tare și îți doresc un advent calendar drăguț!</p>
+    </div>
+    <div class="perf"></div>
+    <div class="stub" id="stub">
+      <label>🎟️ Voucher</label>
+      <p>Valabil pentru <b>un desert sau un vin fiert la Prego</b>, la alegerea ta.</p>
+      <div class="barcode"></div>
+      <div class="code">DIUTA · 0112 · PREGO</div>
+      <div class="got">E al tău!</div>
+    </div>
+    <div class="tear-wrap"><button class="tear" id="tear">Rupe talonul ✂️</button></div>
   </div>
 </div>
 
@@ -539,6 +663,7 @@ function onGift(d, el, e){
 const modal = document.getElementById("modal"), mQuote = document.getElementById("mQuote"), mSign = document.getElementById("mSign");
 let typer = null, fullText = "";
 function openLetter(d, type){
+  if (d === 1){ openTicket(); return; }
   document.getElementById("mDay").textContent = d===DAYS ? "Crăciun fericit!" : `Ziua ${d}`;
   const dt = unlockAt(d).toLocaleDateString("ro-RO",{weekday:"long", day:"numeric", month:"long"});
   document.getElementById("mDate").textContent = dt;
@@ -565,6 +690,31 @@ document.getElementById("mClose").addEventListener("click", e=>{ e.stopPropagati
 document.getElementById("mX").addEventListener("click", e=>{ e.stopPropagation(); finishType(); modal.classList.remove("show"); });
 modal.addEventListener("click", e=>{ if (e.target===modal){ finishType(); modal.classList.remove("show"); } });
 addEventListener("keydown", e=>{ if (e.key==="Escape" && modal.classList.contains("show")){ finishType(); modal.classList.remove("show"); } });
+
+/* ---------- ziua 1: biletul ---------- */
+const tModal = document.getElementById("tModal"), ticketEl = document.getElementById("ticket"),
+      stub = document.getElementById("stub"), tearBtn = document.getElementById("tear");
+function setTorn(on){
+  stub.classList.toggle("torn", on); ticketEl.classList.toggle("has-torn", on);
+  tearBtn.disabled = on; tearBtn.textContent = on ? "Talonul e la tine ✓" : "Rupe talonul ✂️";
+}
+function openTicket(){
+  setTorn(!!state.torn1);
+  ticketEl.scrollTop = 0;
+  tModal.classList.add("show");
+}
+function closeTicket(){ tModal.classList.remove("show"); }
+tearBtn.addEventListener("click", e=>{
+  e.stopPropagation();
+  if (state.torn1) return;
+  state.torn1 = Date.now(); save(); setTorn(true);
+  const r = stub.getBoundingClientRect();
+  confetti(r.left + r.width/2, r.top + r.height/2, 90);
+  burst(e.clientX, e.clientY, 16, ["♥","✦","✨"]);
+});
+document.getElementById("tX").addEventListener("click", e=>{ e.stopPropagation(); closeTicket(); });
+tModal.addEventListener("click", e=>{ if (e.target===tModal) closeTicket(); });
+addEventListener("keydown", e=>{ if (e.key==="Escape" && tModal.classList.contains("show")) closeTicket(); });
 
 /* ---------- toast ---------- */
 const toastEl = document.getElementById("toast"); let toastT;
@@ -623,7 +773,7 @@ function burst(x, y, n, glyphs){
   }
 }
 document.addEventListener("pointerdown", e=>{
-  if (e.target.closest(".gift, .letter, h1")) return;
+  if (e.target.closest(".gift, .letter, .ticket, h1")) return;
   burst(e.clientX, e.clientY, 9, ["❄","✦","❅","♥"]);
 });
 
