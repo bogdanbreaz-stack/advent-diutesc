@@ -371,40 +371,51 @@ h1 span:hover{animation:bob .6s ease}
 .ticket.has-torn .tear-wrap{padding-top:34px}
 @media (max-width:350px){.t-top{flex-direction:column}.t-photo{flex-basis:auto;width:60%;margin:0 auto 8px}}
 
-/* ---------- ziua 2: acrostih ---------- */
-.poem{
-  position:relative;width:min(440px,100%);max-height:92vh;overflow:auto;scrollbar-width:none;
-  background:radial-gradient(circle at 15% 8%,rgba(255,255,255,.75),transparent 40%),linear-gradient(180deg,#fdf7ea,#f3e3c6);
-  color:var(--ink);border-radius:18px;padding:40px 26px 28px;
+/* ---------- ziua 2: wordle ---------- */
+.wcard{
+  position:relative;width:min(420px,100%);max-height:94vh;overflow:auto;scrollbar-width:none;
+  background:linear-gradient(180deg,#fdf7ea,#f3e3c6);color:var(--ink);border-radius:18px;padding:34px 16px 20px;text-align:center;
   box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 6px rgba(22,84,64,.95),0 0 0 9px var(--gold);
   transform:translateY(40px) scale(.9);transition:transform .6s cubic-bezier(.2,1.5,.4,1);
 }
-.poem::-webkit-scrollbar{display:none}
-.modal.show .poem{transform:none}
-.poem .x{position:absolute;top:10px;right:14px;border:0;background:none;font-size:1.6rem;color:#a07a55;cursor:pointer;line-height:1}
-.poem .p-eyebrow{text-align:center;font-style:italic;letter-spacing:.24em;text-transform:uppercase;font-size:.72rem;color:#8a6a4a}
-.poem h2{text-align:center;font-family:"Mountains of Christmas",cursive;font-size:2.3rem;color:var(--red);line-height:1.05;margin:4px 0 20px}
-.stanza{margin-bottom:16px;opacity:0;transform:translateY(14px);transition:opacity .8s,transform .8s cubic-bezier(.2,1.2,.4,1)}
-.stanza.in{opacity:1;transform:none}
-.stanza .cap{
-  float:left;margin:2px 3px 0 0;font-family:"Mountains of Christmas",cursive;font-weight:700;font-size:3rem;line-height:.82;
-  color:var(--pine-2);display:inline-block;transition:color .6s,text-shadow .6s,transform .6s;
+.wcard::-webkit-scrollbar{display:none}
+.modal.show .wcard{transform:none}
+.wcard .x{position:absolute;top:8px;right:14px;border:0;background:none;font-size:1.6rem;color:#a07a55;cursor:pointer;line-height:1}
+.w-eyebrow{font-style:italic;letter-spacing:.24em;text-transform:uppercase;font-size:.72rem;color:#8a6a4a}
+.wcard h2{font-family:"Mountains of Christmas",cursive;font-size:2.2rem;color:var(--red);line-height:1.05;margin:2px 0 4px}
+.w-sub{font-style:italic;font-size:.95rem;color:#6b513a;margin-bottom:14px}
+.wgrid{display:grid;grid-template-rows:repeat(6,1fr);gap:6px;width:min(280px,78vw);margin:0 auto 12px}
+.wrow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.wrow.shake{animation:no .45s ease}
+.tile{
+  aspect-ratio:1;display:grid;place-items:center;border:2px solid #d8c6a3;border-radius:8px;background:#fffaf0;
+  font-family:"Fraunces",serif;font-weight:600;font-size:1.7rem;text-transform:uppercase;color:var(--ink);
+  transition:transform .12s;
 }
-.stanza p{font-family:"Caveat",cursive;font-size:1.38rem;line-height:1.28;white-space:pre-line}
-.stanza p::after{content:"";display:block;clear:both}
-.poem.lit .cap{color:var(--red);text-shadow:0 0 14px rgba(242,198,109,.95);transform:scale(1.15)}
-.spell{display:flex;justify-content:center;gap:6px;margin-top:8px;min-height:3rem}
-.spell span{
-  font-family:"Mountains of Christmas",cursive;font-weight:700;font-size:2.4rem;color:var(--red);
-  opacity:0;transform:translateY(-30px) scale(.4);transition:all .6s cubic-bezier(.2,1.6,.4,1);
+.tile.filled{border-color:#a08a68;transform:scale(1.06)}
+.tile.flip{animation:flip .55s ease forwards}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.tile.g{background:#2e8b5a;border-color:#2e8b5a;color:#fff}
+.tile.y{background:#e0a92e;border-color:#e0a92e;color:#fff}
+.tile.n{background:#9c8f7e;border-color:#9c8f7e;color:#fff}
+.tile.win{animation:jump .5s ease}
+@keyframes jump{40%{transform:translateY(-14px)}}
+.hint{min-height:1.4em;font-size:.95rem;font-style:italic;color:var(--pine-2);margin:0 6px 10px;opacity:0;transition:opacity .6s}
+.hint.show{opacity:1}
+.kb{display:flex;flex-direction:column;gap:6px;user-select:none}
+.kb div{display:flex;justify-content:center;gap:4px}
+.kb button{
+  flex:1;max-width:36px;height:46px;border:0;border-radius:6px;background:#e6d8bd;color:var(--ink);
+  font:600 .95rem "Fraunces",serif;text-transform:uppercase;cursor:pointer;padding:0;
 }
-.spell span.in{opacity:1;transform:none}
-.spell .hrt{color:var(--red)}
-.poem .sign{margin-top:6px;text-align:center;font-family:"Caveat",cursive;font-size:1.4rem;color:var(--pine-2);opacity:0;transition:opacity .8s}
-.poem .sign.show{opacity:1}
-.poem .again{display:block;margin:18px auto 0;border:0;cursor:pointer;font:inherit;font-weight:600;background:var(--pine-2);color:var(--cream);padding:.65em 1.5em;border-radius:99px;box-shadow:0 6px 0 #0b2e23,0 10px 18px rgba(0,0,0,.25)}
-.poem .again:active{transform:translateY(4px);box-shadow:0 2px 0 #0b2e23}
-
+.kb button.wide{max-width:58px;flex:1.5;font-size:.75rem}
+.kb button.g{background:#2e8b5a;color:#fff}.kb button.y{background:#e0a92e;color:#fff}.kb button.n{background:#9c8f7e;color:#fff}
+.kb button:active{transform:scale(.94)}
+.wwin{display:none;padding:6px 8px 4px}
+.wcard.won .wwin,.wcard.lost .wwin{display:block;animation:rise .8s ease}
+.wcard.won .kb,.wcard.lost .kb{display:none}
+.wwin .big{font-family:"Mountains of Christmas",cursive;font-weight:700;font-size:2.6rem;color:var(--red);letter-spacing:.08em}
+.wwin p{font-family:"Caveat",cursive;font-size:1.45rem;line-height:1.3;white-space:pre-line;margin-top:6px}
 /* ---------- toast ---------- */
 .toast{
   position:fixed;left:50%;bottom:28px;z-index:70;transform:translate(-50%,30px);opacity:0;
@@ -526,15 +537,19 @@ Te iubesc tare, tare și îți doresc un advent calendar drăguț!</p>
   </div>
 </div>
 
-<div class="modal" id="pModal" role="dialog" aria-modal="true" aria-label="Ziua 2: o poezie">
-  <div class="poem" id="poem">
-    <button class="x" id="pX" aria-label="Închide">×</button>
-    <div class="p-eyebrow">ziua 2 · o poezie</div>
-    <h2>Pentru tine</h2>
-    <div id="stanzas"></div>
-    <div class="spell" id="spell"></div>
-    <div class="sign" id="pSign">te iubesc, bebedos</div>
-    <button class="again" id="pAgain">Mai citesc o dată ✨</button>
+<div class="modal" id="wModal" role="dialog" aria-modal="true" aria-label="Ziua 2: ghicește cuvântul">
+  <div class="wcard" id="wcard">
+    <button class="x" id="wX" aria-label="Închide">×</button>
+    <div class="w-eyebrow">ziua 2 · joculeț</div>
+    <h2>Ghicește cuvântul</h2>
+    <div class="w-sub">5 litere, 6 încercări. E un cuvânt care înseamnă ceva pentru noi.</div>
+    <div class="wgrid" id="wgrid"></div>
+    <div class="hint" id="whint"></div>
+    <div class="kb" id="kb"></div>
+    <div class="wwin" id="wwin">
+      <div class="big">PALMA ♥</div>
+      <p id="wmsg"></p>
+    </div>
   </div>
 </div>
 
@@ -710,7 +725,7 @@ const modal = document.getElementById("modal"), mQuote = document.getElementById
 let typer = null, fullText = "";
 function openLetter(d, type){
   if (d === 1){ openTicket(); return; }
-  if (d === 2){ openPoem(); return; }
+  if (d === 2){ openWordle(); return; }
   document.getElementById("mDay").textContent = d===DAYS ? "Crăciun fericit!" : `Ziua ${d}`;
   const dt = unlockAt(d).toLocaleDateString("ro-RO",{weekday:"long", day:"numeric", month:"long"});
   document.getElementById("mDate").textContent = dt;
@@ -763,39 +778,84 @@ document.getElementById("tX").addEventListener("click", e=>{ e.stopPropagation()
 tModal.addEventListener("click", e=>{ if (e.target===tModal) closeTicket(); });
 addEventListener("keydown", e=>{ if (e.key==="Escape" && tModal.classList.contains("show")) closeTicket(); });
 
-/* ---------- ziua 2: acrostihul ---------- */
-const POEM = [
-  ["D", "iuța puța, așa îți zic eu,\nși tot așa o să-ți zic mereu."],
-  ["I", "ubito, îmi lipsește pur și simplu prezența ta\nși afecțiunea ta, mai mult ca orice altceva."],
-  ["U", "neori mă iei în brațe și stăm în pat,\nne îmbrățișăm și uit de tot ce-i de uitat."],
-  ["Ț", "in minte la Palma, burgerul și cartofii\npe care i-am dărâmat cu perna, deși mi-ai zis să n-o arunc.\nSingura dată când te-am enervat de-adevăratelea."],
-  ["A", "m să fiu mai atent cu tine, ți-o promit,\ncă în ultima vreme n-am fost."],
+/* ---------- ziua 2: wordle ---------- */
+const W_ANSWER = "PALMA";
+const W_WIN  = "Ai ghicit! Palma, unde am fost noi doi și a fost atât de fain.";
+const W_LOST = "Era Palma, bebeu! Unde am fost noi doi și a fost atât de fain.";
+const W_HINTS = [
+  [2, "Indiciu: e un loc, nu un lucru."],
+  [4, "Indiciu: acolo am mâncat burger și am dărâmat cartofii cu perna."],
 ];
-const pModal = document.getElementById("pModal"), poemEl = document.getElementById("poem"),
-      stanzasEl = document.getElementById("stanzas"), spellEl = document.getElementById("spell"), pSign = document.getElementById("pSign");
-let poemTimers = [];
-function openPoem(){
-  poemTimers.forEach(clearTimeout); poemTimers = [];
-  poemEl.classList.remove("lit"); pSign.classList.remove("show"); poemEl.scrollTop = 0;
-  stanzasEl.innerHTML = POEM.map(([c,t]) => `<div class="stanza"><p><span class="cap">${c}</span>${t}</p></div>`).join("");
-  spellEl.innerHTML = POEM.map(([c]) => `<span>${c}</span>`).join("") + `<span class="hrt">♥</span>`;
-  pModal.classList.add("show");
-  const st = [...stanzasEl.children], sp = [...spellEl.children];
-  st.forEach((s,i) => poemTimers.push(setTimeout(()=>{ s.classList.add("in"); if (i>0) s.scrollIntoView({behavior:"smooth", block:"nearest"}); }, 500 + i*1700)));
-  const tEnd = 500 + st.length*1700;
-  poemTimers.push(setTimeout(()=>poemEl.classList.add("lit"), tEnd));
-  sp.forEach((s,i) => poemTimers.push(setTimeout(()=>{ s.classList.add("in"); if (i===0) spellEl.scrollIntoView({behavior:"smooth", block:"center"}); }, tEnd + 500 + i*280)));
-  poemTimers.push(setTimeout(()=>{
-    pSign.classList.add("show");
-    const r = spellEl.getBoundingClientRect(); confetti(r.left + r.width/2, r.top + r.height/2, 110);
-  }, tEnd + 500 + sp.length*280 + 200));
+const wModal = document.getElementById("wModal"), wcard = document.getElementById("wcard"),
+      wgrid = document.getElementById("wgrid"), kb = document.getElementById("kb"), whint = document.getElementById("whint");
+wgrid.innerHTML = Array.from({length:6}, ()=>`<div class="wrow">${'<div class="tile"></div>'.repeat(5)}</div>`).join("");
+const KROWS = ["QWERTYUIOP","ASDFGHJKL","⌫ZXCVBNM↵"];
+kb.innerHTML = KROWS.map(r => `<div>${[...r].map(k => `<button data-k="${k}" class="${k==='⌫'||k==='↵'?'wide':''}">${k==='↵'?'Gata':k}</button>`).join("")}</div>`).join("");
+let wCur = "";
+const wState = () => (state.w2 = state.w2 || { guesses: [] });
+function scoreGuess(g){
+  const res = Array(5).fill("n"), pool = {};
+  for (let i=0;i<5;i++){ if (g[i]===W_ANSWER[i]) res[i]="g"; else pool[W_ANSWER[i]] = (pool[W_ANSWER[i]]||0)+1; }
+  for (let i=0;i<5;i++){ if (res[i]!=="g" && pool[g[i]]){ res[i]="y"; pool[g[i]]--; } }
+  return res;
 }
-function closePoem(){ poemTimers.forEach(clearTimeout); pModal.classList.remove("show"); }
-document.getElementById("pAgain").addEventListener("click", e=>{ e.stopPropagation(); openPoem(); });
-document.getElementById("pX").addEventListener("click", e=>{ e.stopPropagation(); closePoem(); });
-pModal.addEventListener("click", e=>{ if (e.target===pModal) closePoem(); });
-addEventListener("keydown", e=>{ if (e.key==="Escape" && pModal.classList.contains("show")) closePoem(); });
-
+function paintKey(k, c){
+  const b = kb.querySelector(`[data-k="${k}"]`); if (!b) return;
+  const rank = {n:1,y:2,g:3}, cur = ["g","y","n"].find(x=>b.classList.contains(x));
+  if (!cur || rank[c] > rank[cur]){ b.classList.remove("g","y","n"); b.classList.add(c); }
+}
+function wRender(animateLast){
+  const { guesses } = wState(), rows = wgrid.children;
+  kb.querySelectorAll("button").forEach(b=>b.classList.remove("g","y","n"));
+  for (let r=0;r<6;r++){
+    const tiles = rows[r].children, g = guesses[r], sc = g ? scoreGuess(g) : null;
+    for (let i=0;i<5;i++){
+      const t = tiles[i]; t.className = "tile";
+      if (g){
+        t.textContent = g[i];
+        const apply = ()=>{ t.classList.add(sc[i]); paintKey(g[i], sc[i]); };
+        if (animateLast && r===guesses.length-1){ setTimeout(()=>{ t.classList.add("flip"); setTimeout(apply, 270); }, i*250); }
+        else apply();
+      } else if (r===guesses.length){ t.textContent = wCur[i] || ""; if (wCur[i]) t.classList.add("filled"); }
+      else t.textContent = "";
+    }
+  }
+  const n = guesses.length, h = W_HINTS.filter(([at])=>n>=at).pop();
+  whint.textContent = h ? h[1] : ""; whint.classList.toggle("show", !!h);
+  const won = guesses.includes(W_ANSWER), lost = !won && n>=6;
+  const finish = ()=>{
+    wcard.classList.toggle("won", won); wcard.classList.toggle("lost", lost);
+    document.getElementById("wmsg").textContent = won ? W_WIN : lost ? W_LOST : "";
+  };
+  if (animateLast && (won||lost)){
+    setTimeout(()=>{
+      if (won){ [...rows[n-1].children].forEach((t,i)=>setTimeout(()=>t.classList.add("win"), i*90)); }
+      setTimeout(()=>{ finish(); const r = wcard.getBoundingClientRect(); confetti(r.left+r.width/2, r.top+r.height/2, won?160:80); wcard.scrollTo({top:9999,behavior:"smooth"}); }, 600);
+    }, 5*250+300);
+  } else finish();
+}
+function wKey(k){
+  const { guesses } = wState();
+  if (guesses.includes(W_ANSWER) || guesses.length>=6) return;
+  if (k==="⌫"){ wCur = wCur.slice(0,-1); }
+  else if (k==="↵"){
+    if (wCur.length<5){ const row = wgrid.children[guesses.length]; row.classList.remove("shake"); void row.offsetWidth; row.classList.add("shake"); toast("Cuvântul are 5 litere 😌"); return; }
+    guesses.push(wCur); wCur = ""; save(); wRender(true); return;
+  }
+  else if (/^[A-Z]$/.test(k) && wCur.length<5){ wCur += k; }
+  wRender(false);
+}
+kb.addEventListener("click", e=>{ const b = e.target.closest("button"); if (b){ e.stopPropagation(); wKey(b.dataset.k); } });
+addEventListener("keydown", e=>{
+  if (!wModal.classList.contains("show")) return;
+  if (e.key==="Escape"){ closeWordle(); return; }
+  if (e.key==="Enter") wKey("↵"); else if (e.key==="Backspace") wKey("⌫");
+  else if (/^[a-zA-Z]$/.test(e.key)) wKey(e.key.toUpperCase());
+});
+function openWordle(){ wCur = ""; wRender(false); wcard.scrollTop = 0; wModal.classList.add("show"); }
+function closeWordle(){ wModal.classList.remove("show"); }
+document.getElementById("wX").addEventListener("click", e=>{ e.stopPropagation(); closeWordle(); });
+wModal.addEventListener("click", e=>{ if (e.target===wModal) closeWordle(); });
 /* ---------- toast ---------- */
 const toastEl = document.getElementById("toast"); let toastT;
 function toast(msg){ toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(()=>toastEl.classList.remove("show"), 2600); }
@@ -853,7 +913,7 @@ function burst(x, y, n, glyphs){
   }
 }
 document.addEventListener("pointerdown", e=>{
-  if (e.target.closest(".gift, .letter, .ticket, .poem, h1")) return;
+  if (e.target.closest(".gift, .letter, .ticket, .wcard, h1")) return;
   burst(e.clientX, e.clientY, 9, ["❄","✦","❅","♥"]);
 });
 
