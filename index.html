@@ -371,6 +371,40 @@ h1 span:hover{animation:bob .6s ease}
 .ticket.has-torn .tear-wrap{padding-top:34px}
 @media (max-width:350px){.t-top{flex-direction:column}.t-photo{flex-basis:auto;width:60%;margin:0 auto 8px}}
 
+/* ---------- ziua 2: acrostih ---------- */
+.poem{
+  position:relative;width:min(440px,100%);max-height:92vh;overflow:auto;scrollbar-width:none;
+  background:radial-gradient(circle at 15% 8%,rgba(255,255,255,.75),transparent 40%),linear-gradient(180deg,#fdf7ea,#f3e3c6);
+  color:var(--ink);border-radius:18px;padding:40px 26px 28px;
+  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 6px rgba(22,84,64,.95),0 0 0 9px var(--gold);
+  transform:translateY(40px) scale(.9);transition:transform .6s cubic-bezier(.2,1.5,.4,1);
+}
+.poem::-webkit-scrollbar{display:none}
+.modal.show .poem{transform:none}
+.poem .x{position:absolute;top:10px;right:14px;border:0;background:none;font-size:1.6rem;color:#a07a55;cursor:pointer;line-height:1}
+.poem .p-eyebrow{text-align:center;font-style:italic;letter-spacing:.24em;text-transform:uppercase;font-size:.72rem;color:#8a6a4a}
+.poem h2{text-align:center;font-family:"Mountains of Christmas",cursive;font-size:2.3rem;color:var(--red);line-height:1.05;margin:4px 0 20px}
+.stanza{margin-bottom:16px;opacity:0;transform:translateY(14px);transition:opacity .8s,transform .8s cubic-bezier(.2,1.2,.4,1)}
+.stanza.in{opacity:1;transform:none}
+.stanza .cap{
+  float:left;margin:2px 3px 0 0;font-family:"Mountains of Christmas",cursive;font-weight:700;font-size:3rem;line-height:.82;
+  color:var(--pine-2);display:inline-block;transition:color .6s,text-shadow .6s,transform .6s;
+}
+.stanza p{font-family:"Caveat",cursive;font-size:1.38rem;line-height:1.28;white-space:pre-line}
+.stanza p::after{content:"";display:block;clear:both}
+.poem.lit .cap{color:var(--red);text-shadow:0 0 14px rgba(242,198,109,.95);transform:scale(1.15)}
+.spell{display:flex;justify-content:center;gap:6px;margin-top:8px;min-height:3rem}
+.spell span{
+  font-family:"Mountains of Christmas",cursive;font-weight:700;font-size:2.4rem;color:var(--red);
+  opacity:0;transform:translateY(-30px) scale(.4);transition:all .6s cubic-bezier(.2,1.6,.4,1);
+}
+.spell span.in{opacity:1;transform:none}
+.spell .hrt{color:var(--red)}
+.poem .sign{margin-top:6px;text-align:center;font-family:"Caveat",cursive;font-size:1.4rem;color:var(--pine-2);opacity:0;transition:opacity .8s}
+.poem .sign.show{opacity:1}
+.poem .again{display:block;margin:18px auto 0;border:0;cursor:pointer;font:inherit;font-weight:600;background:var(--pine-2);color:var(--cream);padding:.65em 1.5em;border-radius:99px;box-shadow:0 6px 0 #0b2e23,0 10px 18px rgba(0,0,0,.25)}
+.poem .again:active{transform:translateY(4px);box-shadow:0 2px 0 #0b2e23}
+
 /* ---------- toast ---------- */
 .toast{
   position:fixed;left:50%;bottom:28px;z-index:70;transform:translate(-50%,30px);opacity:0;
@@ -489,6 +523,18 @@ Te iubesc tare, tare și îți doresc un advent calendar drăguț!</p>
       <div class="got">E al tău!</div>
     </div>
     <div class="tear-wrap"><button class="tear" id="tear">Rupe talonul ✂️</button></div>
+  </div>
+</div>
+
+<div class="modal" id="pModal" role="dialog" aria-modal="true" aria-label="Ziua 2: o poezie">
+  <div class="poem" id="poem">
+    <button class="x" id="pX" aria-label="Închide">×</button>
+    <div class="p-eyebrow">ziua 2 · o poezie</div>
+    <h2>Pentru tine</h2>
+    <div id="stanzas"></div>
+    <div class="spell" id="spell"></div>
+    <div class="sign" id="pSign">te iubesc, bebedos</div>
+    <button class="again" id="pAgain">Mai citesc o dată ✨</button>
   </div>
 </div>
 
@@ -664,6 +710,7 @@ const modal = document.getElementById("modal"), mQuote = document.getElementById
 let typer = null, fullText = "";
 function openLetter(d, type){
   if (d === 1){ openTicket(); return; }
+  if (d === 2){ openPoem(); return; }
   document.getElementById("mDay").textContent = d===DAYS ? "Crăciun fericit!" : `Ziua ${d}`;
   const dt = unlockAt(d).toLocaleDateString("ro-RO",{weekday:"long", day:"numeric", month:"long"});
   document.getElementById("mDate").textContent = dt;
@@ -715,6 +762,39 @@ tearBtn.addEventListener("click", e=>{
 document.getElementById("tX").addEventListener("click", e=>{ e.stopPropagation(); closeTicket(); });
 tModal.addEventListener("click", e=>{ if (e.target===tModal) closeTicket(); });
 addEventListener("keydown", e=>{ if (e.key==="Escape" && tModal.classList.contains("show")) closeTicket(); });
+
+/* ---------- ziua 2: acrostihul ---------- */
+const POEM = [
+  ["D", "iuța puța, așa îți zic eu,\nși tot așa o să-ți zic mereu."],
+  ["I", "ubito, îmi lipsește pur și simplu prezența ta\nși afecțiunea ta, mai mult ca orice altceva."],
+  ["U", "neori mă iei în brațe și stăm în pat,\nne îmbrățișăm și uit de tot ce-i de uitat."],
+  ["Ț", "in minte la Palma, burgerul și cartofii\npe care i-am dărâmat cu perna, deși mi-ai zis să n-o arunc.\nSingura dată când te-am enervat de-adevăratelea."],
+  ["A", "m să fiu mai atent cu tine, ți-o promit,\ncă în ultima vreme n-am fost."],
+];
+const pModal = document.getElementById("pModal"), poemEl = document.getElementById("poem"),
+      stanzasEl = document.getElementById("stanzas"), spellEl = document.getElementById("spell"), pSign = document.getElementById("pSign");
+let poemTimers = [];
+function openPoem(){
+  poemTimers.forEach(clearTimeout); poemTimers = [];
+  poemEl.classList.remove("lit"); pSign.classList.remove("show"); poemEl.scrollTop = 0;
+  stanzasEl.innerHTML = POEM.map(([c,t]) => `<div class="stanza"><p><span class="cap">${c}</span>${t}</p></div>`).join("");
+  spellEl.innerHTML = POEM.map(([c]) => `<span>${c}</span>`).join("") + `<span class="hrt">♥</span>`;
+  pModal.classList.add("show");
+  const st = [...stanzasEl.children], sp = [...spellEl.children];
+  st.forEach((s,i) => poemTimers.push(setTimeout(()=>{ s.classList.add("in"); if (i>0) s.scrollIntoView({behavior:"smooth", block:"nearest"}); }, 500 + i*1700)));
+  const tEnd = 500 + st.length*1700;
+  poemTimers.push(setTimeout(()=>poemEl.classList.add("lit"), tEnd));
+  sp.forEach((s,i) => poemTimers.push(setTimeout(()=>{ s.classList.add("in"); if (i===0) spellEl.scrollIntoView({behavior:"smooth", block:"center"}); }, tEnd + 500 + i*280)));
+  poemTimers.push(setTimeout(()=>{
+    pSign.classList.add("show");
+    const r = spellEl.getBoundingClientRect(); confetti(r.left + r.width/2, r.top + r.height/2, 110);
+  }, tEnd + 500 + sp.length*280 + 200));
+}
+function closePoem(){ poemTimers.forEach(clearTimeout); pModal.classList.remove("show"); }
+document.getElementById("pAgain").addEventListener("click", e=>{ e.stopPropagation(); openPoem(); });
+document.getElementById("pX").addEventListener("click", e=>{ e.stopPropagation(); closePoem(); });
+pModal.addEventListener("click", e=>{ if (e.target===pModal) closePoem(); });
+addEventListener("keydown", e=>{ if (e.key==="Escape" && pModal.classList.contains("show")) closePoem(); });
 
 /* ---------- toast ---------- */
 const toastEl = document.getElementById("toast"); let toastT;
@@ -773,7 +853,7 @@ function burst(x, y, n, glyphs){
   }
 }
 document.addEventListener("pointerdown", e=>{
-  if (e.target.closest(".gift, .letter, .ticket, h1")) return;
+  if (e.target.closest(".gift, .letter, .ticket, .poem, h1")) return;
   burst(e.clientX, e.clientY, 9, ["❄","✦","❅","♥"]);
 });
 
