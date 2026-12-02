@@ -920,19 +920,19 @@ wModal.addEventListener("click", e=>{ if (e.target===wModal) closeWordle(); });
 const QUIZ = [
   { q:"Ce culoare avea geaca pe care am avut-o la prima noastră ieșire?",
     a:"Albastră", wrong:["Neagră","Verde","Bej"],
-    ok:"Da! Văd că te-ai uitat atent la mine de la început 😏", ko:"Nuu, era albastră! Eu țin minte tot, să știi." },
+    ok:"Văd că stai bine pe memorie.", ko:"Uiți de la mână până la gură." },
   { q:"Ce poftă am să mănânc în ultima perioadă, când mă întorc din București?",
     a:"Utopia", wrong:["Ferment","Bulldog","Bombay"],
-    ok:"Exact, Utopia! Mă știi prea bine.", ko:"Ha, nu! Utopia, bebeu. De-aia vin acasă 😄" },
+    ok:"Asta era ușoară, că am menționat-o cam des.", ko:"Nu ești prea atentă." },
   { q:"Unde a fost vacanța în care mi-am belit cel mai tare picioarele?",
     a:"Italia", wrong:["Valencia","Budapesta","Nicăieri, eu nu mă plâng niciodată"],
-    ok:"Italia! Încă mă dor când îmi aduc aminte.", ko:"Nu, a fost în Italia! Săracele picioarele mele." },
+    ok:"Aici nu eram sigur dacă ții minte.", ko:"Vai de capul tău." },
   { q:"Unde am mâncat cele mai bune paste din vacanțele noastre?",
     a:"Paris", wrong:["Italia","Palma","Acasă, făcute de mine"],
-    ok:"Paris! Nu în Italia, cine ar fi zis 😄", ko:"Capcană! Logic ar fi fost Italia, dar au fost în Paris 😌" },
+    ok:"Aici era un pic capcană, că am crezut că zici Italia.", ko:"Hehe." },
   { q:"Ce cadou a primit Diuța de la Bobi la prima aniversare de când sunt împreună?",
     a:"Brățară", wrong:["Colier","Un buchet de flori de hârtie","Un ursuleț de pluș"],
-    ok:"Brățara! Bravo, diuța.", ko:"Nuuu, brățara! Bobi e puțin supărat acum 🥲" },
+    ok:"Așa mult ți-a plăcut, că te-ai și scăpat de cadou.", ko:"Băăă, cum de nu ții minte?" },
 ];
 const qModal = document.getElementById("qModal"), qcard = document.getElementById("qcard"), qbody = document.getElementById("qbody");
 const qState = () => (state.q3 = state.q3 || { answers: [] });
