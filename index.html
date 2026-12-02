@@ -416,6 +416,57 @@ h1 span:hover{animation:bob .6s ease}
 .wcard.won .kb,.wcard.lost .kb{display:none}
 .wwin .big{font-family:"Mountains of Christmas",cursive;font-weight:700;font-size:2.6rem;color:var(--red);letter-spacing:.08em}
 .wwin p{font-family:"Caveat",cursive;font-size:1.45rem;line-height:1.3;white-space:pre-line;margin-top:6px}
+/* ---------- ziua 3: quiz ---------- */
+.qcard{
+  position:relative;width:min(420px,100%);max-height:94vh;overflow:auto;scrollbar-width:none;
+  background:linear-gradient(180deg,#fdf7ea,#f3e3c6);color:var(--ink);border-radius:18px;padding:34px 20px 22px;text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 6px rgba(200,50,60,.9),0 0 0 9px var(--gold);
+  transform:translateY(40px) scale(.9);transition:transform .6s cubic-bezier(.2,1.5,.4,1);
+}
+.qcard::-webkit-scrollbar{display:none}
+.modal.show .qcard{transform:none}
+.qcard .x{position:absolute;top:8px;right:14px;border:0;background:none;font-size:1.6rem;color:#a07a55;cursor:pointer;line-height:1}
+.q-eyebrow{font-style:italic;letter-spacing:.24em;text-transform:uppercase;font-size:.72rem;color:#8a6a4a}
+.qcard h2{font-family:"Mountains of Christmas",cursive;font-size:2.1rem;color:var(--red);line-height:1.05;margin:2px 0 12px}
+.qdots{display:flex;justify-content:center;gap:8px;margin-bottom:16px}
+.qdots i{width:10px;height:10px;border-radius:50%;background:#e0d0b2;transition:background .3s,transform .3s}
+.qdots i.cur{background:var(--gold);transform:scale(1.3)}
+.qdots i.ok{background:#2e8b5a}.qdots i.ko{background:var(--red)}
+.qq{font-size:1.18rem;font-weight:600;line-height:1.35;margin-bottom:16px;min-height:3.2em;animation:rise .5s ease}
+.qopts{display:grid;gap:10px}
+.qopt{
+  border:2px solid #e0cfae;background:#fffaf0;color:var(--ink);border-radius:14px;padding:.8em 1em;
+  font:500 1.02rem "Fraunces",serif;text-align:left;cursor:pointer;transition:transform .15s,background .3s,border-color .3s;
+  animation:rise .45s ease backwards;
+}
+.qopt:active{transform:scale(.98)}
+.qopt.ok{background:#2e8b5a;border-color:#2e8b5a;color:#fff}
+.qopt.ko{background:var(--red);border-color:var(--red);color:#fff;animation:no .45s ease}
+.qopt.dim{opacity:.45}
+.qopts.done .qopt{pointer-events:none}
+.qreact{min-height:2.6em;margin:14px 4px 6px;font-family:"Caveat",cursive;font-size:1.45rem;line-height:1.2;color:var(--pine-2);opacity:0;transition:opacity .4s}
+.qreact.show{opacity:1}
+.qbtn{border:0;cursor:pointer;font:inherit;font-weight:600;background:var(--pine-2);color:var(--cream);padding:.7em 1.6em;border-radius:99px;box-shadow:0 6px 0 #0b2e23,0 10px 18px rgba(0,0,0,.25);visibility:hidden}
+.qbtn.show{visibility:visible;animation:rise .4s ease}
+.qbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #0b2e23}
+.diploma{
+  position:relative;margin:4px 0 6px;padding:26px 18px 22px;border-radius:12px;
+  background:linear-gradient(180deg,#fffaf0,#f8ecd2);border:3px double #b98a3e;animation:rise .7s ease;
+}
+.diploma .dt{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:#8a6a4a}
+.diploma .dn{font-family:"Mountains of Christmas",cursive;font-weight:700;font-size:2.4rem;color:var(--red);line-height:1;margin:6px 0 4px}
+.diploma .dsub{font-style:italic;color:#6b513a}
+.diploma .score{font-size:3rem;font-weight:600;color:var(--pine-2);margin:10px 0 2px;line-height:1}
+.diploma .dmsg{font-family:"Caveat",cursive;font-size:1.5rem;line-height:1.25;margin:8px 0 14px}
+.diploma .dsign{display:flex;justify-content:space-between;align-items:flex-end;font-size:.8rem;color:#8a6a4a;margin-top:6px}
+.diploma .dsign b{display:block;font-family:"Caveat",cursive;font-size:1.6rem;color:var(--ink);font-weight:700}
+.diploma .seal2{
+  position:absolute;right:-10px;top:-14px;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#e0505b,var(--berry));color:#ffe3a3;font-size:1.5rem;
+  box-shadow:0 6px 14px rgba(0,0,0,.3),inset 0 -3px 0 rgba(0,0,0,.25);transform:rotate(12deg);
+  animation:stamp .5s .4s cubic-bezier(.3,1.8,.5,1) backwards;
+}
+.qhint{font-style:italic;font-size:.9rem;color:#8a6a4a;margin:10px 0 12px}
 /* ---------- toast ---------- */
 .toast{
   position:fixed;left:50%;bottom:28px;z-index:70;transform:translate(-50%,30px);opacity:0;
@@ -553,6 +604,14 @@ Te iubesc tare, tare și îți doresc un advent calendar drăguț!</p>
   </div>
 </div>
 
+<div class="modal" id="qModal" role="dialog" aria-modal="true" aria-label="Ziua 3: quiz">
+  <div class="qcard" id="qcard">
+    <button class="x" id="qX" aria-label="Închide">×</button>
+    <div class="q-eyebrow">ziua 3 · quiz</div>
+    <h2>Cât de bine mă cunoști?</h2>
+    <div id="qbody"></div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 <canvas id="fx"></canvas>
 
@@ -726,6 +785,7 @@ let typer = null, fullText = "";
 function openLetter(d, type){
   if (d === 1){ openTicket(); return; }
   if (d === 2){ openWordle(); return; }
+  if (d === 3){ openQuiz(); return; }
   document.getElementById("mDay").textContent = d===DAYS ? "Crăciun fericit!" : `Ziua ${d}`;
   const dt = unlockAt(d).toLocaleDateString("ro-RO",{weekday:"long", day:"numeric", month:"long"});
   document.getElementById("mDate").textContent = dt;
@@ -856,6 +916,83 @@ function openWordle(){ wCur = ""; wRender(false); wcard.scrollTop = 0; wModal.cl
 function closeWordle(){ wModal.classList.remove("show"); }
 document.getElementById("wX").addEventListener("click", e=>{ e.stopPropagation(); closeWordle(); });
 wModal.addEventListener("click", e=>{ if (e.target===wModal) closeWordle(); });
+/* ---------- ziua 3: quiz ---------- */
+const QUIZ = [
+  { q:"Ce culoare avea geaca pe care am avut-o la prima noastră ieșire?",
+    a:"Albastră", wrong:["Neagră","Verde","Bej"],
+    ok:"Da! Văd că te-ai uitat atent la mine de la început 😏", ko:"Nuu, era albastră! Eu țin minte tot, să știi." },
+  { q:"Ce poftă am să mănânc în ultima perioadă, când mă întorc din București?",
+    a:"Utopia", wrong:["O shaorma cu de toate","Sarmalele mamei","Un burger ca la Palma"],
+    ok:"Exact, Utopia! Mă știi prea bine.", ko:"Ha, nu! Utopia, bebeu. De-aia vin acasă 😄" },
+  { q:"Unde a fost vacanța în care mi-am belit cel mai tare picioarele?",
+    a:"Italia", wrong:["Paris","Palma","Nicăieri, eu nu mă plâng niciodată 😇"],
+    ok:"Italia! Încă mă dor când îmi aduc aminte.", ko:"Nu, a fost în Italia! Săracele picioarele mele." },
+  { q:"Unde am mâncat cele mai bune paste din vacanțele noastre?",
+    a:"Paris", wrong:["Italia","Palma","Acasă, făcute de mine"],
+    ok:"Paris! Nu în Italia, cine ar fi zis 😄", ko:"Capcană! Logic ar fi fost Italia, dar au fost în Paris 😌" },
+  { q:"Ce cadou a primit Diuța de la Bobi la prima aniversare de când sunt împreună?",
+    a:"Brățară", wrong:["Colier","Un buchet uriaș de flori","Un ursuleț de pluș"],
+    ok:"Brățara! Bravo, diuța.", ko:"Nuuu, brățara! Bobi e puțin supărat acum 🥲" },
+];
+const qModal = document.getElementById("qModal"), qcard = document.getElementById("qcard"), qbody = document.getElementById("qbody");
+const qState = () => (state.q3 = state.q3 || { answers: [] });
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function qDots(cur){
+  const ans = qState().answers;
+  return `<div class="qdots">${QUIZ.map((_,i)=>`<i class="${i<ans.length ? (ans[i]?'ok':'ko') : i===cur ? 'cur' : ''}"></i>`).join("")}</div>`;
+}
+function qRender(){
+  const ans = qState().answers, i = ans.length;
+  qcard.scrollTop = 0;
+  if (i >= QUIZ.length) return qDiploma();
+  const Q = QUIZ[i], opts = shuffle([Q.a, ...Q.wrong]);
+  qbody.innerHTML = `${qDots(i)}
+    <div class="qq">${Q.q}</div>
+    <div class="qopts" id="qopts">${opts.map((o,k)=>`<button class="qopt" style="animation-delay:${k*70}ms" data-v="${o.replace(/"/g,'&quot;')}">${o}</button>`).join("")}</div>
+    <div class="qreact" id="qreact"></div>
+    <button class="qbtn" id="qnext">${i===QUIZ.length-1 ? "Vezi rezultatul 🎓" : "Următoarea →"}</button>`;
+  document.getElementById("qopts").addEventListener("click", e=>{
+    const b = e.target.closest(".qopt"); if (!b) return; e.stopPropagation();
+    const box = document.getElementById("qopts"); if (box.classList.contains("done")) return;
+    box.classList.add("done");
+    const right = b.dataset.v === Q.a;
+    box.querySelectorAll(".qopt").forEach(o=>{ if (o.dataset.v===Q.a) o.classList.add("ok"); else if (o===b) o.classList.add("ko"); else o.classList.add("dim"); });
+    const r = document.getElementById("qreact"); r.textContent = right ? Q.ok : Q.ko; r.classList.add("show");
+    ans.push(right); save();
+    const rc = b.getBoundingClientRect();
+    if (right) confetti(rc.left+rc.width/2, rc.top, 50); else burst(rc.left+rc.width/2, rc.top+rc.height/2, 10, ["💔","✦"]);
+    const nb = document.getElementById("qnext"); nb.classList.add("show");
+    setTimeout(()=>nb.scrollIntoView({behavior:"smooth", block:"nearest"}), 300);
+  });
+  document.getElementById("qnext").addEventListener("click", e=>{ e.stopPropagation(); qRender(); });
+}
+function qDiploma(){
+  const ans = qState().answers, score = ans.filter(Boolean).length;
+  const msg = score===5 ? "Mă cunoști perfect, bebeu. Nota 10 cu felicitări!"
+    : score>=3 ? "Aproape perfect! Mai ai puțin și mă știi pe de rost."
+    : "Mai avem de recuperat... dar nu-i nimic, avem o viață întreagă la dispoziție.";
+  const today = now().toLocaleDateString("ro-RO",{day:"numeric",month:"long",year:"numeric"});
+  qbody.innerHTML = `${qDots(-1)}
+    <div class="diploma">
+      <div class="seal2">♥</div>
+      <div class="dt">Diplomă oficială</div>
+      <div class="dn">Diuța certificată</div>
+      <div class="dsub">în cunoașterea lui Bobi</div>
+      <div class="score">${score}/5</div>
+      <div class="dmsg">${msg}</div>
+      <div class="dsign"><span>${today}</span><span>semnat,<b>Bobi</b></span></div>
+    </div>
+    <div class="qhint">Fă un screenshot și trimite-i-l lui Bobi 😌</div>
+    <button class="qbtn show" id="qagain">Mai joc o dată</button>`;
+  setTimeout(()=>{ const r = qcard.getBoundingClientRect(); confetti(r.left+r.width/2, r.top+r.height/3, score>=3?160:80); }, 300);
+  document.getElementById("qagain").addEventListener("click", e=>{ e.stopPropagation(); qState().answers = []; save(); qRender(); });
+}
+function openQuiz(){ qRender(); qModal.classList.add("show"); }
+function closeQuiz(){ qModal.classList.remove("show"); }
+document.getElementById("qX").addEventListener("click", e=>{ e.stopPropagation(); closeQuiz(); });
+qModal.addEventListener("click", e=>{ if (e.target===qModal) closeQuiz(); });
+addEventListener("keydown", e=>{ if (e.key==="Escape" && qModal.classList.contains("show")) closeQuiz(); });
+
 /* ---------- toast ---------- */
 const toastEl = document.getElementById("toast"); let toastT;
 function toast(msg){ toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(()=>toastEl.classList.remove("show"), 2600); }
@@ -913,7 +1050,7 @@ function burst(x, y, n, glyphs){
   }
 }
 document.addEventListener("pointerdown", e=>{
-  if (e.target.closest(".gift, .letter, .ticket, .wcard, h1")) return;
+  if (e.target.closest(".gift, .letter, .ticket, .wcard, .qcard, h1")) return;
   burst(e.clientX, e.clientY, 9, ["❄","✦","❅","♥"]);
 });
 
