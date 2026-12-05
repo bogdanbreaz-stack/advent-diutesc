@@ -664,6 +664,10 @@ h1 span:hover{animation:bob .6s ease}
 .scene{position:relative;width:100%;border-radius:14px;overflow:hidden;box-shadow:0 18px 36px rgba(0,0,0,.55)}
 .scene svg{display:block;width:100%}
 .scene .hot{cursor:pointer}
+.scene .hot.pulse .glow{animation:bootGlow 1.6s ease-in-out infinite}
+@keyframes bootGlow{0%,100%{opacity:0}50%{opacity:.55}}
+#g6rest{display:none}
+#g6rest.on{display:block;animation:rise .8s ease}
 .mnote{position:absolute;left:50%;top:50%;width:78%;transform:translate(-50%,-50%) scale(.6) rotate(-3deg);opacity:0;pointer-events:none;z-index:3;
   background:var(--parch);padding:18px 18px 16px;border-radius:4px;box-shadow:0 16px 30px rgba(0,0,0,.55);transition:transform .5s cubic-bezier(.2,1.5,.4,1),opacity .35s;text-align:left}
 .mnote.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg);pointer-events:auto}
@@ -1124,8 +1128,39 @@ Te iubesc tare, tare și îți doresc un advent calendar drăguț!</p>
           <linearGradient id="g6brown" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2c1d14"/><stop offset=".45" stop-color="#5b3d29"/><stop offset="1" stop-color="#2a1b12"/></linearGradient>
           <radialGradient id="g6fur" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d4cc"/></radialGradient>
           <radialGradient id="g6man" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffc56a"/><stop offset=".55" stop-color="#f7931e"/><stop offset="1" stop-color="#c9640c"/></radialGradient>
-          <symbol id="g6boot" viewBox="0 0 70 90"><path d="M8 10 h30 v46 q0 6 6 8 l16 5 q8 3 8 12 v5 H8z"/></symbol>
-          <symbol id="g6m" viewBox="-12 -12 24 24"><circle r="11" fill="url(#g6man)"/><circle r="11" fill="none" stroke="#b9580a" stroke-opacity=".4"/><path d="M0 -10 q4 -6 9 -4 q-4 4 -9 4z" fill="#3e9a4b"/><circle cx="-4" cy="-4" r="3" fill="#fff" opacity=".35"/></symbol>
+          <linearGradient id="g6vel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d0f1d"/><stop offset=".3" stop-color="#c62a3c"/><stop offset=".5" stop-color="#e8505f"/><stop offset=".75" stop-color="#b21f30"/><stop offset="1" stop-color="#6e0c18"/></linearGradient>
+          <linearGradient id="g6velB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5e0a15"/><stop offset=".45" stop-color="#a41d2c"/><stop offset="1" stop-color="#560912"/></linearGradient>
+          <linearGradient id="g6lea" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a170c"/><stop offset=".35" stop-color="#6b4127"/><stop offset=".55" stop-color="#8a5a39"/><stop offset=".8" stop-color="#5a3520"/><stop offset="1" stop-color="#24140a"/></linearGradient>
+          <linearGradient id="g6leaB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1e1008"/><stop offset=".5" stop-color="#4d2e1b"/><stop offset="1" stop-color="#1a0d06"/></linearGradient>
+          <linearGradient id="g6sole" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8bb8e"/><stop offset="1" stop-color="#9c7a4e"/></linearGradient>
+          <radialGradient id="g6furb" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#eeeae3"/><stop offset="1" stop-color="#c9c2b6"/></radialGradient>
+          <radialGradient id="g6gold" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff1b8"/><stop offset=".6" stop-color="#e0b04a"/><stop offset="1" stop-color="#9c6d16"/></radialGradient>
+          <filter id="g6peelTex"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" result="n"/><feColorMatrix in="n" values="0 0 0 0 .6  0 0 0 0 .3  0 0 0 0 0  0 0 0 .35 0" result="c"/><feComposite in="c" in2="SourceGraphic" operator="in" result="t"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge></filter>
+          <symbol id="g6m" viewBox="-14 -16 28 30"><g filter="url(#g6peelTex)"><ellipse rx="12" ry="11" fill="url(#g6man)"/></g><ellipse cx="-4" cy="-4" rx="4" ry="2.6" fill="#fff" opacity=".4" transform="rotate(-25 -4 -4)"/><path d="M0 -11 v-3" stroke="#5a3a1a" stroke-width="1.6"/><path d="M0 -13 q6 -5 11 -2 q-5 4 -11 2z" fill="#3e9a4b"/><path d="M1 -13.5 l8 -1" stroke="#8fd19a" stroke-width=".5"/></symbol>
+          <symbol id="g6herBoot" viewBox="0 0 80 104" overflow="visible">
+            <path d="M12 20 C12 16 15 14 19 14 H43 C47 14 49 16 49 20 V64 C49 69 51 71 56 72 L68 75 C77 77 81 84 81 90 V93 H10 C9 93 8 92 8 90 Z" fill="url(#g6vel)"/>
+            <path d="M16 22 V88" stroke="#fff" stroke-width="3" opacity=".12" stroke-linecap="round"/>
+            <path d="M14 30 Q30 34 47 30 M14 50 Q30 54 47 50" stroke="#5e0a15" stroke-width=".8" stroke-dasharray="2 2" fill="none" opacity=".7"/>
+            <path d="M49 66 Q60 70 70 78" stroke="#fff" stroke-width="2" opacity=".15" fill="none"/>
+            <path d="M8 92 H81 V97 Q81 100 78 100 H11 Q8 100 8 97Z" fill="#3b1416"/><rect x="10" y="92" width="22" height="9" rx="2" fill="#2a0e10"/>
+          </symbol>
+          <symbol id="g6herCuff" viewBox="0 0 80 104" overflow="visible">
+            <ellipse cx="31" cy="20" rx="24" ry="5" fill="#000" opacity=".18"/>
+            <g fill="url(#g6furb)"><circle cx="9" cy="14" r="6"/><circle cx="16" cy="11" r="6.5"/><circle cx="24" cy="13" r="6.5"/><circle cx="32" cy="10.5" r="6.5"/><circle cx="40" cy="13" r="6.5"/><circle cx="48" cy="11" r="6"/><circle cx="53" cy="14" r="5"/>
+              <circle cx="12" cy="18" r="5.5"/><circle cx="21" cy="18.5" r="6"/><circle cx="30" cy="18" r="6"/><circle cx="39" cy="18.5" r="6"/><circle cx="47" cy="18" r="5.5"/></g>
+            <path d="M51 22 q8 4 8 12" stroke="#c9a14a" stroke-width="1.4" fill="none"/><circle cx="59" cy="37" r="4.5" fill="url(#g6gold)"/><path d="M56 38 h6" stroke="#7a5410" stroke-width=".8"/>
+          </symbol>
+          <symbol id="g6hisBoot" viewBox="0 0 84 108" overflow="visible">
+            <path d="M14 16 C14 12 17 10 21 10 H45 C49 10 51 12 51 16 V64 C51 69 53 71 58 72 L71 75 C80 77 84 84 84 90 V94 H10 V20 Z" fill="url(#g6lea)"/>
+            <rect x="12" y="9" width="41" height="9" rx="4" fill="#3a2013"/><path d="M15 13.5 H50" stroke="#c9a77c" stroke-width=".8" stroke-dasharray="2 1.6"/>
+            <path d="M44 22 V66" stroke="#1b0d05" stroke-width="5" opacity=".5"/>
+            <g stroke="#d9c39a" stroke-width="1.4" stroke-linecap="round"><path d="M40 26 L48 32 M48 26 L40 32 M40 36 L48 42 M48 36 L40 42 M40 46 L48 52 M48 46 L40 52 M40 56 L49 62 M49 56 L40 62"/></g>
+            <g fill="url(#g6gold)"><circle cx="40" cy="26" r="1.5"/><circle cx="48" cy="26" r="1.5"/><circle cx="40" cy="36" r="1.5"/><circle cx="48" cy="36" r="1.5"/><circle cx="40" cy="46" r="1.5"/><circle cx="48" cy="46" r="1.5"/><circle cx="40" cy="56" r="1.5"/><circle cx="49" cy="56" r="1.5"/></g>
+            <path d="M18 18 V88" stroke="#fff" stroke-width="3" opacity=".1" stroke-linecap="round"/>
+            <path d="M51 70 Q58 74 62 72 M53 76 Q62 80 70 78" stroke="#1b0d05" stroke-width="1" fill="none" opacity=".6"/>
+            <path d="M10 88 H84" stroke="#c9a77c" stroke-width=".8" stroke-dasharray="2 1.6"/>
+            <path d="M8 93 H86 V100 Q86 104 82 104 H12 Q8 104 8 100Z" fill="url(#g6sole)"/><path d="M14 101 h66" stroke="#7a5a32" stroke-width="1" stroke-dasharray="3 2"/>
+          </symbol>
         </defs>
         <rect width="360" height="260" fill="url(#g6wall)"/>
         <rect x="70" y="0" width="220" height="200" fill="url(#g6lamp)"/>
@@ -1143,32 +1178,39 @@ Te iubesc tare, tare și îți doresc un advent calendar drăguț!</p>
         <text x="180" y="230" text-anchor="middle" font-family="Fraunces,serif" font-style="italic" font-weight="600" font-size="13" fill="#e8c27a">Bine ai venit</text>
         <!-- ghetuțele ei -->
         <g id="g6her" class="hot">
-          <ellipse cx="110" cy="236" rx="56" ry="7" fill="#000" opacity=".35"/>
-          <g transform="translate(58 140)"><use href="#g6boot" width="56" height="72" y="22" fill="url(#g6red)"/></g>
-          <g transform="translate(96 146)"><use href="#g6boot" width="56" height="72" y="18" fill="url(#g6red)"/></g>
-          <use href="#g6m" x="60" y="146" width="22" height="22"/><use href="#g6m" x="72" y="138" width="22" height="22"/><use href="#g6m" x="98" y="148" width="22" height="22"/><use href="#g6m" x="109" y="140" width="22" height="22"/>
-          <rect x="62" y="158" width="32" height="12" rx="6" fill="url(#g6fur)"/><rect x="100" y="160" width="32" height="12" rx="6" fill="url(#g6fur)"/>
-          <path d="M88 150 q-4 -16 6 -24 M92 140 l-8 -4 M94 132 l8 -4" stroke="#2f7a3f" stroke-width="3" stroke-linecap="round" fill="none"/>
-          <g transform="translate(64 196) rotate(-6)"><rect width="38" height="16" rx="3" fill="#fdf4dc"/><text x="19" y="12" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="13" fill="#b8323a">Diuța</text></g>
-          <rect x="40" y="110" width="130" height="140" fill="#fff" fill-opacity="0"/>
+          <ellipse class="glow" cx="104" cy="226" rx="70" ry="14" fill="#ffd27a" opacity="0"/>
+          <ellipse cx="104" cy="230" rx="62" ry="8" fill="#000" opacity=".4"/>
+          <g style="filter:brightness(.8)"><use href="#g6m" x="88" y="124" width="26" height="28"/><use href="#g6m" x="104" y="130" width="24" height="26"/><use href="#g6herBoot" x="90" y="130" width="64" height="83"/><use href="#g6herCuff" x="90" y="130" width="64" height="83"/></g>
+          <path d="M66 140 q-6 -18 4 -30 M70 124 l-9 -5 M72 116 l9 -6 M68 132 l-8 1" stroke="#2f7a3f" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <use href="#g6m" x="46" y="118" width="28" height="30"/><use href="#g6m" x="64" y="112" width="28" height="30"/><use href="#g6m" x="56" y="126" width="24" height="26"/>
+          <use href="#g6herBoot" x="44" y="136" width="66" height="86"/><use href="#g6herCuff" x="44" y="136" width="66" height="86"/>
+          <g transform="translate(58 200) rotate(-6)"><rect width="40" height="17" rx="3" fill="#fdf4dc" stroke="#d9c39a"/><circle cx="5" cy="8.5" r="1.6" fill="#b8323a"/><text x="22" y="13" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="13" fill="#b8323a">Diuța</text></g>
+          <rect x="36" y="100" width="134" height="140" fill="#fff" fill-opacity="0"/>
         </g>
         <!-- ghetuțele lui -->
         <g id="g6his" class="hot">
-          <ellipse cx="256" cy="236" rx="58" ry="7" fill="#000" opacity=".35"/>
-          <g transform="translate(244 142) scale(-1 1) translate(-60 0)"><use href="#g6boot" width="60" height="76" y="18" fill="url(#g6brown)"/></g>
-          <g transform="translate(282 146) scale(-1 1) translate(-60 0)"><use href="#g6boot" width="60" height="76" y="14" fill="url(#g6brown)"/></g>
-          <path d="M262 168 C258 140 262 110 268 84 M264 128 L252 112 M266 112 L278 98 M263 146 L276 134 M268 96 L262 86" stroke="#6b4a2a" stroke-width="3" stroke-linecap="round" fill="none"/>
-          <path d="M262 150 l-8 -6 l3 10z M262 150 l8 -6 l-3 10z" fill="#c8323c"/>
-          <g transform="translate(286 154) rotate(10)"><rect width="34" height="24" rx="2" fill="#fdf4dc" stroke="#c8b48a"/><text x="17" y="16" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="9" fill="#b8323a">de la M.N.</text></g>
-          <g transform="translate(250 196) rotate(5)"><rect width="34" height="16" rx="3" fill="#fdf4dc"/><text x="17" y="12" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="13" fill="#2b2140">Bobi</text></g>
-          <rect x="200" y="76" width="150" height="174" fill="#fff" fill-opacity="0"/>
+          <ellipse class="glow" cx="262" cy="226" rx="70" ry="14" fill="#ffd27a" opacity="0"/>
+          <ellipse cx="262" cy="230" rx="64" ry="8" fill="#000" opacity=".4"/>
+          <g fill="none" stroke-linecap="round">
+            <path d="M262 160 C258 130 256 104 264 74" stroke="#5b3a1f" stroke-width="3.4"/>
+            <path d="M266 160 C268 128 274 102 286 80" stroke="#6b4a2a" stroke-width="2.8"/>
+            <path d="M258 160 C252 132 244 112 240 92" stroke="#5b3a1f" stroke-width="2.6"/>
+            <path d="M260 120 l-12 -10 M262 104 l10 -12 M270 116 l12 -6 M276 98 l8 -10 M250 128 l-10 -4 M245 108 l-8 -6" stroke="#6b4a2a" stroke-width="1.8"/>
+            <g fill="#7a9a4a" stroke="none"><circle cx="248" cy="110" r="1.6"/><circle cx="272" cy="92" r="1.6"/><circle cx="282" cy="110" r="1.6"/><circle cx="238" cy="102" r="1.6"/></g>
+          </g>
+          <path d="M252 140 q10 -6 20 0 q-10 6 -20 0z" fill="#c8323c"/><path d="M262 140 l-9 -8 l2 12z M262 140 l10 -7 l-3 12z" fill="#e0505b"/><circle cx="262" cy="140" r="2.6" fill="#a4202b"/>
+          <g transform="translate(330 138) scale(-1 1)" style="filter:brightness(.78)"><use href="#g6hisBoot" width="66" height="85"/></g>
+          <g transform="translate(296 142) scale(-1 1)"><use href="#g6hisBoot" width="68" height="88"/></g>
+          <g transform="translate(278 150) rotate(8)"><rect width="38" height="24" rx="2" fill="#fdf4dc" stroke="#c8b48a"/><path d="M0 0 L19 12 L38 0" fill="none" stroke="#c8b48a"/><text x="19" y="20" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="9" fill="#b8323a">de la M.N.</text></g>
+          <g transform="translate(244 202) rotate(5)"><rect width="36" height="17" rx="3" fill="#fdf4dc" stroke="#d9c39a"/><circle cx="5" cy="8.5" r="1.6" fill="#2b2140"/><text x="20" y="13" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="13" fill="#2b2140">Bobi</text></g>
+          <rect x="200" y="66" width="150" height="176" fill="#fff" fill-opacity="0"/>
         </g>
       </svg>
       <div class="mnote" id="mnote"><p>Dragă Bobi,<br>am citit scrisoarea ta. Pentru că anul ăsta n-ai fost chiar cuminte și ai mai neglijat-o pe Diuța, primești o nuieluță. La anul să fii bebeu cuminte!</p><p class="sig">— Moș Nicolae</p></div>
     </div>
     <div class="g-hint" id="gHint">Atinge ghetuțele lui Bobi… și apoi decojește mandarinele tale 🍊</div>
-    <div class="mand" id="mand"></div>
-    <div class="pola6"><div class="board" id="board"></div><div class="develop" id="develop"></div><div class="pcap" id="pcap"></div></div>
+    <div id="g6rest"><div class="mand" id="mand"></div>
+    <div class="pola6"><div class="board" id="board"></div><div class="develop" id="develop"></div><div class="pcap" id="pcap"></div></div></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -1678,12 +1720,20 @@ const gModal = document.getElementById("gModal"), mandEl = document.getElementBy
       pcapEl = document.getElementById("pcap"), gHint = document.getElementById("gHint"), mnote = document.getElementById("mnote");
 const gState = () => (state.g6 = state.g6 || { peeled: [] });
 const MAND_SVG = `<svg viewBox="-50 -50 100 100">
-  <g class="segs"><circle r="38" fill="#ffb347"/><g stroke="#f08a1c" stroke-width="1.6" fill="none">${Array.from({length:10},(_,i)=>{const a=i*36*Math.PI/180;return `<path d="M0 0 L${(38*Math.cos(a)).toFixed(1)} ${(38*Math.sin(a)).toFixed(1)}"/>`}).join("")}</g><circle r="38" fill="none" stroke="#fff2d6" stroke-width="3"/><circle r="5" fill="#fff2d6"/></g>
-  <path class="peel-l" d="M-40 0 A40 40 0 0 0 -8 39 L-4 10 Z" fill="url(#g6man)"/>
-  <path class="peel-r" d="M40 0 A40 40 0 0 1 8 39 L4 10 Z" fill="url(#g6man)"/>
-  <g class="peel-top"><path d="M-40 0 A40 40 0 0 1 40 0 L8 39 A40 40 0 0 1 -8 39 Z" fill="url(#g6man)"/><path d="M-8 39 L-4 10 M8 39 L4 10" stroke="#c9640c" stroke-width="1" opacity=".45"/><circle cx="-14" cy="-18" r="9" fill="#fff" opacity=".3"/>
-    <path d="M0 -38 q8 -14 22 -10 q-8 10 -22 10z" fill="#3e9a4b"/><path d="M0 -38 v-6" stroke="#5a3a1a" stroke-width="3"/></g>
-  <g fill="#b9580a" opacity=".25"><circle cx="16" cy="-6" r="1.4"/><circle cx="-20" cy="10" r="1.4"/><circle cx="6" cy="18" r="1.4"/><circle cx="-6" cy="-26" r="1.4"/></g>
+  <defs><radialGradient id="mdSeg" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#ffd27a"/><stop offset=".7" stop-color="#ffaa3c"/><stop offset="1" stop-color="#f08a1c"/></radialGradient></defs>
+  <g class="segs"><circle r="40" fill="#fff4dc"/><circle r="36" fill="url(#mdSeg)"/>
+    <g stroke="#fff4dc" stroke-width="2" fill="none" opacity=".9">${Array.from({length:10},(_,i)=>{const a=i*36*Math.PI/180;return `<path d="M0 0 L${(36*Math.cos(a)).toFixed(1)} ${(36*Math.sin(a)).toFixed(1)}"/>`}).join("")}</g>
+    <g fill="#fff" opacity=".35">${Array.from({length:10},(_,i)=>{const a=(i*36+18)*Math.PI/180;return `<ellipse cx="${(22*Math.cos(a)).toFixed(1)}" cy="${(22*Math.sin(a)).toFixed(1)}" rx="3" ry="1.4" transform="rotate(${i*36+18} ${(22*Math.cos(a)).toFixed(1)} ${(22*Math.sin(a)).toFixed(1)})"/>`}).join("")}</g>
+    <circle r="5" fill="#fff4dc"/></g>
+  <g filter="url(#g6peelTex)">
+    <path class="peel-l" d="M-40 0 A40 40 0 0 0 -8 39 L-4 10 Z" fill="url(#g6man)"/>
+    <path class="peel-r" d="M40 0 A40 40 0 0 1 8 39 L4 10 Z" fill="url(#g6man)"/>
+    <path class="peel-top" d="M-40 0 A40 40 0 0 1 40 0 L8 39 A40 40 0 0 1 -8 39 Z" fill="url(#g6man)"/>
+  </g>
+  <g class="peel-top"><ellipse cx="-14" cy="-18" rx="11" ry="7" fill="#fff" opacity=".32" transform="rotate(-30 -14 -18)"/><circle cx="-20" cy="-22" r="2.4" fill="#fff" opacity=".6"/>
+    <path d="M0 -38 v-6" stroke="#5a3a1a" stroke-width="3" stroke-linecap="round"/>
+    <path d="M1 -42 q10 -14 26 -9 q-10 12 -26 9z" fill="#3e9a4b"/><path d="M2 -42 q10 -6 22 -8" stroke="#8fd19a" stroke-width="1" fill="none"/>
+    <g fill="#b9580a" opacity=".3"><circle cx="16" cy="-6" r="1.3"/><circle cx="-20" cy="10" r="1.3"/><circle cx="6" cy="18" r="1.3"/><circle cx="-6" cy="-26" r="1.3"/><circle cx="24" cy="12" r="1.3"/><circle cx="-26" cy="-8" r="1.3"/></g></g>
 </svg>`;
 mandEl.innerHTML = G_WORDS.map((_,i)=>`<button class="md" data-i="${i}" aria-label="Mandarina ${i+1}">${MAND_SVG}</button>`).join("");
 boardEl.innerHTML = G_WORDS.map((w,i)=>`<div class="slot"><div class="pc" id="pc${i}"><div class="fw"><span>${w}</span></div><div class="bk" style="background-position:${(i%2)*100}% ${Math.floor(i/2)*50}%"></div></div></div>`).join("");
@@ -1704,8 +1754,17 @@ function gRender(){
   mandEl.querySelectorAll(".md").forEach(m=>m.classList.toggle("peeled", st.peeled.includes(+m.dataset.i)));
   boardEl.classList.remove("done"); [...pcapEl.children].forEach(c=>c.classList.remove("in"));
   boardEl.querySelectorAll(".pc").forEach((p,i)=>{ p.classList.toggle("in", st.peeled.includes(i)); p.classList.remove("flip"); });
+  gStage();
+  if (!st.open) return;
   if (st.peeled.length===G_WORDS.length) gFinish(false);
-  else gHint.textContent = st.peeled.length ? `Ai decojit ${st.peeled.length} din 6 mandarine 🍊` : "Atinge ghetuțele lui Bobi… și apoi decojește mandarinele tale 🍊";
+  else gHint.textContent = st.peeled.length ? `Ai decojit ${st.peeled.length} din 6 mandarine 🍊` : "Decojește mandarinele din ghetuțele tale 🍊";
+}
+function gStage(){
+  const st = gState(), his = document.getElementById("g6his"), her = document.getElementById("g6her");
+  his.classList.toggle("pulse", !st.read); her.classList.toggle("pulse", !!st.read && !st.open);
+  document.getElementById("g6rest").classList.toggle("on", !!st.open);
+  if (!st.read) gHint.textContent = "Moșul a lăsat ceva și pentru Bobi… atinge ghetuțele lui 👢";
+  else if (!st.open) gHint.textContent = "Acum atinge ghetuțele tale 👢🍊";
 }
 mandEl.addEventListener("click", e=>{
   const m = e.target.closest(".md"); if (!m) return; e.stopPropagation();
@@ -1723,13 +1782,18 @@ mandEl.addEventListener("click", e=>{
     }, 900);
   }, 650));
 });
-document.getElementById("g6his").addEventListener("click", e=>{ e.stopPropagation(); mnote.classList.add("on"); });
-document.getElementById("g6her").addEventListener("click", e=>{ e.stopPropagation(); mandEl.scrollIntoView({behavior:"smooth", block:"center"}); });
-mnote.addEventListener("click", e=>{ e.stopPropagation(); mnote.classList.remove("on"); });
+document.getElementById("g6his").addEventListener("click", e=>{ e.stopPropagation(); mnote.classList.add("on"); const st = gState(); if (!st.read){ st.read = true; save(); } });
+document.getElementById("g6her").addEventListener("click", e=>{
+  e.stopPropagation(); const st = gState();
+  if (!st.read){ toast("Întâi vezi ce i-a lăsat Moșul lui Bobi 😏"); return; }
+  if (!st.open){ st.open = true; save(); gRender(); const r = e.currentTarget.getBoundingClientRect(); confetti(r.left+r.width/2, r.top+r.height/2, 70); }
+  setTimeout(()=>mandEl.scrollIntoView({behavior:"smooth", block:"start"}), 250);
+});
+mnote.addEventListener("click", e=>{ e.stopPropagation(); mnote.classList.remove("on"); gStage(); });
 function openBoots(){ gTimers.forEach(clearTimeout); gTimers = []; mnote.classList.remove("on"); gRender(); gModal.scrollTop = 0; gModal.classList.add("show"); }
 function closeBoots(){ gTimers.forEach(clearTimeout); document.querySelectorAll(".flyer").forEach(f=>f.remove()); gModal.classList.remove("show"); }
 document.getElementById("gX").addEventListener("click", e=>{ e.stopPropagation(); closeBoots(); });
-gModal.addEventListener("click", e=>{ if (e.target===gModal) closeBoots(); else mnote.classList.remove("on"); });
+gModal.addEventListener("click", e=>{ if (e.target===gModal) closeBoots(); else if (mnote.classList.contains("on")){ mnote.classList.remove("on"); gStage(); } });
 addEventListener("keydown", e=>{ if (e.key==="Escape" && gModal.classList.contains("show")) closeBoots(); });
 
 /* ---------- toast ---------- */
