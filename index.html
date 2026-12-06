@@ -761,10 +761,19 @@ h1 span:hover{animation:bob .6s ease}
 .sleeves{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .sl{position:relative;aspect-ratio:1;border:0;padding:0;cursor:pointer;border-radius:4px;overflow:visible;background:none;-webkit-tap-highlight-color:transparent}
 .sl .disc{position:absolute;inset:6%;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 1px,#1d1d1d 1px 2.4px);transition:transform .6s cubic-bezier(.3,1.3,.5,1);box-shadow:0 2px 6px rgba(0,0,0,.5)}
-.sl:hover .disc,.sl.cur .disc{transform:translateY(-22%)}
+.sl:hover .disc{transform:translateY(-12%)}
+.sl.out .disc{transform:translateY(-62%);transition:transform .55s cubic-bezier(.3,1.2,.5,1)}
+.sl.gone .disc{opacity:0}
+.vfly{position:fixed;z-index:80;border-radius:50%;pointer-events:none;background:radial-gradient(circle,transparent 0 31%,#0d0d0d 31.5% 33%,transparent 33.5%),repeating-radial-gradient(circle,#111 0 1px,#1c1c1c 1px 2.2px,#0e0e0e 2.2px 3px),#111;box-shadow:0 14px 30px rgba(0,0,0,.6);transition:left .9s cubic-bezier(.4,0,.2,1),top .9s cubic-bezier(.4,0,.2,1),width .9s cubic-bezier(.4,0,.2,1),height .9s cubic-bezier(.4,0,.2,1),transform .9s}
+.vfly::after{content:"";position:absolute;left:50%;top:50%;width:33%;height:33%;border-radius:50%;transform:translate(-50%,-50%);background:var(--lbl);background-size:cover;background-position:center;box-shadow:0 0 0 2px rgba(0,0,0,.6)}
+.vinyl.empty{opacity:.15}
+.vinyl{transition:opacity .3s}
 .sl .cov{position:absolute;inset:0;border-radius:4px;background:var(--cov),var(--fb);background-size:cover;background-position:center;box-shadow:0 8px 16px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.15);overflow:hidden}
 .sl .cov::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.25),rgba(255,255,255,0) 40%,rgba(0,0,0,.25))}
-.sl .cap{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 6px;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,0));text-align:left;color:#fff;line-height:1.1}
+.sl .cap{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 6px;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,0));text-align:left;color:#fff;line-height:1.1;opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s}
+.sl.rev .cap{opacity:1;transform:none}
+.sl .q{position:absolute;right:6px;bottom:6px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font:700 .85rem/24px "Fraunces",serif;text-align:center;transition:opacity .4s}
+.sl.rev .q{opacity:0}
 .sl .cap b{display:block;font:600 .74rem "Fraunces",serif}
 .sl .cap small{display:block;font-size:.62rem;opacity:.8}
 .sl .num{position:absolute;left:6px;top:6px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font:600 .7rem/20px "Fraunces",serif;text-align:center}
@@ -1899,12 +1908,12 @@ const vModal = document.getElementById("vModal"), vinyl = document.getElementByI
       vSong = document.getElementById("vSong"), vHint = document.getElementById("vHint"), vPlayer = document.getElementById("vPlayer"), sleevesEl = document.getElementById("sleeves");
 const vState = () => (state.v7 = state.v7 || { played: [] });
 const covUrl = i => `url(ziua7-${i+1}.jpg)`;
-sleevesEl.innerHTML = SONGS.map((s,i)=>`<button class="sl" data-i="${i}" style="--cov:${covUrl(i)};--fb:${s.fb}"><span class="disc"></span><span class="cov"><span class="num">${i+1}</span><span class="cap"><b>${s.t}</b><small>${s.a}</small></span></span><span class="ok">✓</span></button>`).join("");
-let vCtrl = null, vApiTried = false, vCur = -1, vFallbackTimer = null;
+sleevesEl.innerHTML = SONGS.map((s,i)=>`<button class="sl" data-i="${i}" style="--cov:${covUrl(i)};--fb:${s.fb}"><span class="disc"></span><span class="cov"><span class="num">${i+1}</span><span class="cap"><b>${s.t}</b><small>${s.a}</small></span><span class="q">?</span></span><span class="ok">✓</span></button>`).join("");
+let vCtrl = null, vApiTried = false, vCur = -1, vFallbackTimer = null, vBusy = false; const vRevealed = new Set();
 function vSpin(on){ vinyl.classList.add("spin"); vinyl.classList.toggle("paused", !on); arm.classList.toggle("on", on); led.classList.toggle("on", on); }
 function vMarkPlayed(i){ const st = vState(); if (!st.played.includes(i)){ st.played.push(i); save(); } vRenderSleeves();
   if (st.played.length===SONGS.length) vHint.textContent = "Ai ascultat toate melodiile noastre ♥"; }
-function vRenderSleeves(){ const st = vState(); sleevesEl.querySelectorAll(".sl").forEach(b=>{ const i=+b.dataset.i; b.classList.toggle("played", st.played.includes(i)); b.classList.toggle("cur", i===vCur); }); }
+function vRenderSleeves(){ const st = vState(); sleevesEl.querySelectorAll(".sl").forEach(b=>{ const i=+b.dataset.i; b.classList.toggle("played", st.played.includes(i)); b.classList.toggle("cur", i===vCur); b.classList.toggle("rev", st.played.includes(i) || vRevealed.has(i)); }); }
 function vLoadApi(){
   if (vApiTried) return; vApiTried = true;
   window.onSpotifyIframeApiReady = (API) => {
@@ -1923,20 +1932,43 @@ function vLoadApi(){
 }
 function vFallback(i){
   document.getElementById("vEmbed").innerHTML = `<iframe src="https://open.spotify.com/embed/track/${SONGS[i].id}?utm_source=generator&theme=0" height="80" allow="autoplay; clipboard-write; encrypted-media" loading="lazy"></iframe>`;
-  vHint.textContent = "Apasă ▶ în player ca să pornească 🎶";
+  if (!vBusy) vHint.textContent = "Apasă ▶ în player ca să pornească 🎶";
 }
 function vPick(i){
-  vCur = i; const s = SONGS[i];
-  vLabel.style.setProperty("--lbl", `${covUrl(i)}, ${s.fb}`);
-  vinyl.classList.remove("spin"); void vinyl.offsetWidth;
-  vLine.classList.remove("show"); setTimeout(()=>{ vLine.textContent = s.line; vSong.textContent = `${s.t} · ${s.a}`; vLine.classList.add("show"); }, 250);
-  vPlayer.classList.add("show"); vRenderSleeves();
-  vSpin(true); vHint.textContent = "Acul coboară… dacă nu pornește singură, apasă ▶ în player.";
-  clearTimeout(vFallbackTimer); vFallbackTimer = setTimeout(()=>vMarkPlayed(i), 4000);
+  if (vBusy) return; vBusy = true;
+  const s = SONGS[i], btn = sleevesEl.querySelector(`.sl[data-i="${i}"]`);
+  // oprește ce cânta
+  try { if (vCtrl && vCtrl!=="fallback") vCtrl.pause(); } catch(_){}
+  arm.classList.remove("on"); led.classList.remove("on"); vinyl.classList.add("paused");
+  vLine.classList.remove("show"); vSong.textContent = ""; vHint.textContent = "Se scoate vinilul din cutie…";
+  sleevesEl.querySelectorAll(".sl").forEach(x=>x.classList.remove("out","gone"));
+  vCur = i; vRenderSleeves(); btn.classList.add("out");
   if (!vApiTried) vLoadApi();
-  else if (vCtrl === "fallback") vFallback(i);
-  else if (vCtrl){ try { vCtrl.loadUri(`spotify:track:${s.id}`); vCtrl.play(); } catch(_){} }
-  document.querySelector("#vModal .tt").scrollIntoView({behavior:"smooth", block:"start"});
+  else if (vCtrl && vCtrl!=="fallback"){ try { vCtrl.loadUri(`spotify:track:${s.id}`); } catch(_){} }
+  setTimeout(()=>{
+    const d = btn.querySelector(".disc").getBoundingClientRect();
+    document.querySelector("#vModal .tt").scrollIntoView({behavior:"smooth", block:"start"});
+    const fly = document.createElement("div"); fly.className = "vfly";
+    fly.style.setProperty("--lbl", `${covUrl(i)}, ${s.fb}`);
+    Object.assign(fly.style, {left:d.left+"px", top:d.top+"px", width:d.width+"px", height:d.height+"px"});
+    document.body.appendChild(fly); btn.classList.add("gone"); vinyl.classList.add("empty");
+    setTimeout(()=>{
+      const t = vinyl.getBoundingClientRect();
+      Object.assign(fly.style, {left:t.left+"px", top:t.top+"px", width:t.width+"px", height:t.height+"px", transform:"rotate(200deg)"});
+    }, 450);
+    setTimeout(()=>{
+      vLabel.style.setProperty("--lbl", `${covUrl(i)}, ${s.fb}`);
+      vinyl.classList.remove("empty"); fly.remove(); btn.classList.remove("out","gone");
+      vRevealed.add(i); vRenderSleeves();
+      vSong.textContent = `${s.t} · ${s.a}`; vLine.textContent = s.line; vLine.classList.add("show");
+      vPlayer.classList.add("show"); vSpin(true);
+      vHint.textContent = "Dacă nu pornește singură, apasă ▶ în player 🎶";
+      clearTimeout(vFallbackTimer); vFallbackTimer = setTimeout(()=>vMarkPlayed(i), 4000);
+      if (vCtrl === "fallback") vFallback(i);
+      else if (vCtrl){ try { vCtrl.loadUri(`spotify:track:${s.id}`); vCtrl.play(); } catch(_){} }
+      vBusy = false;
+    }, 1500);
+  }, 550);
 }
 sleevesEl.addEventListener("click", e=>{ const b = e.target.closest(".sl"); if (!b) return; e.stopPropagation(); vPick(+b.dataset.i); });
 function openVinyl(){ vRenderSleeves(); vModal.scrollTop = 0; vModal.classList.add("show");
