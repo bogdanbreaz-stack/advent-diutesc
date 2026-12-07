@@ -884,6 +884,13 @@ h1 span:hover{animation:bob .6s ease}
 .cht .b{overflow:visible}
 .gticket.used{filter:grayscale(.85) brightness(.8);opacity:.7}
 .claim.sure{background:#c8323c;box-shadow:0 6px 0 #7a1220,0 10px 18px rgba(0,0,0,.25)}
+.cert-ov{position:fixed;inset:0;z-index:95;display:none;place-items:center;padding:16px;background:rgba(8,6,22,.88)}
+.cert-ov.show{display:grid;animation:rise .5s ease}
+.cert-box{position:relative;width:min(400px,92vw);max-height:94vh;overflow:auto;text-align:center;padding:16px 14px 18px;border-radius:18px;background:linear-gradient(180deg,#2a0f4a,#140827);border:1px solid rgba(255,210,63,.4)}
+.cert-box .x{position:absolute;top:6px;right:12px;border:0;background:none;color:#fff;font-size:1.8rem;cursor:pointer}
+.cert-h{font:800 1.3rem "Fredoka","Fraunces",sans-serif;color:#ffe28a;margin:4px 0 12px}
+.cert-box img{display:block;width:100%;border-radius:8px;box-shadow:0 10px 24px rgba(0,0,0,.5);-webkit-touch-callout:default}
+.cert-tip{margin-top:10px;font:italic 500 .82rem "Fraunces",serif;color:#e7d9bf}
 .claim-note{margin-top:10px;font:italic 500 .82rem "Fraunces",serif;color:#5a3a06;opacity:.85}
 button.claim{border:0;cursor:pointer}
 .chgrid.shuffle .cht{animation:shuf .5s ease-in-out 3}
@@ -1455,7 +1462,14 @@ Te iubesc tare, tare și îți doresc un advent calendar drăguț!</p>
     <div id="ctWallet"></div>
   </div>
 </div>
-<div class="ct-bonus" id="ctBonus"><div class="rays"></div><div class="bt"><b>SPIN BONUS!</b><span>Roata se oprește sigur pe un joc 🎰</span></div></div>
+<div class="cert-ov" id="certOv"><div class="cert-box">
+  <button class="x" id="certX" aria-label="Închide">×</button>
+  <div class="cert-h">Dovada premiului tău 🎟️</div>
+  <img id="certImg" alt="Certificatul premiului">
+  <button class="claim" id="certSave">Salvează în galerie 📸</button>
+  <div class="cert-tip">Sau ține apăsat pe imagine și alege „Salvează imaginea”.</div>
+</div></div>
+<div class="ct-bonus" id="ctBonus"><div class="rays"></div><div class="bt"><b>SPIN BONUS!</b><span>Încă o învârtire, din partea casei 🎁</span></div></div>
 <div class="modal" id="soonModal" role="dialog" aria-modal="true" aria-label="Ziua 8">
   <div class="wcard" style="padding:36px 22px 28px">
     <button class="x" onclick="event.stopPropagation();this.closest('.modal').classList.remove('show')" aria-label="Închide">×</button>
@@ -2139,14 +2153,14 @@ document.getElementById("soonModal").addEventListener("click", e=>{ if (e.target
 const WHEEL_READY = true;
 const NOW = "oricând, chiar și acum";
 const CT_SEGS = [
-  { t:"Seară de film", s:"+ ciocolată caldă", c1:"#ff5a6a", c2:"#c1121f", tx:"#fff" },
+  { e:"🎬", t:"Seară de film", s:"+ ciocolată caldă", c1:"#ff5a6a", c2:"#c1121f", tx:"#fff" },
   { game:"plinko", t:"PLINKO", c1:"#ff6ad5", c2:"#9b0f78", tx:"#fff" },
-  { t:"Masaj de 20 de minute", c1:"#ffb36b", c2:"#e06a12", tx:"#fff" },
-  { t:"Mic dejun la pat", c1:"#43c6b5", c2:"#11796c", tx:"#fff" },
+  { e:"💆", t:"Masaj de 20 de minute", c1:"#ffb36b", c2:"#e06a12", tx:"#fff" },
+  { e:"🥞", t:"Mic dejun la pat", c1:"#43c6b5", c2:"#11796c", tx:"#fff" },
   { game:"cash", t:"CASH HUNT", c1:"#3ff0a0", c2:"#0b7a47", tx:"#fff" },
-  { t:"Joker: câștigi o ceartă", c1:"#9b7ae0", c2:"#4b2a8a", tx:"#fff" },
-  { t:"Seară fără telefoane", c1:"#4f78c4", c2:"#162d5e", tx:"#fff" },
-  { t:"Ieșire într-un loc ales de tine", c1:"#ffe28a", c2:"#d9a521", tx:"#5a3a06" },
+  { e:"🃏", t:"Joker: câștigi o ceartă", c1:"#9b7ae0", c2:"#4b2a8a", tx:"#fff" },
+  { e:"📵", t:"Seară fără telefoane", c1:"#4f78c4", c2:"#162d5e", tx:"#fff" },
+  { e:"🗺️", t:"Ieșire într-un loc ales de tine", c1:"#ffe28a", c2:"#d9a521", tx:"#5a3a06" },
 ];
 const BIG = {
   zi:    { e:"👑", t:"JACKPOT: Ziua scrisă de tine", d:"Scrii tu programul unei zile întregi, oră cu oră, și Bobi îl urmează exact.", v:"când se întoarce Bobi", jack:true },
@@ -2218,9 +2232,9 @@ function ctRender(){
     const tag = tk.jack ? '<span class="gt-tag jk">👑 Jackpot</span>' : tk.src==="plinko" ? '<span class="gt-tag pl">Plinko</span>' : tk.src==="cash" ? '<span class="gt-tag ch">Cash Hunt</span>' : '<span class="gt-tag">Roată</span>';
     return `<div class="gticket show${tk.jack?" jackpot":""}${claimedAny && !tk.claimed ? " used" : ""}">${tag}<div class="gt-eb">bilet câștigător ${n+1}</div><div class="gt-prize">${tk.e?tk.e+" ":""}${tk.t}</div>${tk.d?`<div style="font:italic 500 .88rem 'Fraunces',serif;margin:-4px 6px 8px;opacity:.85">${tk.d}</div>`:""}
       <div class="gt-meta"><span>Valabil<b>${tk.v}</b></span><span style="text-align:right">Nr. bilet<b>${tk.no}</b></span></div>
-      ${tk.claimed ? `<button class="claim" data-n="${n}" data-dl="1">Descarcă din nou dovada 📄</button><div class="claimed" style="display:block">✅ Premiul ales! Trimite-i PDF-ul lui Bobi 😌</div>`
+      ${tk.claimed ? `<button class="claim" data-n="${n}" data-dl="1">Vezi din nou dovada 🎟️</button><div class="claimed" style="display:block">✅ Premiul ales! Trimite-i poza lui Bobi 😌</div>`
         : claimedAny ? `<div class="claimed" style="display:block;opacity:.75">Ai ales deja alt premiu</div>`
-        : `<button class="claim" data-n="${n}">Revendică premiul 📄</button><div class="claim-note">Poți revendica <b>un singur</b> premiu din toate.</div>`}</div>`;
+        : `<button class="claim" data-n="${n}">Revendică premiul 🎟️</button><div class="claim-note">Poți revendica <b>un singur</b> premiu din toate.</div>`}</div>`;
   }).join("");
 }
 ctWallet.addEventListener("click", e=>{
@@ -2228,10 +2242,12 @@ ctWallet.addEventListener("click", e=>{
   const st = ctState(), n = +a.dataset.n, tk = st.tickets[n];
   if (a.dataset.dl){ ctPdf(tk); return; }
   if (st.tickets.some(t=>t.claimed)) return;
-  if (!a.dataset.sure){ a.dataset.sure = "1"; a.textContent = "Sigur? Apasă din nou ✓"; a.classList.add("sure"); setTimeout(()=>{ if (a.isConnected && !tk.claimed){ delete a.dataset.sure; a.textContent = "Revendică premiul 📄"; a.classList.remove("sure"); } }, 4000); return; }
+  if (!a.dataset.sure){ a.dataset.sure = "1"; a.textContent = "Sigur? Apasă din nou ✓"; a.classList.add("sure"); setTimeout(()=>{ if (a.isConnected && !tk.claimed){ delete a.dataset.sure; a.textContent = "Revendică premiul 🎟️"; a.classList.remove("sure"); } }, 4000); return; }
   tk.claimed = true; tk.claimedAt = Date.now(); save(); ctRender(); ctPdf(tk);
   const r = a.getBoundingClientRect(); confetti(r.left + r.width/2, r.top, 160);
 });
+document.getElementById("certX").addEventListener("click", e=>{ e.stopPropagation(); document.getElementById("certOv").classList.remove("show"); });
+document.getElementById("certOv").addEventListener("click", e=>{ if (e.target.id==="certOv") e.target.classList.remove("show"); });
 function ctCertCanvas(tk){
   const W = 1240, H = 1754, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
   const g = x.createLinearGradient(0,0,W,H); g.addColorStop(0,"#fffaf0"); g.addColorStop(1,"#f6e6c2"); x.fillStyle = g; x.fillRect(0,0,W,H);
@@ -2258,18 +2274,20 @@ function ctCertCanvas(tk){
   x.fillStyle = "rgba(200,50,60,.9)"; x.textAlign = "center"; x.font = "800 29px Fraunces, Georgia, serif"; x.fillText("REVENDICAT", 0, 10); x.font = "600 16px Fraunces, Georgia, serif"; x.fillText("POLUL NORD", 0, 42); x.fillText("✦ 2026 ✦", 0, -30); x.restore();
   return c;
 }
-function ctLoadJsPdf(){ return new Promise((res,rej)=>{ if (window.jspdf) return res(window.jspdf); const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"; sc.onload = ()=>res(window.jspdf); sc.onerror = rej; document.head.appendChild(sc); }); }
 async function ctPdf(tk){
-  const name = "Premiu-Diuta-" + tk.no;
   try { await document.fonts.ready; } catch(_){}
-  const c = ctCertCanvas(tk);
-  try {
-    const { jsPDF } = await ctLoadJsPdf();
-    const pdf = new jsPDF({ unit:"mm", format:"a4" }); pdf.addImage(c.toDataURL("image/jpeg", .92), "JPEG", 0, 0, 210, 297); pdf.save(name + ".pdf");
-  } catch(_){
-    c.toBlob(b=>{ const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name + ".png"; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 2000); }, "image/png");
-  }
-  toast("📄 Dovada premiului s-a descărcat!");
+  const c = ctCertCanvas(tk), url = c.toDataURL("image/jpeg", .9), name = "Premiu-Diuta-" + tk.no + ".jpg";
+  const ov = document.getElementById("certOv"); document.getElementById("certImg").src = url; ov.classList.add("show");
+  const btn = document.getElementById("certSave");
+  btn.onclick = async (e) => {
+    e.stopPropagation();
+    try {
+      const blob = await (await fetch(url)).blob(), file = new File([blob], name, { type:"image/jpeg" });
+      if (navigator.canShare && navigator.canShare({ files:[file] })){ await navigator.share({ files:[file], title:"Premiul meu de la Bobi" }); return; }
+    } catch(err){ if (err && err.name === "AbortError") return; }
+    const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); setTimeout(()=>a.remove(), 1000);
+    toast("📸 Imaginea s-a salvat!");
+  };
 }
 function ctTicket(obj, src){
   const st = ctState(); st.tickets.push(Object.assign({ no:"CD" + String(Date.now()).slice(-6), src }, obj)); save(); ctRender();
@@ -2301,7 +2319,7 @@ function ctSpinTo(i, bonus){
     st.angle = target; if (!bonus) st.left -= 1; ctBulbs("idle");
     const s = CT_SEGS[i], rb = ctSvg.getBoundingClientRect(); confetti(rb.left+rb.width/2, rb.top+rb.height/2, s.game ? 220 : 120);
     if (s.game){ st.gotGame = true; st.pending = s.game; save(); ctHint.textContent = s.game==="plinko" ? "⚪ PLINKO! Hai la joc!" : "🎯 CASH HUNT! Hai la joc!"; setTimeout(()=>ctOpenGame(s.game), 1200); return; }
-    save(); ctTicket({ t: s.t + (s.s ? " " + s.s : ""), v:"când se întoarce Bobi" }, "wheel"); ctAfter();
+    save(); ctTicket({ e:s.e, t: s.t + (s.s ? " " + s.s : ""), v:"când se întoarce Bobi" }, "wheel"); ctAfter();
   })(t0);
 }
 ctSpin.addEventListener("click", e=>{ e.stopPropagation(); const st = ctState(); if (ctBusy || st.left<=0 || st.pending) return; ctSpinTo(Math.floor(Math.random()*CT_SEGS.length), false); });
@@ -2451,7 +2469,7 @@ function burst(x, y, n, glyphs){
   }
 }
 document.addEventListener("pointerdown", e=>{
-  if (e.target.closest(".gift, .letter, .ticket, .wcard, .qcard, .fwrap, .fzoom, .nwrap, .gwrap, .vwrap, .rwrap, .ctwrap, .ct-bonus, h1")) return;
+  if (e.target.closest(".gift, .letter, .ticket, .wcard, .qcard, .fwrap, .fzoom, .nwrap, .gwrap, .vwrap, .rwrap, .ctwrap, .ct-bonus, .cert-ov, h1")) return;
   burst(e.clientX, e.clientY, 9, ["❄","✦","❅","♥"]);
 });
 
