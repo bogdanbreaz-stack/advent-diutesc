@@ -2181,7 +2181,7 @@ const CH_KEYS  = ["zi","rest","fort","tur","rasa","kara","duel","prima","caps","
 const ctModal = document.getElementById("ctModal"), ctSvg = document.getElementById("ctSvg"), ctSpin = document.getElementById("ctSpin"),
       ctHint = document.getElementById("ctHint"), ctFlap = document.getElementById("ctFlap"), ctWallet = document.getElementById("ctWallet"),
       plStage = document.getElementById("plStage"), chStage = document.getElementById("chStage"), ctBonus = document.getElementById("ctBonus");
-const ctState = () => (state.r8c = state.r8c || { left:3, tickets:[], gotGame:false, bonusUsed:false, angle:0, pending:null });
+const ctState = () => (state.r8d = state.r8d || { left:3, tickets:[], gotGame:false, bonusUsed:false, angle:0, pending:null });
 const NS8 = "http://www.w3.org/2000/svg";
 /* --- roata --- */
 (function buildCT(){
@@ -2319,10 +2319,16 @@ function ctSpinTo(i, bonus){
     st.angle = target; if (!bonus) st.left -= 1; ctBulbs("idle");
     const s = CT_SEGS[i], rb = ctSvg.getBoundingClientRect(); confetti(rb.left+rb.width/2, rb.top+rb.height/2, s.game ? 220 : 120);
     if (s.game){ st.gotGame = true; st.pending = s.game; save(); ctHint.textContent = s.game==="plinko" ? "⚪ PLINKO! Hai la joc!" : "🎯 CASH HUNT! Hai la joc!"; setTimeout(()=>ctOpenGame(s.game), 1200); return; }
-    save(); ctTicket({ e:s.e, t: s.t + (s.s ? " " + s.s : ""), v:"când se întoarce Bobi" }, "wheel"); ctAfter();
+    save(); ctTicket({ e:s.e, t: s.t + (s.s ? " " + s.s : ""), v:"când se întoarce Bobi", seg:i }, "wheel"); ctAfter();
   })(t0);
 }
-ctSpin.addEventListener("click", e=>{ e.stopPropagation(); const st = ctState(); if (ctBusy || st.left<=0 || st.pending) return; ctSpinTo(Math.floor(Math.random()*CT_SEGS.length), false); });
+ctSpin.addEventListener("click", e=>{
+  e.stopPropagation(); const st = ctState(); if (ctBusy || st.left<=0 || st.pending) return;
+  // primele 3 spin-uri: doar premii simple, fără repetare; jocurile vin abia la spin-ul bonus
+  const won = st.tickets.map(t=>t.seg);
+  const pool = CT_SEGS.map((s,i)=>i).filter(i=>!CT_SEGS[i].game && !won.includes(i));
+  ctSpinTo(pool[Math.floor(Math.random()*pool.length)], false);
+});
 function ctOpenGame(g){ if (g==="plinko") plOpen(); else chOpen(); }
 function ctGameDone(key, src){
   const st = ctState(), p = BIG[key]; st.pending = null;
