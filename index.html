@@ -781,8 +781,6 @@ h1 span:hover{animation:bob .6s ease}
 .sl.played .ok{display:block;animation:stamp .4s cubic-bezier(.3,1.8,.5,1)}
 .sl.cur .cov{box-shadow:0 0 0 3px var(--gold),0 10px 20px rgba(0,0,0,.55)}
 /* ---------- ziua 8: roata norocului ---------- */
-const WHEEL_READY = false;
-document.getElementById("soonModal").addEventListener("click", e=>{ if (e.target.id==="soonModal") e.target.classList.remove("show"); });
 #rModal{overflow:auto;align-items:start;padding:16px 10px 40px}
 .rwrap{position:relative;width:min(420px,94vw);margin:0 auto;text-align:center;opacity:0;transform:translateY(40px);transition:opacity .5s,transform .7s cubic-bezier(.2,1.3,.4,1)}
 #rModal.show .rwrap{opacity:1;transform:none}
@@ -821,6 +819,76 @@ document.getElementById("soonModal").addEventListener("click", e=>{ if (e.target
 .pk:active{transform:translateY(3px);box-shadow:0 1px 0 #b07d1c}
 #wallet .gticket{margin-top:22px}
 .claimed{margin-top:12px;font-family:"Caveat",cursive;font-size:1.3rem;color:#8a1222;display:none}
+/* ---------- ziua 8b: Crazy Time ---------- */
+#ctModal{overflow:auto;align-items:start;padding:14px 10px 40px;background:radial-gradient(ellipse at 50% 0%,rgba(120,40,160,.55),rgba(8,6,22,.94) 60%)}
+.ctwrap{position:relative;width:min(430px,95vw);margin:0 auto;text-align:center;opacity:0;transform:translateY(40px);transition:opacity .5s,transform .7s cubic-bezier(.2,1.3,.4,1)}
+#ctModal.show .ctwrap{opacity:1;transform:none}
+.ctwrap > .x{position:absolute;top:-4px;right:0;border:0;background:none;font-size:1.9rem;color:#fff;cursor:pointer;line-height:1;z-index:6}
+.ct-logo{font:900 2.35rem/1 "Fredoka","Fraunces",sans-serif;letter-spacing:.02em;margin:6px 0 2px;
+  background:linear-gradient(180deg,#fff7c2 0%,#ffd23f 45%,#ff8a00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 #a3127a) drop-shadow(0 0 14px rgba(255,90,200,.55))}
+.ct-sub{font:600 .72rem "Fraunces",serif;letter-spacing:.32em;text-transform:uppercase;color:#ffb3ec}
+.ct-bar{display:flex;justify-content:center;gap:10px;margin:14px 0 6px}
+.ct-chip{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;font:600 .82rem "Fraunces",serif}
+.ct-chip i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(180deg,#ffd23f,#ff8a00);color:#5a1a00;font-weight:800;font-size:.8rem}
+.ct-chip .dots{display:flex;gap:4px}.ct-chip .dots b{width:10px;height:10px;border-radius:50%;background:#ffd23f;box-shadow:0 0 8px #ffd23f}.ct-chip .dots b.off{background:rgba(255,255,255,.18);box-shadow:none}
+.ct-hint{min-height:1.4em;margin:6px 0 10px;font:italic 500 .95rem "Fraunces",serif;color:#ffe9b0}
+.ctbox{position:relative;width:100%;aspect-ratio:1;margin:4px auto 0}
+#ctSvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ct-flap{position:absolute;left:50%;top:-3%;width:12%;transform:translateX(-50%);transform-origin:50% 22%;z-index:3;filter:drop-shadow(0 4px 4px rgba(0,0,0,.6))}
+.ct-flap.tick{animation:tick .12s ease}
+.ct-spin{position:absolute;left:50%;top:50%;width:25%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;cursor:pointer;z-index:4;
+  background:radial-gradient(circle at 35% 28%,#fff6c8,#ffcf3a 45%,#d98a00 80%,#9a5a00);color:#5a2400;font:900 .95rem "Fredoka","Fraunces",sans-serif;letter-spacing:.05em;
+  box-shadow:0 0 0 5px rgba(255,255,255,.18),0 8px 18px rgba(0,0,0,.6),inset 0 -5px 8px rgba(0,0,0,.25),inset 0 4px 6px rgba(255,255,255,.7)}
+.ct-spin:not(:disabled){animation:sealPulse 1.8s ease-in-out infinite}
+.ct-spin:disabled{cursor:default}
+.ctb{transition:fill .15s}
+/* bonus */
+.ct-bonus{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(10,4,30,.82);overflow:hidden}
+.ct-bonus.show{display:grid}
+.ct-bonus .rays{position:absolute;left:50%;top:50%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;
+  background:repeating-conic-gradient(rgba(255,210,63,.22) 0 10deg,rgba(255,60,190,.12) 10deg 20deg);animation:spin 9s linear infinite}
+.ct-bonus .bt{position:relative;text-align:center;animation:bonusIn 1s cubic-bezier(.2,1.6,.4,1) both}
+.ct-bonus .bt b{display:block;font:900 3.4rem/1 "Fredoka","Fraunces",sans-serif;background:linear-gradient(180deg,#fff7c2,#ffd23f 50%,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 0 #a3127a) drop-shadow(0 0 22px rgba(255,90,200,.8));animation:pulseTxt .6s ease-in-out infinite alternate}
+.ct-bonus .bt span{display:block;margin-top:12px;font:600 1rem "Fraunces",serif;color:#fff;letter-spacing:.06em}
+@keyframes bonusIn{from{transform:scale(.2) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes pulseTxt{to{transform:scale(1.07)}}
+/* game stage */
+.stage{display:none;margin-top:14px;padding:16px 14px 18px;border-radius:20px;position:relative;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 40px rgba(0,0,0,.45)}
+.stage.show{display:block;animation:rise .7s ease}
+.st-title{font:900 1.9rem/1 "Fredoka","Fraunces",sans-serif;letter-spacing:.04em;margin-bottom:4px}
+.st-title.pl{background:linear-gradient(180deg,#ffd1f4,#ff4fd2 55%,#b0128c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(255,80,210,.6))}
+.st-title.ch{background:linear-gradient(180deg,#d4ffe9,#2fe08f 55%,#0d8a52);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(47,224,143,.55))}
+.st-sub{font:italic 500 .92rem "Fraunces",serif;color:#ffe9b0;margin-bottom:12px;min-height:1.3em}
+#plSvg{width:100%;display:block}
+.pl-btn,.st-btn{margin-top:12px;border:0;cursor:pointer;font:800 1rem "Fredoka","Fraunces",sans-serif;letter-spacing:.06em;color:#fff;padding:.75em 1.8em;border-radius:99px;
+  background:linear-gradient(180deg,#ff6ad5,#c41d97);box-shadow:0 6px 0 #7d0d5f,0 10px 20px rgba(0,0,0,.4)}
+.st-btn.green{background:linear-gradient(180deg,#3ff0a0,#0f9a5c);box-shadow:0 6px 0 #075a35,0 10px 20px rgba(0,0,0,.4)}
+.pl-btn:disabled,.st-btn:disabled{opacity:.5;cursor:default}
+.pl-btn:active:not(:disabled),.st-btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 #7d0d5f}
+.chgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;perspective:900px}
+.cht{position:relative;aspect-ratio:.82;border:0;padding:0;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.cht.flip{transform:rotateY(180deg)}
+.cht .f,.cht .b{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;padding:4px}
+.cht .f{background:radial-gradient(circle at 35% 25%,#3a2a6a,#1a1238);box-shadow:inset 0 0 0 2px rgba(255,210,63,.55),0 6px 12px rgba(0,0,0,.45);font-size:1.7rem}
+.cht .b{transform:rotateY(180deg);background:linear-gradient(160deg,#fff6d8,#f3d28a);box-shadow:0 6px 12px rgba(0,0,0,.45);color:#4a2f05;font:600 .62rem/1.15 "Fraunces",serif;text-align:center}
+.cht .b em{display:block;font-style:normal;font-size:1.25rem;margin-bottom:2px}
+.cht.win .b{background:linear-gradient(160deg,#fff3a0,#ffcf3a);box-shadow:0 0 0 3px #fff,0 0 22px 6px rgba(255,210,63,.9)}
+.cht.dim .b{filter:saturate(.4) brightness(.75)}
+.cht.jack .b{background:linear-gradient(160deg,#ffd1f4,#ff7fe0)}
+.chgrid.shuffle .cht{animation:shuf .5s ease-in-out 3}
+@keyframes shuf{0%,100%{transform:none}25%{transform:translate(6px,-6px) rotate(4deg)}75%{transform:translate(-6px,6px) rotate(-4deg)}}
+.cht:not(.flip):not(:disabled):hover .f{box-shadow:inset 0 0 0 2px #ffd23f,0 0 16px rgba(255,210,63,.7)}
+/* tickets */
+#ctWallet .gticket{margin-top:20px}
+.gt-tag{display:inline-block;margin-bottom:6px;padding:3px 10px;border-radius:99px;font:700 .64rem "Fraunces",serif;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:#7a1220}
+.gt-tag.pl{background:#c41d97}.gt-tag.ch{background:#0f9a5c}.gt-tag.jk{background:linear-gradient(90deg,#ff4fd2,#ffb800)}
+.gticket.jackpot{background:linear-gradient(135deg,#ffe3fa 0%,#ffb3ec 25%,#fff3c4 50%,#ffcf3a 75%,#ffd1f4 100%)}
+.pl-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.pl-legend span{font:500 .72rem "Fraunces",serif;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:4px 8px;border-radius:99px}
+.pl-legend span.j{background:linear-gradient(90deg,#c41d97,#ff8a00);border-color:#ffe28a;font-weight:700}
 /* ---------- toast ---------- */
 .toast{
   position:fixed;left:50%;bottom:28px;z-index:70;transform:translate(-50%,30px);opacity:0;
@@ -1351,22 +1419,35 @@ Te iubesc tare, tare și îți doresc un advent calendar drăguț!</p>
     <div class="sleeves" id="sleeves"></div>
   </div>
 </div>
-<div class="modal" id="rModal" role="dialog" aria-modal="true" aria-label="Ziua 8: roata norocului">
-  <div class="rwrap">
-    <button class="x" id="rX" aria-label="Închide">×</button>
-    <div class="r-eyebrow">ziua 8</div>
-    <div class="r-title">Roata norocului</div>
-    <div class="r-hint" id="rHint">Ai 2 învârtiri. Premiile sunt reale 🎁</div>
-    <div class="wheelbox">
-      <svg class="pointer" id="pointer" viewBox="0 0 60 80"><defs><linearGradient id="r8p" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c6d16"/><stop offset=".5" stop-color="#fff1b8"/><stop offset="1" stop-color="#9c6d16"/></linearGradient></defs>
-        <path d="M30 78 L8 22 A22 22 0 1 1 52 22 Z" fill="url(#r8p)" stroke="#6b4a0e" stroke-width="2"/><circle cx="30" cy="22" r="9" fill="#c8323c" stroke="#7a1220" stroke-width="2"/><circle cx="27" cy="19" r="3" fill="#fff" opacity=".6"/></svg>
-      <svg viewBox="0 0 400 400" id="wheelSvg"></svg>
-      <button class="spinbtn" id="spinBtn">ÎNVÂRTE</button>
+<div class="modal" id="ctModal" role="dialog" aria-modal="true" aria-label="Ziua 8: Crazy Diuța">
+  <div class="ctwrap">
+    <button class="x" id="ctX" aria-label="Închide">×</button>
+    <div class="ct-sub">ziua 8 · live din Polul Nord</div>
+    <div class="ct-logo">CRAZY DIUȚA</div>
+    <div class="ct-bar"><span class="ct-chip">Spin-uri <span class="dots" id="ctDots"></span></span><span class="ct-chip"><i>🎟</i><span id="ctCount">0 premii</span></span></div>
+    <div class="ct-hint" id="ctHint"></div>
+    <div class="ctbox" id="ctBox">
+      <svg class="ct-flap" id="ctFlap" viewBox="0 0 60 80"><defs><linearGradient id="ctfp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c6d16"/><stop offset=".5" stop-color="#fff1b8"/><stop offset="1" stop-color="#9c6d16"/></linearGradient></defs>
+        <path d="M30 78 L8 22 A22 22 0 1 1 52 22 Z" fill="url(#ctfp)" stroke="#6b4a0e" stroke-width="2"/><circle cx="30" cy="22" r="9" fill="#ff3fbf" stroke="#8a0f68" stroke-width="2"/><circle cx="27" cy="19" r="3" fill="#fff" opacity=".7"/></svg>
+      <svg id="ctSvg" viewBox="0 0 400 400"></svg>
+      <button class="ct-spin" id="ctSpin">SPIN</button>
     </div>
-    <div class="pickbox" id="pickBox"></div>
-    <div id="wallet"></div>
+    <div class="stage" id="plStage">
+      <div class="st-title pl">PLINKO</div>
+      <div class="st-sub" id="plSub">Lasă bila să cadă. Unde aterizează, acolo e premiul tău!</div>
+      <svg id="plSvg" viewBox="0 0 300 350"></svg>
+      <button class="pl-btn" id="plDrop">LASĂ BILA ⚪</button>
+    </div>
+    <div class="stage" id="chStage">
+      <div class="st-title ch">CASH HUNT</div>
+      <div class="st-sub" id="chSub">Amestecăm țintele…</div>
+      <div class="chgrid" id="chGrid"></div>
+      <button class="st-btn green" id="chBack" style="display:none">ÎNAPOI LA ROATĂ</button>
+    </div>
+    <div id="ctWallet"></div>
   </div>
 </div>
+<div class="ct-bonus" id="ctBonus"><div class="rays"></div><div class="bt"><b>SPIN BONUS!</b><span>Roata se oprește sigur pe un joc 🎰</span></div></div>
 <div class="modal" id="soonModal" role="dialog" aria-modal="true" aria-label="Ziua 8">
   <div class="wcard" style="padding:36px 22px 28px">
     <button class="x" onclick="event.stopPropagation();this.closest('.modal').classList.remove('show')" aria-label="Închide">×</button>
@@ -2045,112 +2126,217 @@ document.getElementById("vX").addEventListener("click", e=>{ e.stopPropagation()
 vModal.addEventListener("click", e=>{ if (e.target===vModal) closeVinyl(); });
 addEventListener("keydown", e=>{ if (e.key==="Escape" && vModal.classList.contains("show")) closeVinyl(); });
 
-/* ---------- ziua 8: roata norocului ---------- */
-const WHEEL_READY = false;
 document.getElementById("soonModal").addEventListener("click", e=>{ if (e.target.id==="soonModal") e.target.classList.remove("show"); });
-const PRIZES = [
-  { t:"Seară de film aleasă de tine", s:"+ ciocolată caldă făcută de Bobi", c:"#c8323c" },
-  { t:"Masaj de 20 de minute", s:"", c:"#f6ead0" },
-  { t:"Mic dejun la pat", s:"făcut de Bobi", c:"#1f6b46" },
-  { t:"MAI ÎNVÂRTE O DATĂ", s:"", c:"#e0b04a", special:"again" },
-  { t:"O zi în care decizi tu tot", s:"", c:"#c8323c" },
-  { t:"Joker: câștigi o ceartă", s:"", c:"#f6ead0" },
-  { t:"Plimbare + vin fiert la târg", s:"", c:"#1f6b46" },
-  { t:"Seară fără telefoane", s:"doar noi doi", c:"#f6ead0" },
-  { t:"ALEGE TU PREMIUL", s:"", c:"#e0b04a", special:"pick" },
-  { t:"Ieșire într-un loc ales de tine", s:"", c:"#c8323c" },
-  { t:"Gătim împreună ce alegi tu", s:"", c:"#f6ead0" },
-  { t:"Un desert livrat la ușă", s:"cât timp Bobi e plecat", c:"#1f6b46" },
+/* ---------- ziua 8: Crazy Diuța ---------- */
+const WHEEL_READY = new URLSearchParams(location.search).has("preview"); // până la aprobare: doar în modul preview
+const NOW = "oricând, chiar și acum";
+const CT_SEGS = [
+  { t:"Seară de film", s:"+ ciocolată caldă", c1:"#ff5a6a", c2:"#c1121f", tx:"#fff" },
+  { game:"plinko", t:"PLINKO", c1:"#ff6ad5", c2:"#9b0f78", tx:"#fff" },
+  { t:"Masaj de 20 de minute", c1:"#ffb36b", c2:"#e06a12", tx:"#fff" },
+  { t:"Mic dejun la pat", c1:"#43c6b5", c2:"#11796c", tx:"#fff" },
+  { game:"cash", t:"CASH HUNT", c1:"#3ff0a0", c2:"#0b7a47", tx:"#fff" },
+  { t:"Joker: câștigi o ceartă", c1:"#9b7ae0", c2:"#4b2a8a", tx:"#fff" },
+  { t:"Seară fără telefoane", c1:"#4f78c4", c2:"#162d5e", tx:"#fff" },
+  { t:"Ieșire într-un loc ales de tine", c1:"#ffe28a", c2:"#d9a521", tx:"#5a3a06" },
 ];
-const SPINS = 2;
-const rModal = document.getElementById("rModal"), wheelSvg = document.getElementById("wheelSvg"), spinBtn = document.getElementById("spinBtn"),
-      rHint = document.getElementById("rHint"), pointer = document.getElementById("pointer"), wallet = document.getElementById("wallet"), pickBox = document.getElementById("pickBox");
-const rState = () => (state.r8b = state.r8b || { left: SPINS, tickets: [], angle: 0 });
-(function buildWheel(){
-  const N = PRIZES.length, R = 170, cx = 200, cy = 200, seg = 360/N;
+const BIG = {
+  zi:    { e:"👑", t:"JACKPOT: Ziua scrisă de tine", d:"Scrii tu programul unei zile întregi, oră cu oră, și Bobi îl urmează exact.", v:"când se întoarce Bobi", jack:true },
+  rest:  { e:"🍝", t:"Restaurantul „La Bobi”", d:"Cină gătită de Bobi, cu meniu tipărit, lumânări și Bobi chelner.", v:"când se întoarce Bobi" },
+  fort:  { e:"🏕️", t:"Fortul din pături", d:"Pături, luminițe, gustări și film, construit în sufragerie.", v:"când se întoarce Bobi" },
+  tur:   { e:"🧳", t:"Turiști în orașul nostru", d:"O zi întreagă de turiști: poze, muzee, cafenele noi.", v:"când se întoarce Bobi" },
+  rasa:  { e:"🌅", t:"Răsăritul împreună", d:"Treziți devreme, ceai cald, un loc frumos.", v:"când se întoarce Bobi" },
+  kara:  { e:"🎤", t:"Karaoke în mașinuță", d:"Plimbare cu playlistul nostru dat la maximum.", v:"când se întoarce Bobi" },
+  duel:  { e:"👩‍🍳", t:"Duel culinar", d:"Fiecare gătește ceva, câștigătorul e servit o săptămână.", v:"când se întoarce Bobi" },
+  prima: { e:"📸", t:"Prima întâlnire, din nou", d:"Refacem prima ieșire, cu geaca albastră inclusă.", v:"când se întoarce Bobi" },
+  caps:  { e:"💌", t:"Capsula timpului", d:"Ne scriem scrisori pe care le deschidem peste un an.", v:"când se întoarce Bobi" },
+  pach:  { e:"📦", t:"Pachet surpriză prin curier", d:"Gustările tale preferate și un bilet de la Bobi.", v:NOW },
+  scris: { e:"✉️", t:"Scrisoare de mână prin poștă", d:"O scrisoare adevărată, de la Bobi, în cutia ta poștală.", v:NOW },
+  cina:  { e:"🍔", t:"Cina comandată de Bobi", d:"Alegi tu seara, Bobi îți comandă cina acasă.", v:NOW },
+};
+const PL_SLOTS = ["pach","fort","rest","zi","rasa","tur","scris"];
+const CH_KEYS  = ["zi","rest","fort","tur","rasa","kara","duel","prima","caps","pach","scris","cina"];
+const ctModal = document.getElementById("ctModal"), ctSvg = document.getElementById("ctSvg"), ctSpin = document.getElementById("ctSpin"),
+      ctHint = document.getElementById("ctHint"), ctFlap = document.getElementById("ctFlap"), ctWallet = document.getElementById("ctWallet"),
+      plStage = document.getElementById("plStage"), chStage = document.getElementById("chStage"), ctBonus = document.getElementById("ctBonus");
+const ctState = () => (state.r8c = state.r8c || { left:3, tickets:[], gotGame:false, bonusUsed:false, angle:0, pending:null });
+const NS8 = "http://www.w3.org/2000/svg";
+/* --- roata --- */
+(function buildCT(){
+  const N = CT_SEGS.length, R = 168, cx = 200, cy = 200, seg = 360/N;
   const pt = (a,r) => [cx + r*Math.sin(a*Math.PI/180), cy - r*Math.cos(a*Math.PI/180)];
-  let g = `<defs>
-    <radialGradient id="r8rim" cx=".5" cy=".5" r=".5"><stop offset=".86" stop-color="#7a4a12"/><stop offset=".9" stop-color="#e8b85a"/><stop offset=".95" stop-color="#fff1b8"/><stop offset="1" stop-color="#9c6d16"/></radialGradient>
-    <radialGradient id="r8shade" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>
-    <radialGradient id="r8gloss" cx=".35" cy=".25" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <linearGradient id="r8gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#e0b04a"/><stop offset="1" stop-color="#b07d1c"/></linearGradient>
+  let d = `<defs>
+    <radialGradient id="ctRim" cx=".5" cy=".5" r=".5"><stop offset=".84" stop-color="#3a0d4a"/><stop offset=".88" stop-color="#e8b85a"/><stop offset=".93" stop-color="#fff1b8"/><stop offset=".97" stop-color="#c48a1c"/><stop offset="1" stop-color="#6b4206"/></radialGradient>
+    <radialGradient id="ctShade" cx=".5" cy=".5" r=".5"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+    <radialGradient id="ctGloss" cx=".32" cy=".18" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    ${CT_SEGS.map((s,i)=>`<radialGradient id="ctg${i}" cx="200" cy="200" r="${R}" gradientUnits="userSpaceOnUse"><stop offset=".25" stop-color="${s.c2}"/><stop offset=".75" stop-color="${s.c1}"/><stop offset="1" stop-color="${s.c2}"/></radialGradient>`).join("")}
   </defs>
-  <circle cx="200" cy="206" r="196" fill="#000" opacity=".35"/>
-  <circle cx="200" cy="200" r="196" fill="url(#r8rim)"/>
-  <g id="wheelRot">`;
-  PRIZES.forEach((p,i)=>{
+  <circle cx="200" cy="207" r="198" fill="#000" opacity=".45"/>
+  <circle cx="200" cy="200" r="198" fill="url(#ctRim)"/>
+  <g id="ctRot">`;
+  CT_SEGS.forEach((s,i)=>{
     const a0 = i*seg - seg/2, a1 = a0 + seg, [x0,y0] = pt(a0,R), [x1,y1] = pt(a1,R);
-    g += `<path d="M${cx} ${cy} L${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${p.special ? "url(#r8gold)" : p.c}" stroke="#b98a3e" stroke-width="2"/>`;
-    const col = p.special ? "#5a3a06" : (p.c === "#f6ead0" ? "#7a1220" : "#fff8e6");
-    const words = p.t.split(" "), lines = []; let cur = "";
-    words.forEach(w => { if ((cur+" "+w).trim().length > 10){ lines.push(cur.trim()); cur = w; } else cur += " "+w; }); if (cur.trim()) lines.push(cur.trim());
-    g += `<g transform="rotate(${i*seg} ${cx} ${cy})">` + (p.special ? `<text x="${cx}" y="${cy-142}" text-anchor="middle" font-size="15">${p.special==="again"?"🔄":"👑"}</text>` : "") +
-      lines.map((l,k)=>`<text x="${cx}" y="${cy - (p.special?124:136) + k*12.5}" text-anchor="middle" font-family="Fraunces,serif" font-weight="${p.special?700:600}" font-size="${p.special?9.5:10.5}" fill="${col}">${l}</text>`).join("") + `</g>`;
+    d += `<path d="M${cx} ${cy} L${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="url(#ctg${i})"/>`;
+    d += `<g transform="rotate(${i*seg} ${cx} ${cy})">`;
+    if (s.game){
+      d += `<text x="${cx}" y="${cy-138}" text-anchor="middle" font-size="18">${s.game==="plinko"?"⚪":"🎯"}</text>`;
+      const words = s.t.split(" ");
+      words.forEach((w,k)=>{ d += `<text x="${cx}" y="${cy-112+k*19}" text-anchor="middle" font-family="Fredoka,Fraunces,sans-serif" font-weight="800" font-size="${w.length>5?15:17}" fill="#fff" stroke="rgba(0,0,0,.35)" stroke-width="3" paint-order="stroke" letter-spacing="1">${w}</text>`; });
+    } else {
+      const words = (s.t).split(" "), lines = []; let cur = "";
+      words.forEach(w => { if ((cur+" "+w).trim().length > 10){ lines.push(cur.trim()); cur = w; } else cur += " "+w; }); if (cur.trim()) lines.push(cur.trim());
+      if (s.s) lines.push(s.s);
+      lines.forEach((l,k)=>{ d += `<text x="${cx}" y="${cy-136+k*14}" text-anchor="middle" font-family="Fraunces,serif" font-weight="700" font-size="${k>=lines.length-(s.s?1:0)&&s.s?9.5:11.5}" fill="${s.tx}" stroke="rgba(0,0,0,.22)" stroke-width="2" paint-order="stroke">${l}</text>`; });
+    }
+    d += `</g>`;
   });
-  g += `<circle cx="200" cy="200" r="${R}" fill="url(#r8shade)"/></g>
-  <circle cx="200" cy="200" r="${R}" fill="url(#r8gloss)" pointer-events="none"/>`;
-  for (let k=0;k<24;k++){ const [bx,by] = pt(k*15, 184); g += `<circle class="wbulb" data-k="${k}" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="5.5" fill="#fff5cc" stroke="#9c6d16" stroke-width="1.2"/>`; }
-  wheelSvg.innerHTML = g;
+  for (let i=0;i<N;i++){ const [x,y] = pt(i*seg - seg/2, R); d += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#ffe7a0" stroke-width="2.5"/>`; const [px,py] = pt(i*seg - seg/2, R-6); d += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="#fff6c8" stroke="#a87410"/>`; }
+  d += `<circle cx="200" cy="200" r="${R}" fill="url(#ctShade)"/></g>
+  <circle cx="200" cy="200" r="${R}" fill="url(#ctGloss)" pointer-events="none"/>`;
+  for (let k=0;k<32;k++){ const [bx,by] = pt(k*11.25, 184); d += `<circle class="ctb" data-k="${k}" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="5" fill="#fff5cc" stroke="#7a4a06" stroke-width="1"/>`; }
+  ctSvg.innerHTML = d;
 })();
-const wheelRot = () => document.getElementById("wheelRot");
-let bulbTimer = null, bulbPhase = 0, spinning = false;
-function bulbs(fast){
-  clearInterval(bulbTimer);
-  bulbTimer = setInterval(()=>{ bulbPhase++; wheelSvg.querySelectorAll(".wbulb").forEach(b=>{ const on = (+b.dataset.k + bulbPhase) % 2 === 0; b.setAttribute("fill", on ? "#fff5cc" : "#c98a2a"); }); }, fast ? 110 : 480);
-}
-const prizeText = p => p.t + (p.s ? " " + p.s : "");
-function rRender(scrollTo){
-  const st = rState();
-  spinBtn.disabled = spinning || st.left <= 0; spinBtn.textContent = st.left > 0 ? "ÎNVÂRTE" : "🎁";
-  if (!spinning) rHint.textContent = st.left > 0 ? `Învârtiri rămase: ${st.left}. Premiile sunt reale 🎁` : "Premiile tale te așteaptă 🎁";
-  wallet.innerHTML = st.tickets.map((tk,n)=>{
-    const msg = `Bobi, am câștigat la roata norocului din calendar: „${tk.p}”. Bilet nr. ${tk.no}. Vreau să-mi revendic premiul! 🎁`;
-    return `<div class="gticket show"><div class="gt-eb">bilet câștigător ${n+1}</div><div class="gt-h">Felicitări, Diuța!</div><div class="gt-prize">${tk.p}</div>
-      <div class="gt-meta"><span>Valabil<b>când se întoarce Bobi</b></span><span style="text-align:right">Nr. bilet<b>${tk.no}</b></span></div>
+let ctBulbT = null, ctPh = 0, ctBusy = false;
+function ctBulbs(mode){ clearInterval(ctBulbT); ctBulbT = setInterval(()=>{ ctPh++; ctSvg.querySelectorAll(".ctb").forEach(b=>{ const k=+b.dataset.k, on = mode==="chase" ? ((k+ctPh)%4===0) : ((k+ctPh)%2===0); b.setAttribute("fill", on ? "#fff5cc" : (mode==="chase" ? "#ff4fd2" : "#c98a2a")); }); }, mode==="chase" ? 70 : 450); }
+function ctRender(){
+  const st = ctState();
+  document.getElementById("ctDots").innerHTML = [0,1,2].map(i=>`<b class="${i < st.left ? "" : "off"}"></b>`).join("");
+  document.getElementById("ctCount").textContent = `${st.tickets.length} ${st.tickets.length===1 ? "premiu" : "premii"}`;
+  ctSpin.disabled = ctBusy || st.left <= 0 || !!st.pending;
+  ctSpin.textContent = st.left > 0 ? "SPIN" : "🎁";
+  if (!ctBusy && !st.pending) ctHint.textContent = st.left > 0 ? `Ai ${st.left} ${st.left===1?"spin":"spin-uri"}. Dacă pică PLINKO sau CASH HUNT, premiile sunt mai mari!` : "Gata! Premiile tale te așteaptă mai jos 🎁";
+  ctWallet.innerHTML = st.tickets.map((tk,n)=>{
+    const msg = `Bobi, am câștigat la Crazy Diuța: „${tk.t}”. Bilet nr. ${tk.no}. Vreau să-mi revendic premiul! 🎁`;
+    const tag = tk.jack ? '<span class="gt-tag jk">👑 Jackpot</span>' : tk.src==="plinko" ? '<span class="gt-tag pl">Plinko</span>' : tk.src==="cash" ? '<span class="gt-tag ch">Cash Hunt</span>' : '<span class="gt-tag">Roată</span>';
+    return `<div class="gticket show${tk.jack?" jackpot":""}">${tag}<div class="gt-eb">bilet câștigător ${n+1}</div><div class="gt-prize">${tk.e?tk.e+" ":""}${tk.t}</div>${tk.d?`<div style="font:italic 500 .88rem 'Fraunces',serif;margin:-4px 6px 8px;opacity:.85">${tk.d}</div>`:""}
+      <div class="gt-meta"><span>Valabil<b>${tk.v}</b></span><span style="text-align:right">Nr. bilet<b>${tk.no}</b></span></div>
       <a class="claim" data-n="${n}" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">Revendică premiul 💬</a>
       <div class="claimed" style="display:${tk.claimed?"block":"none"}">Revendicat! Bobi a fost anunțat 😌</div></div>`;
   }).join("");
-  if (scrollTo) setTimeout(()=>wallet.lastElementChild && wallet.lastElementChild.scrollIntoView({behavior:"smooth", block:"center"}), 200);
 }
-wallet.addEventListener("click", e=>{ const a = e.target.closest(".claim"); if (!a) return; e.stopPropagation(); const st = rState(); st.tickets[+a.dataset.n].claimed = true; save(); a.nextElementSibling.style.display = "block"; });
-function addTicket(p){ const st = rState(); st.tickets.push({ p: prizeText(p), no: "D" + String(Date.now()).slice(-6) }); save(); rRender(true); }
-function showPick(){
-  const opts = PRIZES.filter(p=>!p.special);
-  pickBox.innerHTML = `<div class="pk-h">👑 Alege tu premiul!</div>` + opts.map((p,k)=>`<button class="pk" data-k="${k}">${prizeText(p)}</button>`).join("");
-  pickBox.classList.add("show"); setTimeout(()=>pickBox.scrollIntoView({behavior:"smooth", block:"center"}), 150);
-  pickBox.onclick = e => { const b = e.target.closest(".pk"); if (!b) return; e.stopPropagation(); pickBox.classList.remove("show"); pickBox.innerHTML = ""; addTicket(opts[+b.dataset.k]); spinning = false; rRender(true); };
+ctWallet.addEventListener("click", e=>{ const a = e.target.closest(".claim"); if (!a) return; e.stopPropagation(); const st = ctState(); st.tickets[+a.dataset.n].claimed = true; save(); a.nextElementSibling.style.display = "block"; });
+function ctTicket(obj, src){
+  const st = ctState(); st.tickets.push(Object.assign({ no:"CD" + String(Date.now()).slice(-6), src }, obj)); save(); ctRender();
+  setTimeout(()=>{ const l = ctWallet.lastElementChild; if (l) l.scrollIntoView({behavior:"smooth", block:"center"}); }, 250);
 }
-spinBtn.addEventListener("click", e=>{
-  e.stopPropagation(); const st = rState(); if (spinning || st.left <= 0) return;
-  spinning = true; spinBtn.disabled = true; rHint.textContent = "Se învârte… 🤞";
-  const N = PRIZES.length, seg = 360/N, i = Math.floor(Math.random()*N);
-  const start = st.angle || 0, base = start - (start % 360);
-  const target = base + 360*7 + (360 - i*seg) + (Math.random()-.5)*seg*0.6;
-  const el = wheelRot(), dur = 6200, t0 = performance.now(); let lastSeg = -1;
-  bulbs(true);
-  (function frame(t){
-    const k = Math.min(1,(t-t0)/dur), ease = 1 - Math.pow(1-k, 4), ang = start + (target-start)*ease;
+function ctAfter(){
+  const st = ctState(); ctBusy = false;
+  if (st.left <= 0 && !st.gotGame && !st.bonusUsed){ setTimeout(ctBonusRun, 900); return; }
+  ctRender();
+}
+function ctBonusRun(){
+  const st = ctState(); st.bonusUsed = true; save();
+  ctBonus.classList.add("show"); ctBulbs("chase");
+  const r = innerWidth/2; confetti(r, innerHeight/2, 200);
+  setTimeout(()=>{ ctBonus.classList.remove("show"); document.getElementById("ctBox").scrollIntoView({behavior:"smooth", block:"center"});
+    setTimeout(()=>ctSpinTo(Math.random()<.5 ? 1 : 4, true), 600); }, 2600);
+}
+function ctSpinTo(i, bonus){
+  const st = ctState(); ctBusy = true; ctRender(); ctHint.textContent = bonus ? "🎰 SPIN BONUS…" : "Se învârte… 🤞";
+  const N = CT_SEGS.length, seg = 360/N, start = st.angle || 0, base = start - (((start % 360)+360)%360);
+  const target = base + 360*(bonus?9:7) + (360 - i*seg) + (Math.random()-.5)*seg*0.55;
+  const el = document.getElementById("ctRot"), dur = bonus ? 7200 : 6200, t0 = performance.now(); let last = -1;
+  ctBulbs("chase");
+  (function fr(t){
+    const k = Math.min(1,(t-t0)/dur), e = 1 - Math.pow(1-k,4), ang = start + (target-start)*e;
     el.setAttribute("transform", `rotate(${ang.toFixed(2)} 200 200)`);
-    const sIdx = Math.floor((ang + seg/2)/seg);
-    if (sIdx !== lastSeg){ lastSeg = sIdx; pointer.classList.remove("tick"); void pointer.getBoundingClientRect(); pointer.classList.add("tick"); }
-    if (k < 1) return requestAnimationFrame(frame);
-    st.angle = target % 360; bulbs(false);
-    const p = PRIZES[i], r = wheelSvg.getBoundingClientRect();
-    if (p.special === "again"){ save(); spinning = false; rHint.textContent = "🔄 Bonus! Mai ai o învârtire gratis!"; spinBtn.disabled = false; toast("Mai învârte o dată! 🔄"); return; }
-    st.left -= 1; save(); confetti(r.left+r.width/2, r.top+r.height/2, 160);
-    if (p.special === "pick"){ rHint.textContent = "👑 Ai nimerit ALEGE TU! Alege orice premiu."; showPick(); return; }
-    spinning = false; addTicket(p);
+    const sI = Math.floor((ang + seg/2)/seg); if (sI !== last){ last = sI; ctFlap.classList.remove("tick"); void ctFlap.getBoundingClientRect(); ctFlap.classList.add("tick"); }
+    if (k < 1) return requestAnimationFrame(fr);
+    st.angle = target; if (!bonus) st.left -= 1; ctBulbs("idle");
+    const s = CT_SEGS[i], rb = ctSvg.getBoundingClientRect(); confetti(rb.left+rb.width/2, rb.top+rb.height/2, s.game ? 220 : 120);
+    if (s.game){ st.gotGame = true; st.pending = s.game; save(); ctHint.textContent = s.game==="plinko" ? "⚪ PLINKO! Hai la joc!" : "🎯 CASH HUNT! Hai la joc!"; setTimeout(()=>ctOpenGame(s.game), 1200); return; }
+    save(); ctTicket({ t: s.t + (s.s ? " " + s.s : ""), v:"când se întoarce Bobi" }, "wheel"); ctAfter();
+  })(t0);
+}
+ctSpin.addEventListener("click", e=>{ e.stopPropagation(); const st = ctState(); if (ctBusy || st.left<=0 || st.pending) return; ctSpinTo(Math.floor(Math.random()*CT_SEGS.length), false); });
+function ctOpenGame(g){ if (g==="plinko") plOpen(); else chOpen(); }
+function ctGameDone(key, src){
+  const st = ctState(), p = BIG[key]; st.pending = null;
+  st.tickets.push({ no:"CD" + String(Date.now()).slice(-6), src, e:p.e, t:p.t, d:p.d, v:p.v, jack:!!p.jack }); save();
+  setTimeout(()=>{ plStage.classList.remove("show"); chStage.classList.remove("show"); ctRender();
+    setTimeout(()=>{ const l = ctWallet.lastElementChild; if (l) l.scrollIntoView({behavior:"smooth", block:"center"}); }, 250);
+    ctAfter(); }, src==="cash" ? 4200 : 3400);
+}
+/* --- Plinko --- */
+const PL_ROWS = 6, PL_DX = 19, PL_DY = 36, PL_Y0 = 48, PL_X = 150;
+(function buildPlinko(){
+  let d = `<defs><linearGradient id="plbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0f4a"/><stop offset="1" stop-color="#120626"/></linearGradient>
+    <radialGradient id="plpeg" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#ffd1f4"/><stop offset="1" stop-color="#c41d97"/></radialGradient>
+    <radialGradient id="plball" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e8e8f0"/><stop offset="1" stop-color="#9a9ab0"/></radialGradient>
+    <linearGradient id="plslot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1a6a"/><stop offset="1" stop-color="#1c0b3a"/></linearGradient>
+    <linearGradient id="pljack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7fe0"/><stop offset="1" stop-color="#b0128c"/></linearGradient></defs>
+    <rect x="2" y="2" width="296" height="346" rx="18" fill="url(#plbg)" stroke="#ff6ad5" stroke-opacity=".5" stroke-width="2"/>`;
+  for (let r=0;r<PL_ROWS;r++){ for (let j=0;j<=r+2;j++){ const x = PL_X + (j-(r+2)/2)*2*PL_DX, y = PL_Y0 + r*PL_DY; d += `<circle class="peg" data-r="${r}" data-j="${j}" cx="${x}" cy="${y}" r="5" fill="url(#plpeg)"/>`; } }
+  const sy = PL_Y0 + PL_ROWS*PL_DY + 4;
+  PL_SLOTS.forEach((k,i)=>{ const x = PL_X + (i-3)*2*PL_DX, p = BIG[k];
+    d += `<g class="plslot" data-i="${i}"><rect x="${x-PL_DX+2}" y="${sy}" width="${2*PL_DX-4}" height="80" rx="8" fill="${p.jack?"url(#pljack)":"url(#plslot)"}" stroke="${p.jack?"#ffe28a":"#ff6ad5"}" stroke-opacity=".7"/>
+      <text x="${x}" y="${sy+30}" text-anchor="middle" font-size="18">${p.e}</text>
+      ${p.jack?`<text x="${x}" y="${sy+52}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="800" font-size="7.5" fill="#fff">JACK</text><text x="${x}" y="${sy+61}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="800" font-size="7.5" fill="#fff">POT</text>`:""}</g>`; });
+  d += `<circle id="plBall" cx="${PL_X}" cy="16" r="8" fill="url(#plball)" stroke="#7a7a90" stroke-width=".8" style="filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))"/>`;
+  document.getElementById("plSvg").innerHTML = d;
+  const leg = document.createElement("div"); leg.className = "pl-legend";
+  leg.innerHTML = PL_SLOTS.map(k=>`<span${BIG[k].jack?' class="j"':''}>${BIG[k].e} ${BIG[k].t.replace("JACKPOT: ","")}</span>`).join("");
+  document.getElementById("plSvg").after(leg);
+})();
+function plOpen(){
+  const b = document.getElementById("plBall"); b.setAttribute("cx", PL_X); b.setAttribute("cy", 16);
+  document.querySelectorAll("#plSvg .plslot rect").forEach(r=>r.style.filter="");
+  document.getElementById("plDrop").disabled = false; document.getElementById("plSub").textContent = "Lasă bila să cadă. Unde aterizează, acolo e premiul tău!";
+  chStage.classList.remove("show"); plStage.classList.add("show"); setTimeout(()=>plStage.scrollIntoView({behavior:"smooth", block:"start"}), 150);
+}
+document.getElementById("plDrop").addEventListener("click", e=>{
+  e.stopPropagation(); const btn = e.currentTarget; btn.disabled = true; document.getElementById("plSub").textContent = "Și bila cade… 🤞";
+  const ball = document.getElementById("plBall"), pts = [[PL_X,16]]; let S = 0;
+  for (let r=0;r<PL_ROWS;r++){ pts.push([PL_X + S*PL_DX, PL_Y0 + r*PL_DY - 13]); S += Math.random()<.5 ? -1 : 1; }
+  const slot = (S/2)+3, sy = PL_Y0 + PL_ROWS*PL_DY + 4; pts.push([PL_X + S*PL_DX, sy + 58]);
+  let seg = 0, t0 = performance.now();
+  (function fr(t){
+    const [x0,y0] = pts[seg], [x1,y1] = pts[seg+1], dur = seg===0 ? 380 : (seg===pts.length-2 ? 420 : 300);
+    const k = Math.min(1,(t-t0)/dur), x = x0 + (x1-x0)*k, y = y0 + (y1-y0)*k*k - (seg>0 && seg<pts.length-2 ? 10*Math.sin(Math.PI*k) : 0);
+    ball.setAttribute("cx", x.toFixed(1)); ball.setAttribute("cy", y.toFixed(1));
+    if (k < 1) return requestAnimationFrame(fr);
+    if (seg < PL_ROWS){ const r = seg, pegs = document.querySelectorAll(`#plSvg .peg[data-r="${r}"]`); pegs.forEach(p=>{ if (Math.abs(+p.getAttribute("cx")-x1) < 2){ p.setAttribute("r","7"); setTimeout(()=>p.setAttribute("r","5"),180); } }); }
+    seg++; t0 = performance.now();
+    if (seg < pts.length-1) return requestAnimationFrame(fr);
+    const key = PL_SLOTS[slot], p = BIG[key], rect = document.querySelector(`#plSvg .plslot[data-i="${slot}"] rect`);
+    rect.style.filter = "drop-shadow(0 0 10px #ffe28a) brightness(1.4)";
+    document.getElementById("plSub").innerHTML = `<b>${p.e} ${p.t}</b>`;
+    const rb = rect.getBoundingClientRect(); confetti(rb.left+rb.width/2, rb.top, p.jack ? 260 : 140);
+    if (p.jack) toast("👑 JACKPOT!!! 👑");
+    ctGameDone(key, "plinko");
   })(t0);
 });
-function openWheel(){
-  const st = rState(); bulbs(false); spinning = false; pickBox.classList.remove("show");
-  wheelRot().setAttribute("transform", `rotate(${st.angle||0} 200 200)`); rRender(false);
-  rModal.scrollTop = 0; rModal.classList.add("show");
+/* --- Cash Hunt --- */
+const CH_FRONT = ["⭐","🎄","🔔","🎁","❄️","🍭","⭐","🎄","🔔","🎁","❄️","🍭"];
+function chOpen(){
+  const keys = CH_KEYS.slice().sort(()=>Math.random()-.5), g = document.getElementById("chGrid");
+  g.innerHTML = keys.map((k,i)=>`<button class="cht${BIG[k].jack?" jack":""}" data-k="${k}" disabled><span class="f">${CH_FRONT[i]}</span><span class="b"><em>${BIG[k].e}</em>${BIG[k].t.replace("JACKPOT: ","👑 ")}</span></button>`).join("");
+  document.getElementById("chBack").style.display = "none";
+  plStage.classList.remove("show"); chStage.classList.add("show"); setTimeout(()=>chStage.scrollIntoView({behavior:"smooth", block:"start"}), 150);
+  document.getElementById("chSub").textContent = "Amestecăm țintele…"; g.classList.add("shuffle");
+  setTimeout(()=>{ g.classList.remove("shuffle"); g.querySelectorAll(".cht").forEach(b=>b.disabled=false); document.getElementById("chSub").textContent = "Alege o țintă. Doar una! 🎯"; }, 1600);
 }
-function closeWheel(){ clearInterval(bulbTimer); rModal.classList.remove("show"); }
-document.getElementById("rX").addEventListener("click", e=>{ e.stopPropagation(); closeWheel(); });
-rModal.addEventListener("click", e=>{ if (e.target===rModal) closeWheel(); });
-addEventListener("keydown", e=>{ if (e.key==="Escape" && rModal.classList.contains("show")) closeWheel(); });
+document.getElementById("chGrid").addEventListener("click", e=>{
+  const b = e.target.closest(".cht"); if (!b || b.disabled) return; e.stopPropagation();
+  const all = [...document.querySelectorAll("#chGrid .cht")]; all.forEach(x=>x.disabled=true);
+  b.classList.add("flip","win"); const p = BIG[b.dataset.k];
+  document.getElementById("chSub").innerHTML = `<b>${p.e} ${p.t}</b>`;
+  const rb = b.getBoundingClientRect(); confetti(rb.left+rb.width/2, rb.top, p.jack ? 260 : 140); if (p.jack) toast("👑 JACKPOT!!! 👑");
+  setTimeout(()=>{ all.filter(x=>x!==b).forEach((x,i)=>setTimeout(()=>x.classList.add("flip","dim"), i*90)); }, 1100);
+  ctGameDone(b.dataset.k, "cash");
+});
+function openWheel(){
+  const st = ctState(); ctBusy = false; ctBulbs("idle");
+  document.getElementById("ctRot").setAttribute("transform", `rotate(${st.angle||0} 200 200)`);
+  plStage.classList.remove("show"); chStage.classList.remove("show"); ctRender();
+  ctModal.scrollTop = 0; ctModal.classList.add("show");
+  if (st.pending) setTimeout(()=>ctOpenGame(st.pending), 600);
+  else if (st.left <= 0 && !st.gotGame && !st.bonusUsed) setTimeout(ctBonusRun, 900);
+}
+function closeWheel(){ clearInterval(ctBulbT); ctModal.classList.remove("show"); }
+document.getElementById("ctX").addEventListener("click", e=>{ e.stopPropagation(); closeWheel(); });
+ctModal.addEventListener("click", e=>{ if (e.target===ctModal) closeWheel(); });
+addEventListener("keydown", e=>{ if (e.key==="Escape" && ctModal.classList.contains("show")) closeWheel(); });
 
 /* ---------- toast ---------- */
 const toastEl = document.getElementById("toast"); let toastT;
@@ -2209,7 +2395,7 @@ function burst(x, y, n, glyphs){
   }
 }
 document.addEventListener("pointerdown", e=>{
-  if (e.target.closest(".gift, .letter, .ticket, .wcard, .qcard, .fwrap, .fzoom, .nwrap, .gwrap, .vwrap, .rwrap, h1")) return;
+  if (e.target.closest(".gift, .letter, .ticket, .wcard, .qcard, .fwrap, .fzoom, .nwrap, .gwrap, .vwrap, .rwrap, .ctwrap, .ct-bonus, h1")) return;
   burst(e.clientX, e.clientY, 9, ["❄","✦","❅","♥"]);
 });
 
