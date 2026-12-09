@@ -2764,7 +2764,7 @@ dModal.addEventListener("click", e=>{ if (e.target===dModal) closeCase(); });
 addEventListener("keydown", e=>{ if (e.key==="Escape" && dModal.classList.contains("show")) closeCase(); });
 
 /* ---------- ziua 10: procesul ---------- */
-const TRIAL_READY = new URLSearchParams(location.search).has("preview"); // până la aprobare
+const TRIAL_READY = true;
 const PPL = {
   gref:{ n:"GREFIERUL", r:"elful, grefier de ședință", em:"🧝" },
   jud: { n:"JUDECĂTORUL", r:"Moș Nicolae, președintele completului", em:"🎅" },
