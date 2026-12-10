@@ -1053,6 +1053,116 @@ button.claim{border:0;cursor:pointer}
 .ruling .rnote{margin-top:14px;text-align:center;font:700 1.6rem/1.2 "Caveat",cursive;color:#7a1220}
 .ruling .stampR{left:36%;top:auto;bottom:20%;font-size:.78rem;opacity:0;border-radius:50%;width:112px;height:112px;display:grid;place-items:center;text-align:center;line-height:1.15;padding:0}
 .ruling.show .stampR{animation:slam .5s 1s cubic-bezier(.3,1.8,.5,1) forwards}
+/* ---------- ziua 11: laptopul ---------- */
+#xp{position:fixed;inset:0;z-index:60;display:none;background:#000;font-family:Tahoma,"Segoe UI",Verdana,sans-serif;color:#000;overflow:hidden;user-select:none;-webkit-user-select:none}
+#xp.show{display:block}
+#xp *{box-sizing:border-box}
+.xp-boot{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;z-index:5}
+.xp-logo{font:italic 700 2.3rem Tahoma,sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.xp-logo .flag{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:42px;height:42px;transform:skewX(-8deg)}
+.xp-logo .flag i{border-radius:3px}
+.xp-logo small{font:400 .9rem Tahoma,sans-serif;display:block;letter-spacing:0;opacity:.8}
+.xp-bar{margin-top:46px;width:150px;height:18px;border:2px solid #b2b2b2;border-radius:4px;overflow:hidden;position:relative;padding:2px}
+.xp-bar i{position:absolute;top:2px;height:10px;width:30px;display:flex;gap:2px;animation:xpbar 1.6s linear infinite}
+.xp-bar i b{flex:1;border-radius:1px;background:linear-gradient(180deg,#5b8cf1,#2350c6)}
+@keyframes xpbar{from{left:-34px}to{left:150px}}
+.xp-login{position:absolute;inset:0;z-index:4;display:none;flex-direction:column;background:#5a7edc}
+.xp-login.show{display:flex}
+.xl-top,.xl-bot{height:13%;background:#00309c}
+.xl-top{border-bottom:2px solid #f99736}
+.xl-bot{border-top:2px solid #96abff;display:flex;align-items:center;padding:0 16px;color:#fff;font-size:.8rem}
+.xl-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 20px;background:radial-gradient(ellipse at 20% 30%,#7b9cf0,#5a7edc 60%)}
+.xl-mid .welcome{font:italic 700 2rem Tahoma,sans-serif;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.4)}
+.xl-user{display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,rgba(0,48,156,.6),rgba(0,48,156,0));padding:10px 14px;border-radius:8px;width:100%;max-width:330px}
+.xl-user .pic{width:62px;height:62px;border-radius:6px;border:3px solid #fff;overflow:hidden;flex:0 0 auto;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.xl-user .pic img{width:100%;height:100%;object-fit:cover}
+.xl-user b{display:block;color:#fff;font-size:1.25rem;margin-bottom:6px}
+.xl-pass{display:flex;gap:6px}
+.xl-pass input{width:150px;border:1px solid #1c3b8a;border-radius:3px;padding:5px 7px;font:1rem Tahoma,sans-serif;color:#000}
+.xl-pass button{width:30px;border:1px solid #fff;border-radius:4px;background:linear-gradient(180deg,#3fcf3f,#1b8a1b);color:#fff;font-weight:700;cursor:pointer}
+.xl-hint{color:#fff;font-size:.78rem;opacity:.95;max-width:330px}
+.xl-err{background:#ffffe1;border:1px solid #000;padding:6px 9px;font-size:.8rem;border-radius:3px;max-width:300px;display:none}
+.xl-err.show{display:block;animation:no .4s}
+.xp-desk{position:absolute;inset:0;display:none;background:
+  radial-gradient(ellipse 120% 60% at 30% 108%,#4f9c2a 0 55%,transparent 56%),
+  radial-gradient(ellipse 90% 50% at 85% 112%,#5fae33 0 55%,transparent 56%),
+  radial-gradient(ellipse 60% 18% at 30% 22%,rgba(255,255,255,.85),transparent 70%),
+  radial-gradient(ellipse 40% 12% at 75% 14%,rgba(255,255,255,.7),transparent 70%),
+  linear-gradient(180deg,#2a6fd6 0%,#5b9cf0 45%,#a9cdf7 70%)}
+.xp-desk.show{display:block}
+.xp-icons{position:absolute;left:6px;top:8px;display:grid;grid-template-columns:repeat(3,84px);gap:10px 6px}
+.xi{border:0;background:none;width:82px;padding:4px 2px;word-break:break-word;overflow-wrap:anywhere;line-height:1.15;cursor:pointer;color:#fff;font:400 .72rem Tahoma,sans-serif;text-shadow:1px 1px 2px #000;text-align:center;border-radius:3px}
+.xi .ic{display:block;font-size:2rem;line-height:1.1;filter:drop-shadow(1px 2px 1px rgba(0,0,0,.45))}
+.xi:active,.xi:focus{background:rgba(49,106,197,.55);outline:1px dotted #fff}
+.xp-task{position:absolute;left:0;right:0;bottom:0;height:40px;display:flex;align-items:center;background:linear-gradient(180deg,#3168d5 0%,#4993e6 8%,#2157d7 40%,#1941a5 100%);z-index:50}
+.xp-start{height:100%;padding:0 18px 0 10px;border:0;cursor:pointer;color:#fff;font:italic 700 1.15rem Tahoma,sans-serif;text-shadow:1px 1px 1px rgba(0,0,0,.5);background:linear-gradient(180deg,#3c9a3c,#3dae3d 20%,#2b8a2b 80%,#1e6b1e);border-radius:0 12px 12px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.xp-tabs{flex:1;display:flex;gap:4px;padding:0 6px;overflow:hidden}
+.xp-tabs span{background:#3c81f3;color:#fff;font-size:.7rem;padding:6px 8px;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:90px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.xp-clock{height:100%;display:flex;align-items:center;padding:0 12px;color:#fff;font-size:.8rem;background:linear-gradient(180deg,#0c59b9,#139ee9 8%,#18b9f4 40%,#1198e9);border-left:1px solid #1042af}
+.xp-menu{position:absolute;left:0;bottom:40px;width:250px;background:#fff;border:1px solid #0831d9;border-radius:8px 8px 0 0;overflow:hidden;display:none;z-index:60;box-shadow:2px -2px 10px rgba(0,0,0,.4)}
+.xp-menu.show{display:block}
+.xp-menu .mh{display:flex;align-items:center;gap:10px;padding:8px;background:linear-gradient(180deg,#1868ce,#0e60cb 50%,#0a54b9);color:#fff;font-weight:700}
+.xp-menu .mh img{width:40px;height:40px;border-radius:4px;border:2px solid #fff;object-fit:cover}
+.xp-menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;font:.85rem Tahoma,sans-serif;cursor:pointer}
+.xp-menu button:hover{background:#316ac5;color:#fff}
+.xp-menu .mf{display:flex;justify-content:flex-end;background:linear-gradient(180deg,#4282d6,#3b77d4);padding:6px}
+.xp-menu .mf button{width:auto;color:#fff;background:none}
+.xw{position:absolute;left:4%;top:60px;width:92%;max-height:calc(100% - 120px);display:flex;flex-direction:column;background:#ece9d8;border:1px solid #0831d9;border-radius:8px 8px 0 0;box-shadow:2px 4px 14px rgba(0,0,0,.45);z-index:10;animation:xpOpen .18s ease-out}
+@keyframes xpOpen{from{transform:scale(.85);opacity:0}}
+.xw-t{display:flex;align-items:center;gap:6px;height:30px;padding:0 4px 0 8px;color:#fff;font:700 .82rem Tahoma,sans-serif;text-shadow:1px 1px 1px rgba(0,0,0,.5);border-radius:7px 7px 0 0;cursor:move;touch-action:none;
+  background:linear-gradient(180deg,#0997ff 0%,#0053ee 10%,#0050ee 40%,#0066ff 88%,#0055dd 100%)}
+.xw.inactive .xw-t{background:linear-gradient(180deg,#7a96df,#6b8ad8)}
+.xw-t span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.xw-x{width:24px;height:22px;border:1px solid #fff;border-radius:3px;background:linear-gradient(180deg,#e2896b,#c4381b);color:#fff;font:700 .85rem Tahoma,sans-serif;cursor:pointer;line-height:1}
+.xw-menu{display:flex;gap:12px;padding:3px 8px;font-size:.72rem;border-bottom:1px solid #b8b5a6}
+.xw-b{flex:1;overflow:auto;background:#fff;margin:3px;border:1px solid #7f9db9;-webkit-overflow-scrolling:touch;user-select:text;-webkit-user-select:text}
+.np{font:400 .92rem/1.5 "Lucida Console","Courier New",monospace;padding:8px 10px;white-space:pre-wrap}
+.xls{border-collapse:collapse;font:.72rem Tahoma,sans-serif;width:100%;min-width:560px}
+.xls th,.xls td{border:1px solid #d0d7e5;padding:5px 6px;text-align:left;vertical-align:top}
+.xls th{background:#e4ecf7;font-weight:400;text-align:center;color:#333}
+.xls tr:first-child td{font-weight:700;background:#f3f3f3}
+.xls td.rn{background:#e4ecf7;text-align:center;color:#333;width:24px}
+.ie-bar{display:flex;gap:6px;align-items:center;padding:4px 6px;font-size:.72rem;border-bottom:1px solid #b8b5a6;background:#ece9d8}
+.ie-bar input{flex:1;font:.75rem Tahoma,sans-serif;padding:2px 4px;border:1px solid #7f9db9}
+.ie-h{padding:10px}
+.ie-h h4{font:700 .85rem Tahoma,sans-serif;margin-bottom:8px;color:#333}
+.ie-h a{display:block;color:#00c;text-decoration:underline;font-size:.82rem;padding:5px 0;cursor:pointer}
+.ie-r{padding:14px 12px;font:.9rem/1.45 Arial,sans-serif}
+.ie-r .g{font:700 1.6rem Arial,sans-serif;margin-bottom:8px}.ie-r .g b:nth-child(1){color:#4285f4}.ie-r .g b:nth-child(2){color:#ea4335}.ie-r .g b:nth-child(3){color:#fbbc05}.ie-r .g b:nth-child(4){color:#4285f4}.ie-r .g b:nth-child(5){color:#34a853}.ie-r .g b:nth-child(6){color:#ea4335}
+.ie-r .q{font-size:.8rem;color:#666;margin-bottom:10px}
+.ie-r .ans{border:1px solid #dfe1e5;border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.bin{padding:6px}
+.bin .f{display:flex;align-items:center;gap:8px;padding:7px 6px;font-size:.8rem;cursor:pointer;border-bottom:1px solid #eee}
+.bin .f:active{background:#316ac5;color:#fff}
+.bin .f i{font-style:normal;font-size:1.3rem}
+.msn{display:flex;flex-direction:column;height:100%}
+.msn .mh2{display:flex;align-items:center;gap:8px;padding:8px;background:linear-gradient(180deg,#dfeaf8,#c4d7f2);font-size:.8rem}
+.msn .mh2 img{width:36px;height:36px;border-radius:4px;border:2px solid #4cb34c;object-fit:cover}
+.msn .log{flex:1;overflow:auto;padding:8px;font:.85rem/1.4 Tahoma,sans-serif;min-height:180px}
+.msn .log p{margin-bottom:8px}
+.msn .log b{color:#0f3fa6}.msn .log b.me{color:#b3202f}
+.msn .typing{font-size:.72rem;color:#666;padding:0 8px 4px;min-height:1.2em;font-style:italic}
+.msn .opts{display:flex;flex-direction:column;gap:5px;padding:6px;border-top:1px solid #c4d7f2;background:#f5f8fd}
+.msn .opts button{border:1px solid #7f9db9;border-radius:3px;background:linear-gradient(180deg,#fff,#e6eefb);padding:7px;font:.8rem Tahoma,sans-serif;cursor:pointer;text-align:left}
+.paint{display:flex;flex-direction:column;height:100%}
+.paint .tools{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:5px;background:#ece9d8;border-bottom:1px solid #b8b5a6}
+.paint .tools .c{width:22px;height:22px;border:1px solid #555;cursor:pointer}
+.paint .tools .c.on{outline:2px solid #000;outline-offset:1px}
+.paint .tools button{font:.72rem Tahoma,sans-serif;padding:4px 7px;border:1px solid #7f9db9;border-radius:3px;background:linear-gradient(180deg,#fff,#e6eefb);cursor:pointer}
+.paint canvas{display:block;width:100%;background:#fff;touch-action:none;cursor:crosshair}
+.lockb{padding:18px 14px;text-align:center;font-size:.85rem}
+.lockb .big{font-size:2.6rem}
+.lockb input{margin:10px 0 6px;width:170px;padding:5px;font:1rem Tahoma,sans-serif;border:1px solid #7f9db9}
+.lockb button{padding:5px 14px;font:.85rem Tahoma,sans-serif;cursor:pointer}
+.lockb .er{color:#b3202f;min-height:1.2em;font-size:.78rem}
+.virus{position:absolute;inset:0;z-index:200;pointer-events:none}
+.virus i{position:absolute;font-style:normal;animation:vir 1.2s ease-out forwards}
+@keyframes vir{from{transform:scale(0) rotate(-30deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.bsod{position:absolute;inset:0;z-index:300;display:none;background:#0000aa;color:#fff;font:1rem/1.55 "Lucida Console","Courier New",monospace;padding:28px 22px;cursor:pointer}
+.bsod.show{display:block;animation:rise .2s}
+.bsod .hd{display:inline-block;background:#aaa;color:#0000aa;padding:0 8px;margin-bottom:18px}
+.bsod .msg{font-size:1.4rem;line-height:1.35;margin:22px 0;color:#fff}
+.xp-close{position:absolute;top:6px;right:8px;z-index:400;border:0;background:rgba(0,0,0,.35);color:#fff;width:30px;height:30px;border-radius:50%;font-size:1.1rem;cursor:pointer}
 /* ---------- toast ---------- */
 .toast{
   position:fixed;left:50%;bottom:28px;z-index:70;transform:translate(-50%,30px);opacity:0;
@@ -1723,6 +1833,42 @@ Te iubesc tare, tare și îți doresc un advent calendar drăguț!</p>
         <div class="stampR">TRIBUNALUL<br>POLULUI<br>NORD</div>
       </div>
     </div>
+  </div>
+</div>
+<div id="xp" role="dialog" aria-modal="true" aria-label="Ziua 11: laptopul lui Bobi">
+  <button class="xp-close" id="xpClose" aria-label="Închide">×</button>
+  <div class="xp-boot" id="xpBoot">
+    <div class="xp-logo"><span class="flag"><i style="background:#f25022"></i><i style="background:#7fba00"></i><i style="background:#00a4ef"></i><i style="background:#ffb900"></i></span><span><small>Bobisoft®</small>Windows<sup style="font-size:.9rem;color:#f99736"> xp</sup></span></div>
+    <div class="xp-bar"><i><b></b><b></b><b></b></i></div>
+  </div>
+  <div class="xp-login" id="xpLogin">
+    <div class="xl-top"></div>
+    <div class="xl-mid">
+      <div class="welcome">bun venit</div>
+      <div class="xl-user"><div class="pic"><img src="ziua10-bobi.jpg" alt=""></div>
+        <div><b>Bobi</b><form class="xl-pass" id="xlForm"><input id="xlPass" type="password" inputmode="numeric" placeholder="Parola" autocomplete="off"><button aria-label="Intră">➜</button></form></div></div>
+      <div class="xl-hint">Indiciu pentru parolă: data primului date (zzllaaaa)</div>
+      <div class="xl-err" id="xlErr">Fugi hotomanule de pe calculatorul meu!</div>
+    </div>
+    <div class="xl-bot">Pentru a începe, introdu parola</div>
+  </div>
+  <div class="xp-desk" id="xpDesk">
+    <div class="xp-icons">
+      <button class="xi" data-app="jurnal"><span class="ic">📝</span>jurnal_din_culise.txt</button>
+      <button class="xi" data-app="planuri"><span class="ic">📊</span>planuri_2027.xls</button>
+      <button class="xi" data-app="ie"><span class="ic">🌐</span>Internet Explorer</button>
+      <button class="xi" data-app="msn"><span class="ic">💬</span>Messenger</button>
+      <button class="xi" data-app="paint"><span class="ic">🎨</span>Paint</button>
+      <button class="xi" data-app="bin"><span class="ic">🗑️</span>Coș de gunoi</button>
+      <button class="xi" data-app="lock"><span class="ic">📁</span>NU DESCHIDE</button>
+    </div>
+    <div id="xpWins"></div>
+    <div class="xp-menu" id="xpMenu"><div class="mh"><img src="ziua10-bobi.jpg" alt="">Bobi</div>
+      <button data-app="jurnal">📝 Jurnal</button><button data-app="planuri">📊 Planuri 2027</button><button data-app="ie">🌐 Internet Explorer</button><button data-app="msn">💬 Messenger</button><button data-app="paint">🎨 Paint</button>
+      <div class="mf"><button id="xpOff">⏻ Închide computerul</button></div></div>
+    <div class="xp-task"><button class="xp-start" id="xpStart">start</button><div class="xp-tabs" id="xpTabs"></div><div class="xp-clock" id="xpClock"></div></div>
+    <div class="virus" id="xpVirus"></div>
+    <div class="bsod" id="xpBsod"><span class="hd">Windows</span><br>A apărut o eroare fatală la adresa 0x13032023 în fișierul INIMA.SYS.<br><div class="msg">Sper că ți-a plăcut!!!!<br>Înapoi la apel cu Bobi acum.</div>* Apasă oriunde pentru a reporni.<br>* Sau sună-l pe Bobi. Recomandat.</div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -2850,6 +2996,166 @@ document.getElementById("tX10").addEventListener("click", e=>{ e.stopPropagation
 tModal10.addEventListener("click", e=>{ if (e.target===tModal10) closeTrial(); });
 addEventListener("keydown", e=>{ if (e.key==="Escape" && tModal10.classList.contains("show")) closeTrial(); });
 
+/* ---------- ziua 11: laptopul ---------- */
+const LAPTOP_READY = new URLSearchParams(location.search).has("preview"); // până la aprobare
+const XP = document.getElementById("xp");
+const XP_PASS = "13032023", XP_LOCK = "SHUMI";
+const JURNAL = `30 nov, 23:34
+E mâine prima zi și n-am nimic. Panică.
+
+2 dec, 00:51
+Am scris o poezie. Am șters-o. Am făcut Wordle. Mai bine.
+
+4 dec, 22:24
+Frigiderul arăta ca desenat de un copil de 5 ani. L-am refăcut.
+
+5 dec
+Am scris scrisoarea de mână. De două ori. Am mâna praf.
+
+7 dec
+Beat It cânta fix solo-ul de chitară. Am căutat altă versiune.
+
+8 dec, 00:12
+Am resetat roata. Nu întreba.
+
+10 dec
+Shumi a dat cea mai bună declarație din istoria justiției.
+
+azi
+Scriu jurnalul ăsta pe laptopul pe care tocmai l-ai spart.`;
+const PLANURI = [
+  ["Bem ciocolată caldă albă când mă întorc în Timișoara","când mă întorc","50 lei","În așteptare"],
+  ["Mergem în vacanță într-un loc călduț","nu știu încă","2500 € pentru amândoi","În așteptare"],
+  ["Mergem la film la Doomsday","spre finalul lui decembrie","200 lei","Imediat"],
+  ["Vedem artificiile de pe acoperișul turnului diutean de Revelion","31 decembrie","0 lei","Iupiiiii"],
+  ["Facem bradul împreună la Diuța","în câteva zileee","1000 de pupicei","În așteptare"],
+];
+const IE = [
+  ["cum să câștigi mereu la wordle, daily hue și size it up","Nu poți. Diuța câștigă mereu. Bobi a pierdut 47 de jocuri la rând. Renunță."],
+  ["de unde pot lua rimel verde","Nicio farmacie nu are. Bobi a sunat la patru. A cincea a închis."],
+  ["de ce te-ai da cu rozmarin în păr","Ca să crească părul frumos. Diuța știe. Bobi doar întreabă."],
+  ["cine a plantat arborele genealogic","Cel mai probabil Adam. Dar n-a udat nimeni de atunci."],
+  ["de ce femeile sângerează în fiecare lună dar nu mor?","Pentru că sunt mai puternice decât noi. Atât. Închide pagina."],
+  ["cum să fac să nu mi se mai stoarcă coșurile","Imposibil. Există o Diuță în viața ta. Acceptă."],
+  ["cum pot picioarele să miroasă dacă nu au nas","Știința nu are încă un răspuns. Vezi și: ghetuțele care fac puța să pută."],
+  ["există fete cărora să nu le placă florile?","Da. Una singură. Bobi a găsit-o."],
+];
+const BIN = [
+  ["📄","poezie_ziua2_FINAL_final2.txt","Fișierul este corupt.\n\nMai bine așa."],
+  ["🖼️","frigider_v1_URAT.png","Imaginea a fost ștearsă definitiv.\nDin motive de estetică."],
+  ["🎡","roata_norocului_v0.exe","Prima versiune a roții.\nAvea 8 felii și un singur spin.\nPrea plictisitoare. RIP."],
+  ["📄","indiciu.txt","Parola folderului NU DESCHIDE:\nnumele martorei care a vorbit cel mai încet."],
+];
+let xpZ = 20, xpCascade = 0;
+const xpWins = document.getElementById("xpWins"), xpTabs = document.getElementById("xpTabs");
+function xpWin(id, title, bodyHTML, opts={}){
+  let w = document.getElementById("xw-"+id);
+  if (w){ w.style.zIndex = ++xpZ; return w; }
+  w = document.createElement("div"); w.className = "xw"; w.id = "xw-"+id; w.style.zIndex = ++xpZ;
+  const top = 50 + (xpCascade++ % 4)*22; w.style.top = top + "px"; if (opts.h) w.style.height = opts.h;
+  w.innerHTML = `<div class="xw-t"><span>${title}</span><button class="xw-x" aria-label="Închide">✕</button></div>${opts.menu ? `<div class="xw-menu">${opts.menu}</div>` : ""}<div class="xw-b">${bodyHTML}</div>`;
+  xpWins.appendChild(w);
+  const tab = document.createElement("span"); tab.id = "xt-"+id; tab.textContent = title; xpTabs.appendChild(tab);
+  w.querySelector(".xw-x").onclick = e=>{ e.stopPropagation(); w.remove(); tab.remove(); opts.onClose && opts.onClose(); };
+  w.addEventListener("pointerdown", ()=>{ w.style.zIndex = ++xpZ; });
+  const t = w.querySelector(".xw-t"); let sx, sy, ox, oy, drag = false;
+  t.addEventListener("pointerdown", e=>{ if (e.target.closest(".xw-x")) return; drag = true; sx = e.clientX; sy = e.clientY; ox = w.offsetLeft; oy = w.offsetTop; t.setPointerCapture(e.pointerId); });
+  t.addEventListener("pointermove", e=>{ if (!drag) return; w.style.left = Math.max(-w.offsetWidth+60, Math.min(innerWidth-60, ox + e.clientX - sx)) + "px"; w.style.top = Math.max(0, Math.min(innerHeight-80, oy + e.clientY - sy)) + "px"; });
+  t.addEventListener("pointerup", ()=>{ drag = false; });
+  return w;
+}
+const APPS = {
+  jurnal(){ const w = xpWin("jurnal","jurnal_din_culise.txt - Notepad",`<div class="np" id="npTxt"></div>`,{menu:"<span>Fișier</span><span>Editare</span><span>Format</span><span>Ajutor</span>"});
+    const el = w.querySelector("#npTxt"); if (el.dataset.done) return; el.dataset.done = 1; let i = 0;
+    const tm = setInterval(()=>{ i += 2; el.textContent = JURNAL.slice(0,i) + (i < JURNAL.length ? "|" : ""); el.parentElement.scrollTop = el.scrollHeight; if (i >= JURNAL.length){ clearInterval(tm); el.textContent = JURNAL; } }, 28); },
+  planuri(){ xpWin("planuri","planuri_2027.xls - Microsoft Excel",
+    `<table class="xls"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td class="rn">1</td><td>Ce facem</td><td>Când</td><td>Buget</td><td>Status</td></tr>` +
+    PLANURI.map((r,i)=>`<tr><td class="rn">${i+2}</td>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("") +
+    `<tr><td class="rn">${PLANURI.length+2}</td><td colspan="4" style="color:#888">…</td></tr></table>`,{menu:"<span>Fișier</span><span>Editare</span><span>Inserare</span><span>Date</span>"}); },
+  ie(){ const w = xpWin("ie","Istoric - Internet Explorer",`<div class="ie-bar">Adresă <input readonly value="about:istoric_bobi"></div><div id="ieBody"></div>`);
+    const body = w.querySelector("#ieBody"), bar = w.querySelector(".ie-bar input");
+    const list = ()=>{ bar.value = "about:istoric_bobi"; body.innerHTML = `<div class="ie-h"><h4>Istoric · Azi</h4>${IE.map((q,i)=>`<a data-i="${i}">${q[0]}</a>`).join("")}</div>`; };
+    list();
+    body.onclick = e=>{ const a = e.target.closest("a"); if (a){ const q = IE[+a.dataset.i]; bar.value = "www.google.ro/search?q=" + encodeURIComponent(q[0]);
+      body.innerHTML = `<div class="ie-r"><div class="g"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></div><div class="q">${q[0]}</div><div class="ans">${q[1]}</div><a style="color:#00c;text-decoration:underline;cursor:pointer" id="ieBack">← Înapoi la istoric</a></div>`;
+      body.querySelector("#ieBack").onclick = ev=>{ ev.stopPropagation(); list(); }; } }; },
+  bin(){ const w = xpWin("bin","Coș de gunoi",`<div class="bin">${BIN.map((f,i)=>`<div class="f" data-i="${i}"><i>${f[0]}</i>${f[1]}</div>`).join("")}</div>`);
+    w.querySelector(".bin").onclick = e=>{ const f = e.target.closest(".f"); if (!f) return; const b = BIN[+f.dataset.i];
+      xpWin("bin"+f.dataset.i, b[1] + " (recuperat)", `<div class="np">${b[2]}</div>`); }; },
+  msn(){ const w = xpWin("msn","Bobi 💙 - Conversație",`<div class="msn"><div class="mh2"><img src="ziua10-bobi.jpg" alt=""><div><b>Bobi 💙</b><br><small style="color:#4cb34c">● Online</small></div></div><div class="log" id="msnLog"></div><div class="typing" id="msnTyping"></div><div class="opts" id="msnOpts"></div></div>`,{h:"70%"});
+    const log = w.querySelector("#msnLog"), typ = w.querySelector("#msnTyping"), opts = w.querySelector("#msnOpts");
+    if (log.dataset.started) return; log.dataset.started = 1;
+    const say = (who, txt, cb) => { typ.textContent = who==="b" ? "Bobi tastează un mesaj…" : ""; setTimeout(()=>{ typ.textContent = ""; log.insertAdjacentHTML("beforeend", `<p><b class="${who==="d"?"me":""}">${who==="b"?"Bobi 💙":"Diuța"} spune:</b><br>${txt}</p>`); log.scrollTop = log.scrollHeight; cb && cb(); }, who==="b" ? 1500 : 150); };
+    const choose = list => { opts.innerHTML = ""; list.forEach(([t, fn])=>{ const b = document.createElement("button"); b.textContent = t; b.onclick = e=>{ e.stopPropagation(); opts.innerHTML = ""; say("d", t, fn); }; opts.appendChild(b); }); };
+    say("b","Băă puțulico, lasă laptopul bobistean în pace", ()=>say("b","Știu că ești tu. Văd tot.", ()=>choose([
+      ["Nu vreau", ()=>say("b","Atunci măcar nu te uita în folderul NU DESCHIDE…", step2)],
+      ["Ce ascunzi pe aici?", ()=>say("b","Nimic. Absolut nimic. Mai ales în folderul NU DESCHIDE.", step2)],
+      ["Am văzut istoricul tău", ()=>say("b","…ăla e de la un virus. Pe bune. Nu-l mai citi.", step2)],
+    ])));
+    function step2(){ choose([
+      ["Dă-mi parola de la folder", ()=>say("b","Nici gând. Nimic nu știi și nimic nu afli.", ()=>say("b","…bine. Caută în coșul de gunoi. Atât spun.", end))],
+      ["Te iubesc", ()=>say("b","Și eu te iubesc. Tot nu-ți dau parola.", ()=>say("b","…uită-te în coșul de gunoi. Dar nu de la mine ai auzit.", end))],
+    ]); }
+    function end(){ choose([["Mersi, bebeu", ()=>say("b","Prinde-i dobița folderului ăluia. Hai.")]]); } },
+  paint(){ const w = xpWin("paint","fara_titlu - Paint",`<div class="paint"><div class="tools" id="pTools"></div><canvas id="pCan" width="720" height="560"></canvas></div>`);
+    const can = w.querySelector("#pCan"), ctx = can.getContext("2d"), tools = w.querySelector("#pTools");
+    if (can.dataset.ready) return; can.dataset.ready = 1;
+    ctx.fillStyle = "#fff"; ctx.fillRect(0,0,can.width,can.height);
+    let col = "#000000", size = 6;
+    const COLS = ["#000000","#ffffff","#c8323c","#ff7fb6","#f7931e","#ffd23f","#3ea34a","#2d6cdf","#7b3fbf","#8a5a35"];
+    tools.innerHTML = COLS.map((c,i)=>`<span class="c${i===0?" on":""}" data-c="${c}" style="background:${c}"></span>`).join("") + `<button id="pSz">Pensulă: medie</button><button id="pClr">Șterge tot</button><button id="pSave">Trimite lui Bobi 📸</button>`;
+    tools.onclick = e=>{ const c = e.target.closest(".c"); if (c){ tools.querySelectorAll(".c").forEach(x=>x.classList.remove("on")); c.classList.add("on"); col = c.dataset.c; } };
+    tools.querySelector("#pSz").onclick = e=>{ e.stopPropagation(); size = size===6 ? 16 : size===16 ? 3 : 6; e.target.textContent = "Pensulă: " + (size===6?"medie":size===16?"groasă":"subțire"); };
+    tools.querySelector("#pClr").onclick = e=>{ e.stopPropagation(); ctx.fillStyle = "#fff"; ctx.fillRect(0,0,can.width,can.height); };
+    tools.querySelector("#pSave").onclick = async e=>{ e.stopPropagation();
+      const blob = await new Promise(r=>can.toBlob(r,"image/png")), file = new File([blob],"desen-pentru-Bobi.png",{type:"image/png"});
+      try { if (navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:"Desen pentru Bobi"}); return; } } catch(err){ if (err && err.name==="AbortError") return; }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "desen-pentru-Bobi.png"; document.body.appendChild(a); a.click(); setTimeout(()=>a.remove(),1000); toast("🎨 Desenul s-a salvat. Trimite-i-l lui Bobi!"); };
+    let drawing = false, last = null;
+    const pos = e => { const r = can.getBoundingClientRect(); return [(e.clientX-r.left)*can.width/r.width, (e.clientY-r.top)*can.height/r.height]; };
+    can.addEventListener("pointerdown", e=>{ drawing = true; last = pos(e); can.setPointerCapture(e.pointerId); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(last[0], last[1], size/2, 0, Math.PI*2); ctx.fill(); });
+    can.addEventListener("pointermove", e=>{ if (!drawing) return; const p = pos(e); ctx.strokeStyle = col; ctx.lineWidth = size; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); last = p; });
+    can.addEventListener("pointerup", ()=>{ drawing = false; }); },
+  lock(){ const w = xpWin("lock","NU DESCHIDE",`<div class="lockb"><div class="big">🔒</div><div>Acest folder este protejat cu parolă.</div><input id="lkIn" placeholder="Parola" autocomplete="off"><br><button id="lkBtn">Deschide</button><div class="er" id="lkEr"></div></div>`);
+    const go = ()=>{ const v = w.querySelector("#lkIn").value.trim().toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+      if (v === XP_LOCK){ w.remove(); document.getElementById("xt-lock") && document.getElementById("xt-lock").remove(); xpVirus(); }
+      else { w.querySelector("#lkEr").textContent = "Parolă greșită. Poate e ceva prin coșul de gunoi…"; w.querySelector("#lkIn").animate([{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"none"}],{duration:300}); } };
+    w.querySelector("#lkBtn").onclick = e=>{ e.stopPropagation(); go(); };
+    w.querySelector("#lkIn").onkeydown = e=>{ if (e.key==="Enter") go(); }; },
+};
+function xpVirus(){
+  const v = document.getElementById("xpVirus"); v.innerHTML = "";
+  const em = ["💙","❤️","💕","💖","💗","💘"];
+  for (let k=0;k<70;k++) setTimeout(()=>{ const i = document.createElement("i"); i.textContent = em[k%em.length]; i.style.left = Math.random()*92 + "%"; i.style.top = Math.random()*88 + "%"; i.style.fontSize = (1.4 + Math.random()*2.6) + "rem"; v.appendChild(i); }, k*40);
+  const st = state.x11 = state.x11 || {}; st.done = true; save();
+  setTimeout(()=>{ document.getElementById("xpBsod").classList.add("show"); v.innerHTML = ""; }, 3400);
+}
+document.getElementById("xpBsod").addEventListener("click", e=>{ e.stopPropagation(); e.currentTarget.classList.remove("show"); });
+document.querySelectorAll("#xpDesk [data-app]").forEach(b=>b.addEventListener("click", e=>{ e.stopPropagation(); document.getElementById("xpMenu").classList.remove("show"); APPS[b.dataset.app](); }));
+document.getElementById("xpStart").addEventListener("click", e=>{ e.stopPropagation(); document.getElementById("xpMenu").classList.toggle("show"); });
+document.getElementById("xpDesk").addEventListener("click", e=>{ if (!e.target.closest("#xpMenu") && !e.target.closest("#xpStart")) document.getElementById("xpMenu").classList.remove("show"); });
+document.getElementById("xpOff").addEventListener("click", e=>{ e.stopPropagation(); closeLaptop(); });
+document.getElementById("xlForm").addEventListener("submit", e=>{
+  e.preventDefault(); const v = document.getElementById("xlPass").value.replace(/\D/g,"");
+  if (v === XP_PASS){ const st = state.x11 = state.x11 || {}; st.in = true; save(); xpDesktop(); }
+  else { const er = document.getElementById("xlErr"); er.classList.remove("show"); void er.offsetWidth; er.classList.add("show"); }
+});
+let xpClockT = null;
+function xpDesktop(){
+  document.getElementById("xpLogin").classList.remove("show"); document.getElementById("xpDesk").classList.add("show");
+  const c = document.getElementById("xpClock"), tick = ()=>{ c.textContent = new Date().toLocaleTimeString("ro-RO",{hour:"2-digit",minute:"2-digit"}); }; tick(); clearInterval(xpClockT); xpClockT = setInterval(tick, 10000);
+}
+function openLaptop(){
+  XP.classList.add("show"); xpWins.innerHTML = ""; xpTabs.innerHTML = ""; xpCascade = 0;
+  document.getElementById("xpBsod").classList.remove("show"); document.getElementById("xpDesk").classList.remove("show");
+  document.getElementById("xpLogin").classList.remove("show"); document.getElementById("xlErr").classList.remove("show"); document.getElementById("xlPass").value = "";
+  const boot = document.getElementById("xpBoot"); boot.style.display = "flex";
+  setTimeout(()=>{ boot.style.display = "none"; const st = state.x11 || {}; if (st.in) xpDesktop(); else document.getElementById("xpLogin").classList.add("show"); }, 2600);
+}
+function closeLaptop(){ XP.classList.remove("show"); clearInterval(xpClockT); }
+document.getElementById("xpClose").addEventListener("click", e=>{ e.stopPropagation(); closeLaptop(); });
+addEventListener("keydown", e=>{ if (e.key==="Escape" && XP.classList.contains("show")) closeLaptop(); });
+
 /* ---------- toast ---------- */
 const toastEl = document.getElementById("toast"); let toastT;
 function toast(msg){ toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(()=>toastEl.classList.remove("show"), 2600); }
@@ -2907,7 +3213,7 @@ function burst(x, y, n, glyphs){
   }
 }
 document.addEventListener("pointerdown", e=>{
-  if (e.target.closest(".gift, .letter, .ticket, .wcard, .qcard, .fwrap, .fzoom, .nwrap, .gwrap, .vwrap, .rwrap, .ctwrap, .ct-bonus, .cert-ov, .dwrap, .interro, .twrap, h1")) return;
+  if (e.target.closest(".gift, .letter, .ticket, .wcard, .qcard, .fwrap, .fzoom, .nwrap, .gwrap, .vwrap, .rwrap, .ctwrap, .ct-bonus, .cert-ov, .dwrap, .interro, .twrap, #xp, h1")) return;
   burst(e.clientX, e.clientY, 9, ["❄","✦","❅","♥"]);
 });
 
