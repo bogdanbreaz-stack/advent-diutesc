@@ -1163,6 +1163,92 @@ button.claim{border:0;cursor:pointer}
 .bsod .hd{display:inline-block;background:#aaa;color:#0000aa;padding:0 8px;margin-bottom:18px}
 .bsod .msg{font-size:1.4rem;line-height:1.35;margin:22px 0;color:#fff}
 .xp-close{position:absolute;top:6px;right:8px;z-index:400;border:0;background:rgba(0,0,0,.35);color:#fff;width:30px;height:30px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+/* ---------- ziua 12: Bobi de buzunar ---------- */
+#tama{position:fixed;inset:0;z-index:60;display:none;overflow:hidden;user-select:none;-webkit-user-select:none;
+  background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.7) 0 2px,transparent 3px) 0 0/34px 34px,
+  radial-gradient(circle at 70% 60%,rgba(255,255,255,.5) 0 1.5px,transparent 2.5px) 0 0/46px 46px,
+  linear-gradient(165deg,#ffe4ee 0%,#f3dcff 55%,#dfe6ff 100%);font-family:Fredoka,system-ui,sans-serif;color:#4a2b45}
+#tama.show{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.tm-close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.75);color:#7a3f6e;font-size:22px;line-height:38px;box-shadow:0 2px 8px rgba(120,60,110,.2);z-index:5;cursor:pointer}
+.tm-head{margin-top:max(18px,env(safe-area-inset-top));text-align:center;padding:0 54px}
+.tm-eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#b0679f;font-weight:600}
+.tm-title{font-family:"Mountains of Christmas",serif;font-weight:700;font-size:32px;line-height:1.05;color:#8a2f72;margin:2px 0 0;text-shadow:0 1px 0 #fff}
+.tm-count{font-size:13px;color:#7c5a75;margin-top:4px}
+.tm-count b{color:#c2366f}
+/* oul */
+.tm-egg{position:relative;width:min(318px,86vw);aspect-ratio:318/372;margin-top:30px;border-radius:50% 50% 47% 47% / 58% 58% 42% 42%;
+  background:radial-gradient(ellipse at 32% 22%,#fff 0%,rgba(255,255,255,0) 26%),
+  radial-gradient(ellipse at 70% 85%,rgba(160,80,170,.28) 0%,rgba(160,80,170,0) 45%),
+  linear-gradient(160deg,#ffd0e2 0%,#f7b3d4 38%,#d9a6ef 100%);
+  box-shadow:inset -10px -14px 26px rgba(130,50,120,.28),inset 8px 10px 18px rgba(255,255,255,.7),0 18px 30px rgba(120,60,120,.28),0 3px 0 rgba(255,255,255,.6)}
+.tm-egg::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle,rgba(255,255,255,.55) 0 1px,transparent 1.6px) 0 0/13px 13px;opacity:.45;pointer-events:none}
+.tm-loop{position:absolute;top:-22px;left:50%;width:34px;height:30px;margin-left:-17px;border:5px solid #d7c3e0;border-bottom:0;border-radius:18px 18px 0 0;box-shadow:inset 0 1px 0 #fff}
+.tm-brand{position:absolute;top:7.5%;left:0;right:0;text-align:center;font-size:11px;font-weight:700;letter-spacing:.32em;color:#9b4a8c;opacity:.85}
+.tm-brand i{font-style:normal;color:#e0569a}
+.tm-bezel{position:absolute;left:12%;right:12%;top:13%;aspect-ratio:6/5;border-radius:22px;padding:9px;
+  background:linear-gradient(180deg,#5b3a63,#3c2444);box-shadow:inset 0 2px 4px rgba(0,0,0,.5),0 2px 0 rgba(255,255,255,.6)}
+.tm-lcd{position:relative;width:100%;height:100%;border-radius:12px;overflow:hidden;background:#f4efdc}
+.tm-lcd canvas{width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+.tm-lcd::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:12px;
+  background:linear-gradient(rgba(0,0,0,.035) 1px,transparent 1px) 0 0/100% 3px,linear-gradient(90deg,rgba(0,0,0,.03) 1px,transparent 1px) 0 0/3px 100%,
+  linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,0) 40%);box-shadow:inset 0 0 12px rgba(60,30,60,.25)}
+.tm-bubble{position:relative;width:min(330px,90vw);min-height:42px;margin-top:14px;background:#fff;border:2px solid #3c2444;border-radius:14px;padding:8px 12px;font-size:14.5px;line-height:1.3;color:#3c2444;text-align:center;
+  box-shadow:3px 3px 0 rgba(60,36,68,.3);opacity:.35;transition:opacity .25s,transform .25s;display:flex;align-items:center;justify-content:center}
+.tm-bubble.show{opacity:1;animation:tmPop .3s}
+@keyframes tmPop{0%{transform:scale(.94)}60%{transform:scale(1.02)}100%{transform:none}}
+.tm-bubble::before{content:"";position:absolute;left:50%;top:-8px;width:12px;height:12px;margin-left:-6px;background:#fff;border-left:2px solid #3c2444;border-top:2px solid #3c2444;transform:rotate(45deg)}
+.tm-btns{position:absolute;left:0;right:0;bottom:8.5%;display:flex;justify-content:center;gap:16%}
+.tm-btns span{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7c9,#ffc93c 55%,#e09b1a);box-shadow:inset 0 -3px 4px rgba(150,80,0,.35),0 3px 0 #b97a14,0 5px 8px rgba(0,0,0,.18)}
+.tm-btns span:nth-child(2){transform:translateY(8px)}
+/* bare */
+.tm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(340px,92vw);margin-top:10px}
+.tm-stat{background:rgba(255,255,255,.72);border-radius:12px;padding:6px 4px 7px;text-align:center;box-shadow:0 2px 6px rgba(120,60,110,.12)}
+.tm-stat .ic{font-size:16px;line-height:1}
+.tm-stat .lb{font-size:10.5px;color:#8d6386;margin:2px 0 4px;font-weight:600}
+.tm-stat .bar{height:7px;border-radius:5px;background:#f0dbe9;overflow:hidden;margin:0 6px}
+.tm-stat .bar i{display:block;height:100%;width:50%;border-radius:5px;background:linear-gradient(90deg,#ff8fb8,#e0569a);transition:width .6s}
+.tm-stat.low .bar i{background:linear-gradient(90deg,#ffb36b,#f0623a)}
+.tm-stat.low{animation:tmPulse 1.4s infinite}
+@keyframes tmPulse{50%{box-shadow:0 0 0 3px rgba(240,98,58,.35)}}
+/* meniu */
+.tm-menu{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:min(340px,92vw);margin:12px 0 max(16px,env(safe-area-inset-bottom))}
+.tm-menu button{border:0;border-radius:16px;padding:9px 4px 8px;font-family:inherit;font-weight:600;font-size:13px;color:#5d2f57;cursor:pointer;
+  background:linear-gradient(180deg,#fff,#fbe7f2);box-shadow:0 3px 0 #e7bfd6,0 5px 10px rgba(120,60,110,.14);transition:transform .12s}
+.tm-menu button:active{transform:translateY(2px);box-shadow:0 1px 0 #e7bfd6}
+.tm-menu button .e{display:block;font-size:21px;margin-bottom:2px}
+.tm-menu button:disabled{opacity:.45}
+/* sertar mâncare */
+.tm-sheet{position:absolute;left:0;right:0;bottom:0;z-index:6;background:#fff8fb;border-radius:22px 22px 0 0;padding:14px 16px max(18px,env(safe-area-inset-bottom));
+  box-shadow:0 -8px 30px rgba(100,40,90,.25);transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.9,.3,1)}
+.tm-sheet.show{transform:none}
+.tm-sheet h3{margin:0 0 10px;text-align:center;font-size:16px;color:#8a2f72}
+.tm-sheet h3 small{display:block;font-weight:500;font-size:12px;color:#a07a98}
+.tm-foods{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.tm-food{border:0;border-radius:14px;background:#fff;box-shadow:0 2px 0 #f0d3e2,0 4px 10px rgba(120,60,110,.1);padding:8px 4px 7px;font-family:inherit;font-size:12px;font-weight:600;color:#5d2f57;cursor:pointer}
+.tm-food img{width:48px;height:48px;image-rendering:pixelated;display:block;margin:0 auto 3px}
+.tm-food.star{background:linear-gradient(180deg,#fff,#fff1d6);box-shadow:0 2px 0 #f5cf8a,0 4px 10px rgba(200,140,40,.18)}
+.tm-food small{display:block;font-weight:500;font-size:10px;color:#b38aa9}
+.tm-shade{position:absolute;inset:0;z-index:5;background:rgba(60,20,50,.25);opacity:0;pointer-events:none;transition:opacity .3s}
+.tm-shade.show{opacity:1;pointer-events:auto}
+/* card instrucțiuni */
+.tm-card{position:absolute;inset:0;z-index:7;display:none;align-items:center;justify-content:center;background:rgba(60,20,50,.35);padding:20px}
+.tm-card.show{display:flex}
+.tm-card>div{background:#fffaf3;border-radius:20px;padding:20px 20px 16px;max-width:330px;box-shadow:0 20px 40px rgba(60,20,50,.35);position:relative;
+  background-image:linear-gradient(#fffaf3,#fffaf3),repeating-linear-gradient(45deg,#f7b3d4 0 8px,#fff 8px 16px);background-clip:padding-box,border-box;border:5px solid transparent}
+.tm-card h4{margin:0 0 8px;font-family:"Mountains of Christmas",serif;font-size:27px;color:#8a2f72;text-align:center}
+.tm-card p{margin:0 0 9px;font-size:14px;line-height:1.4;color:#5a3a55}
+.tm-card ul{margin:0 0 12px;padding-left:18px;font-size:13.5px;line-height:1.45;color:#5a3a55}
+.tm-card button{display:block;margin:0 auto;border:0;border-radius:999px;padding:10px 24px;font-family:inherit;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(180deg,#f27bb0,#d8478c);box-shadow:0 3px 0 #a8326a;cursor:pointer}
+/* buton plutitor pe pagina principală */
+#tamaFab{position:fixed;left:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:40;width:58px;height:66px;border:0;padding:0;cursor:pointer;display:none;
+  border-radius:50% 50% 46% 46% / 58% 58% 42% 42%;background:linear-gradient(160deg,#ffd0e2,#f7b3d4 45%,#d9a6ef);box-shadow:inset -4px -6px 10px rgba(130,50,120,.3),inset 3px 4px 8px rgba(255,255,255,.7),0 6px 14px rgba(120,60,120,.35);animation:tmFab 3s ease-in-out infinite}
+#tamaFab.show{display:block}
+#tamaFab img{position:absolute;left:50%;top:50%;width:30px;transform:translate(-50%,-46%);image-rendering:pixelated;border-radius:4px}
+#tamaFab b{position:absolute;top:-2px;right:-2px;width:20px;height:20px;border-radius:50%;background:#f0623a;color:#fff;font:700 13px/20px Fredoka,sans-serif;display:none;box-shadow:0 0 0 2px #fff}
+#tamaFab.alert b{display:block}
+@keyframes tmFab{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-3px)}}
+@media (max-height:700px){.tm-title{font-size:26px}.tm-egg{width:min(270px,76vw)}.tm-menu button{padding:6px 4px}.tm-menu button .e{font-size:18px}}
+
 /* ---------- toast ---------- */
 .toast{
   position:fixed;left:50%;bottom:28px;z-index:70;transform:translate(-50%,30px);opacity:0;
@@ -1871,6 +1957,54 @@ Te iubesc tare, tare și îți doresc un advent calendar drăguț!</p>
     <div class="bsod" id="xpBsod"><span class="hd">Windows</span><br>A apărut o eroare fatală la adresa 0x13032023 în fișierul INIMA.SYS.<br><div class="msg">Sper că ți-a plăcut!!!!<br>Înapoi la apel cu Bobi acum.</div>* Apasă oriunde pentru a reporni.<br>* Sau sună-l pe Bobi. Recomandat.</div>
   </div>
 </div>
+<div id="tama" role="dialog" aria-modal="true" aria-label="Ziua 12: Bobi de buzunar">
+  <button class="tm-close" id="tmClose" aria-label="Închide">×</button>
+  <div class="tm-head">
+    <div class="tm-eyebrow">ziua 12 · un cadou care crește</div>
+    <h2 class="tm-title" id="tmName">Bobi de buzunar</h2>
+    <div class="tm-count" id="tmCount"></div>
+  </div>
+  <div class="tm-egg">
+    <div class="tm-loop"></div>
+    <div class="tm-brand">BOBI<i>♥</i>GOTCHI</div>
+    <div class="tm-bezel"><div class="tm-lcd">
+      <canvas id="tmCv" width="120" height="100"></canvas>
+    </div></div>
+    <div class="tm-btns"><span></span><span></span><span></span></div>
+  </div>
+  <div class="tm-bubble" id="tmBubble"><span>…</span></div>
+  <div class="tm-stats" id="tmStats">
+    <div class="tm-stat" data-k="f"><div class="ic">🍔</div><div class="lb">Dobița</div><div class="bar"><i></i></div></div>
+    <div class="tm-stat" data-k="s"><div class="ic">💤</div><div class="lb">Somn</div><div class="bar"><i></i></div></div>
+    <div class="tm-stat" data-k="d"><div class="ic">💗</div><div class="lb">Dor</div><div class="bar"><i></i></div></div>
+    <div class="tm-stat" data-k="j"><div class="ic">✨</div><div class="lb">Joacă</div><div class="bar"><i></i></div></div>
+  </div>
+  <div class="tm-menu" id="tmMenu">
+    <button data-a="feed"><span class="e">🍽️</span>Mâncare</button>
+    <button data-a="sleep"><span class="e">🌙</span><span id="tmSleepLb">Nani</span></button>
+    <button data-a="hug"><span class="e">🤗</span>Pupici</button>
+    <button data-a="spoon"><span class="e">🥄</span>Lingurul</button>
+    <button data-a="play"><span class="e">🫃</span>Prinde dobița</button>
+    <button data-a="talk"><span class="e">💬</span>Vorbește</button>
+  </div>
+  <div class="tm-shade" id="tmShade"></div>
+  <div class="tm-sheet" id="tmSheet">
+    <h3>Ce-i gătești lui Bobi?<small>alege cu grijă… are gusturi</small></h3>
+    <div class="tm-foods" id="tmFoods"></div>
+  </div>
+  <div class="tm-card" id="tmCard"><div>
+    <h4>Felicitări, mami Diuța!</h4>
+    <p>Din ou a ieșit un <b>Bobi de buzunar</b>. E al tău până pe <b>21 decembrie</b>, când vine acasă Bobi cel adevărat.</p>
+    <ul>
+      <li>Îi e foame, somn și dor, chiar și când nu ești aici.</li>
+      <li>Crește în fiecare câteva zile. Fii atentă, s-ar putea să-l recunoști.</li>
+      <li>Nu moare niciodată, dar dacă e neglijat face <b>boticul</b>.</li>
+      <li>Îl găsești oricând în colțul calendarului, în oul roz.</li>
+    </ul>
+    <button id="tmCardOk">Am grijă de el 🤍</button>
+  </div></div>
+</div>
+<button id="tamaFab" aria-label="Bobi de buzunar"><img id="tamaFabImg" alt=""><b>!</b></button>
 <div class="toast" id="toast"></div>
 <canvas id="fx"></canvas>
 
@@ -3157,6 +3291,380 @@ function closeLaptop(){ XP.classList.remove("show"); clearInterval(xpClockT); }
 document.getElementById("xpClose").addEventListener("click", e=>{ e.stopPropagation(); closeLaptop(); });
 addEventListener("keydown", e=>{ if (e.key==="Escape" && XP.classList.contains("show")) closeLaptop(); });
 
+/* ---------- ziua 12: Bobi de buzunar ---------- */
+const TAMA_READY = new URLSearchParams(location.search).has("preview");
+const TM = document.getElementById("tama"), tmCv = document.getElementById("tmCv"), tx = tmCv.getContext("2d");
+tx.imageSmoothingEnabled = false;
+const tmBubble = document.getElementById("tmBubble"), tmFab = document.getElementById("tamaFab");
+const TM_STAGES = [
+  { img:"tama1.png", name:"Bobi bebeluș",      sub:"2 anișori și o gură de pe lume" },
+  { img:"tama2.png", name:"Bobi de grădiniță", sub:"a găsit o pană și e foarte mândru" },
+  { img:"tama3.png", name:"Bobi școlar",       sub:"cârlionți de nestăpânit" },
+  { img:"tama4.png", name:"Bobi adolescent",   sub:"se crede mare deja" },
+  { img:"tama5.png", name:"Bobi, aproape acasă", sub:"își face bagajul" }
+];
+const tmImgs = TM_STAGES.map(s=>{ const i = new Image(); i.src = s.img; return i; });
+const tmDiuta = new Image(); tmDiuta.src = "tama-d.png";
+
+/* pixel art */
+function pxMap(map, pal){ const c = document.createElement("canvas"); c.width = map[0].length; c.height = map.length; const x = c.getContext("2d");
+  map.forEach((r,y)=>[...r].forEach((ch,i)=>{ if (pal[ch]){ x.fillStyle = pal[ch]; x.fillRect(i,y,1,1); } })); return c; }
+const PX = {
+  burger: pxMap(["...dddddd...",".ddbbbbbbdd.","dbbsbbbbsbbd","dbbbbbsbbbbd","llllllllllll",".cccccccccc.","dmmmmmmmmmmd","dmmmmmmmmmmd","dbbbbbbbbbbd",".dddddddddd."],
+    {d:"#6b3a14",b:"#e0a24a",s:"#fff1c9",l:"#6cbf3f",c:"#f7c531",m:"#7a3f1d"}),
+  crispy: pxMap(["....gggg....","...gGGGGg...","..gGGhGGGg..",".gGGGGGGhGg.",".gGhGGGGGGg.",".gGGGGhGGGg.","..gGGGGGGg..","...gGGGGg...",".....gwg....",".....www....","....ww.ww...","....w...w..."],
+    {g:"#8a4b12",G:"#e39a35",h:"#f7d27c",w:"#f6f0e1"}),
+  pizza: pxMap(["kkkkkkkkkkkk","kKKKKKKKKKKk",".yyyRRyyyyy.",".yyRRRyyRRy.","..yyRyyRRR..","..yyyyyyRy..","...yRRyyy...","...RRRyyy...","....Ryyy....","....yyy.....",".....yy.....",".....y......"],
+    {k:"#a8641f",K:"#d9913a",y:"#f8d15a",R:"#c4382d"}),
+  lasagna: pxMap(["............",".rryrrryrry.",".pppppppppp.",".mmmmmmmmmm.",".pppppppppp.",".wwwwwwwwww.",".pppppppppp.",".mmmmmmmmmm.","oooooooooooo",".oooooooooo."],
+    {r:"#c9452c",y:"#f7d778",p:"#f1cf7f",m:"#a83a22",w:"#fff3d9",o:"#dfe3ee"}),
+  brocoli: pxMap(["...LL.LLL...","..LlLLLlLL..",".LLLLlLLLlL.","LlLLLLLLLLLL",".LLLlLLLlLL.","..LLLLLLLL..","....ssss....","....sSss....",".....sss....",".....sSs....",".....ss.....","............"],
+    {L:"#2e7d32",l:"#5cb85c",s:"#9ccc65",S:"#7cb342"}),
+  heart: pxMap([".h.h.","hhhhh","hhhhh",".hhh.","..h.."],{h:"#e8457f"}),
+  anger: pxMap(["rr.rr","r...r",".....","r...r","rr.rr"],{r:"#e03a3a"}),
+  sweat: pxMap([".b.","bbb","bbb",".b."],{b:"#6ab7ff"}),
+  z: pxMap(["zzzz","..z.",".z..","zzzz"],{z:"#ece8ff"}),
+  note: pxMap(["..nn","..n.","..n.","nnn.","nn.."],{n:"#7a3f9a"}),
+  hat: pxMap(["..........ww....",".........wwww...","........rr.ww...",".......rrrr.....",".....rrrrrr.....","...rrrrrrrrr....",".wwwwwwwwwwwww..","wwwwwwwwwwwwwww."],{r:"#d6333f",w:"#fbf7f0"})
+};
+PX.vulcano = (()=>{ const c = document.createElement("canvas"); c.width = 16; c.height = 15; const x = c.getContext("2d");
+  const pc = (px,py)=>{ ["nwwn","woow","woow","nwwn"].forEach((r,y)=>[...r].forEach((ch,i)=>{ x.fillStyle = {n:"#1f3a2a",w:"#fbfaf3",o:"#f08a3c"}[ch]; x.fillRect(px+i,py+y,1,1); })); };
+  [[0,10],[4,10],[8,10],[12,10],[2,6],[6,6],[10,6],[6,2]].forEach(p=>pc(p[0],p[1]));
+  x.fillStyle = "#e5484d"; [[5,1],[7,0],[9,1],[6,1],[8,1]].forEach(p=>x.fillRect(p[0],p[1],1,1));
+  x.fillStyle = "#fffdf6"; [[6,0],[8,0],[10,1],[4,1]].forEach(p=>x.fillRect(p[0],p[1],1,1));
+  x.fillStyle = "#ffb52e"; [[5,2],[10,2],[3,5],[12,5],[6,5],[9,5],[1,9],[14,9],[5,9],[10,9],[8,4]].forEach(p=>x.fillRect(p[0],p[1],1,1));
+  x.fillStyle = "#e9e3f2"; x.fillRect(0,14,16,1); return c; })();
+PX.egg = (()=>{ const c = document.createElement("canvas"); c.width = 22; c.height = 26; const x = c.getContext("2d");
+  for (let y=0;y<26;y++) for (let i=0;i<22;i++){ const dx=(i-10.5)/10.5, dy=(y-14)/(y<14?14:12); const r = dx*dx+dy*dy;
+    if (r<=1){ x.fillStyle = r>0.82 ? "#5b3a63" : ((i*7+y*13)%23===0 || (i>4&&i<8&&y>8&&y<11) || (i>13&&i<16&&y>15&&y<18) || (i>9&&i<12&&y>3&&y<6)) ? "#f59ac2" : (dx<-0.3&&dy<-0.2 ? "#ffffff" : "#fff6e9"); x.fillRect(i,y,1,1); } }
+  return c; })();
+const TM_FOODS = [
+  { k:"burger",  name:"Burger",       px:"burger",  f:35, j:5,  d:0,  say:"Mmm, burger… bun, dar tot nu ca ăla din Palma. 🍔" },
+  { k:"crispy",  name:"Crispy",       px:"crispy",  f:30, j:6,  d:0,  say:"Crispyyy! Crocant fix cum îmi place mie." },
+  { k:"pizza",   name:"Pizza Coton",  px:"pizza",   f:40, j:8,  d:0,  say:"Pizza de la Coton… asta da viață. 🍕" },
+  { k:"lasagna", name:"Lasagna",      px:"lasagna", f:45, j:5,  d:6,  say:"Lasagna?! Tu chiar mă iubești." },
+  { k:"vulcano", name:"Vulcano Roll", px:"vulcano", f:30, j:25, d:12, star:true, say:"VULCANO ROLL?! Opt bucăți, crab, mango… mă topesc. ✨" },
+  { k:"brocoli", name:"Legume",       px:"brocoli", veg:true }
+];
+const tmFoodsEl = document.getElementById("tmFoods");
+TM_FOODS.forEach(fd=>{ const b = document.createElement("button"); b.className = "tm-food" + (fd.star ? " star" : ""); b.dataset.k = fd.k;
+  b.innerHTML = `<img src="${PX[fd.px].toDataURL()}" alt="">${fd.name}<small>${fd.star ? "bonus de fericire" : fd.veg ? "sănătos…" : "+ dobiță"}</small>`;
+  tmFoodsEl.appendChild(b); });
+
+/* replici */
+const TM_LINES = {
+  f: ["Aș băga ceva la dobă…","Diuța, fă de mâncare!","Doba mea face niște zgomote ciudate…","Mi-e o foame de burger de nu-ți imaginezi."],
+  s: ["Vreau doar să-mi odihnesc ochii…","M-a prins demonul eepy. 😈💤","Cinci minute… doar cinci minute…"],
+  d: ["Vreau bebeu.","Am nevoie de puțină draga draga.","Hai să facem lingurul…","Unde e Micuțica mea?"],
+  j: ["Mă plictisesc… hai să facem ceva, puric mic.","Dă să-ți prind dobița!","Nimic nu știi… hai că te provoc la ceva."],
+  happy: ["Ești cea mai bună Diuța din lume. 💗","Te iubesc, puric mic.","Bebeule, mi-e tare bine aici în buzunarul tău.","Când vin acasă, primul lucru: lingurul.","Știi că ești frumoasă, da? Doar verificam."],
+  tap: ["Ce e, puric mic?","Hihi, mă gâdili!","Ce te uiți așa, bebeule?","Nu mă împunge, că fac boticul.","Nimic nu știi. 😝","Încă o dată și te prind de dobiță!"],
+  sleepy: ["mmm… bebeu…","zzz… lasagna… zzz","…Micuțica… nu pleca…","*sforăie ușor*"]
+};
+const tmPick = a => a[Math.floor(Math.random()*a.length)];
+
+/* stare */
+function tmDay(){ const n = now(); return n.getMonth()===11 ? n.getDate() : (n.getMonth()<11 ? 0 : 32); }
+function tmStage(){ const d = tmDay(); return d<=13 ? 0 : d<=15 ? 1 : d<=17 ? 2 : d<=19 ? 3 : 4; }
+function tmS(){ if (!state.t12) state.t12 = { h:false, f:70, s:80, d:45, j:60, t:Date.now(), sl:false, st:0 }; return state.t12; }
+function tmDecay(){
+  const S = tmS(), dt = Math.min(72, Math.max(0, (Date.now()-S.t)/3.6e6)); S.t = Date.now();
+  if (!S.h || dt<=0) return;
+  const r = S.sl ? { f:3, s:-35, d:6, j:2 } : { f:7, s:4, d:9, j:6 };
+  for (const k of ["f","s","d","j"]) S[k] = Math.max(0, Math.min(100, S[k] - r[k]*dt));
+  if (S.sl && S.s >= 100){ S.sl = false; S.woke = true; }
+}
+function tmAdd(o){ const S = tmS(); for (const k in o) S[k] = Math.max(0, Math.min(100, S[k] + o[k])); save(); tmStats(); }
+function tmStats(){ const S = tmS();
+  document.querySelectorAll(".tm-stat").forEach(el=>{ const v = S[el.dataset.k]; el.querySelector("i").style.width = Math.max(4, v) + "%"; el.classList.toggle("low", S.h && v<30); });
+  document.getElementById("tmSleepLb").textContent = S.sl ? "Trezește-l" : "Nani";
+  document.querySelectorAll("#tmMenu button").forEach(b=>b.disabled = !S.h || tm.mode==="hatch" || tm.mode==="evolve");
+}
+function tmCountText(){ const d = tmDay(), left = 21 - d;
+  if (left>1) return `Bobi cel adevărat vine acasă în <b>${left} zile</b>`;
+  if (left===1) return `Bobi cel adevărat vine acasă <b>mâine</b>`;
+  if (left===0) return `Bobi cel adevărat vine acasă <b>azi!</b> 🏠`;
+  return `Bobi e acasă. Ăsta mic rămâne la tine în buzunar.`; }
+
+/* vorbire */
+let tmSayT = 0, tmLastSay = 0;
+function tmSay(t, ms){ tmBubble.innerHTML = "<span>" + t + "</span>"; tmBubble.classList.remove("show"); void tmBubble.offsetWidth; tmBubble.classList.add("show"); tmLastSay = Date.now();
+  clearTimeout(tmSayT); tmSayT = setTimeout(()=>tmBubble.classList.remove("show"), ms || 4200); }
+
+/* motor */
+const tm = { mode:"idle", t:0, x:60, tx:60, face:1, jump:0, shake:0, emote:null, emoteT:0, parts:[], food:null, eat:0, taps:0, game:null, snow:[] };
+for (let i=0;i<14;i++) tm.snow.push({ x:Math.random()*22, y:Math.random()*16, v:.08+Math.random()*.08 });
+let tmLoopT = null, tmTalkT = null;
+function tmEmote(e, ms){ tm.emote = e; tm.emoteT = Date.now() + (ms||2500); }
+function tmHearts(n, x, y){ for (let i=0;i<n;i++) tm.parts.push({ px:PX.heart, x:(x||tm.x)+(Math.random()*30-15), y:(y||46)+Math.random()*10, vy:-.35-Math.random()*.4, vx:(Math.random()-.5)*.3, life:60+Math.random()*30 }); }
+const isNight = ()=>{ const h = now().getHours(); return h>=20 || h<7; };
+function tmDrawRoom(dark){
+  tx.fillStyle = "#f6eedd"; tx.fillRect(0,0,120,100);
+  tx.fillStyle = "#efe2c9"; for (let y=4;y<80;y+=8) for (let x=(y/8)%2?4:0;x<120;x+=8) tx.fillRect(x,y,1,1);
+  // garland
+  ["#e8457f","#f7c531","#5cb85c","#6ab7ff"].forEach((c,i)=>{ for (let x=4+i*3;x<120;x+=12){ const y = 3 + Math.round(Math.sin(x/9)*1.5); tx.fillStyle = "#3f7d3a"; tx.fillRect(x-1,y-1,3,1); tx.fillStyle = (Math.floor(tm.t/8)+x)%3===0 ? "#fff" : c; tx.fillRect(x,y,1,2); } });
+  // window
+  const wx = 88, wy = 14; tx.fillStyle = "#a9805a"; tx.fillRect(wx-2,wy-2,26,20);
+  tx.fillStyle = (dark||isNight()) ? "#25285a" : "#bfe3ff"; tx.fillRect(wx,wy,22,16);
+  if (dark||isNight()){ tx.fillStyle = "#fff6c2"; tx.fillRect(wx+15,wy+3,3,3); tx.fillStyle = "#25285a"; tx.fillRect(wx+16,wy+3,2,2); }
+  tx.fillStyle = "#fff"; tm.snow.forEach(s=>{ s.y += s.v; if (s.y>16){ s.y = 0; s.x = Math.random()*22; } tx.fillRect(wx+Math.floor(s.x), wy+Math.floor(s.y), 1, 1); });
+  tx.fillStyle = "#a9805a"; tx.fillRect(wx+10,wy,2,16); tx.fillRect(wx,wy+7,22,2);
+  tx.fillStyle = "#fffaf0"; tx.fillRect(wx-3,wy+16,28,2);
+  // tree
+  const tX = 12, tY = 34;
+  tx.fillStyle = "#7a4a26"; tx.fillRect(tX-2,tY+38,5,8);
+  for (let r=0;r<38;r++){ const w = 2 + Math.floor((r%13)*1.1) + Math.floor(r/13)*3; tx.fillStyle = r%2 ? "#2e7d32" : "#3a8f3e"; tx.fillRect(tX-w+1, tY+r, w*2-1, 1); }
+  [[0,8],[-5,14],[4,18],[-7,26],[6,28],[-2,32],[8,35],[-9,36],[2,23]].forEach((o,i)=>{ tx.fillStyle = ["#e8457f","#f7c531","#6ab7ff","#fff"][(i+Math.floor(tm.t/10))%4]; tx.fillRect(tX+o[0],tY+o[1],2,2); });
+  tx.fillStyle = "#f7c531"; tx.fillRect(tX-1,tY-3,3,3); tx.fillRect(tX,tY-4,1,5); tx.fillRect(tX-2,tY-2,5,1);
+  // gifts
+  tx.fillStyle = "#e8457f"; tx.fillRect(tX+6,tY+40,8,6); tx.fillStyle = "#fff"; tx.fillRect(tX+9,tY+40,2,6);
+  tx.fillStyle = "#6ab7ff"; tx.fillRect(tX-12,tY+42,7,4); tx.fillStyle = "#f7c531"; tx.fillRect(tX-9,tY+42,1,4);
+  // floor
+  tx.fillStyle = "#e2bf96"; tx.fillRect(0,80,120,20);
+  tx.fillStyle = "#d4ad80"; for (let y=84;y<100;y+=5) tx.fillRect(0,y,120,1);
+  for (let y=80,o=0;y<100;y+=5,o+=17) for (let x=o%30;x<120;x+=30) tx.fillRect(x,y,1,5);
+  tx.fillStyle = "#c89a6a"; tx.fillRect(0,80,120,1);
+  // rug
+  tx.fillStyle = "#f4b6cf"; for (let y=0;y<9;y++){ const w = Math.round(36*Math.sqrt(1-((y-4)/4.6)**2)); tx.fillRect(60-w,83+y,w*2,1); }
+  tx.fillStyle = "#fbd6e4"; for (let y=2;y<7;y++){ const w = Math.round(26*Math.sqrt(1-((y-4)/3.4)**2)); tx.fillRect(60-w,83+y,w*2,1); }
+}
+function tmDrawSprite(img, cx, by, flip, sq){
+  if (!img.complete || !img.naturalWidth) return;
+  const w = Math.round(img.naturalWidth*(sq?1.08:1)), h = Math.round(img.naturalHeight*(sq?0.9:1));
+  const x = Math.round(cx - w/2), y = Math.round(by - h);
+  tx.save(); if (flip){ tx.translate(x+w, y); tx.scale(-1,1); tx.drawImage(img,0,0,w,h); } else tx.drawImage(img,x,y,w,h); tx.restore();
+  // contur subțire
+  return { x, y, w, h };
+}
+function tmFrame(){
+  const S = tmS(); tm.t++;
+  const img = tmImgs[Math.min(S.st, 4)];
+  if (tm.mode === "spoon"){ tmDrawSpoon(); return tmFx(); }
+  if (tm.mode === "hatching") return;
+  tmDrawRoom(S.sl);
+  if (tm.mode === "hatch"){
+    const wob = tm.taps ? Math.round(Math.sin(tm.t*.9)*tm.taps) : Math.round(Math.sin(tm.t*.25));
+    tx.save(); tx.translate(60, 82); tx.rotate(wob*0.06); tx.drawImage(PX.egg, -11, -26); tx.restore();
+    tx.fillStyle = "#5b3a63"; if (tm.taps>=1){ tx.fillRect(52,64,2,1); tx.fillRect(54,65,2,1); tx.fillRect(56,64,2,1); } if (tm.taps>=2){ tx.fillRect(58,65,2,1); tx.fillRect(60,64,2,1); tx.fillRect(62,66,2,1); tx.fillRect(64,65,2,1); }
+    return tmFx();
+  }
+  // mișcare
+  if (tm.mode === "idle" && !S.sl){
+    if (tm.t % 70 === 0 && Math.random()<.6) tm.tx = 40 + Math.random()*40;
+    if (Math.abs(tm.tx - tm.x) > .6 && tm.t % 2 === 0){ tm.face = tm.tx > tm.x ? 1 : -1; tm.x += tm.face; }
+  }
+  if (S.sl){ tm.x += (60 - tm.x) * .2; }
+  let bob = S.sl ? 0 : (Math.floor(tm.t/5)%2);
+  if (tm.jump > 0){ bob = -Math.round(Math.sin((tm.jump/14)*Math.PI)*7); tm.jump--; }
+  let sx = tm.x; if (tm.shake > 0){ sx += (tm.t%2 ? 1 : -1); tm.shake--; }
+  if (tm.mode === "dance"){ tm.face = Math.floor(tm.t/6)%2 ? 1 : -1; bob = -Math.abs(Math.round(Math.sin(tm.t*.35)*4)); }
+  let r = null;
+  if (tm.mode === "evolve"){
+    const old = tmImgs[Math.max(0, S.st-1)], blink = tm.t%6<3 && tm.evo > 18;
+    r = tmDrawSprite(blink ? old : img, 60, 82, false);
+    if (tm.evo > 18 && tm.t%6===0){ tx.fillStyle = "rgba(255,255,255,.75)"; tx.fillRect(0,0,120,100); }
+    if (--tm.evo <= 0){ tm.mode = "idle"; tmStats(); }
+  } else if (tm.mode === "game"){
+    tmGameFrame(img);
+  } else {
+    r = tmDrawSprite(img, Math.round(sx), 82 + bob, tm.face<0, tm.squash>0);
+    if (tm.squash>0) tm.squash--;
+  }
+  if (tm.mode !== "game") tm.box = r;
+  if (r && S.sl){ tx.drawImage(PX.hat, Math.round(r.x + r.w/2 - 14), r.y - 9, 32, 16); }
+  // mâncare
+  if (tm.food){ const f = tm.food, p = PX[f.px]; f.k++;
+    const tgtX = tm.x + (tm.face>0 ? 4 : -4), tgtY = (r ? r.y + r.h*0.58 : 60);
+    if (f.k < 10){ f.x += (tgtX - f.x)*.18; f.y += (tgtY - 6 - f.y)*.18; tx.drawImage(p, Math.round(f.x - p.width/2), Math.round(f.y - p.height/2)); }
+    else { const bite = Math.min(3, Math.floor((f.k-10)/5)); if (bite < 3){ tx.drawImage(p, 0, 0, p.width - bite*Math.floor(p.width/3), p.height, Math.round(f.x - p.width/2), Math.round(f.y - p.height/2), p.width - bite*Math.floor(p.width/3), p.height);
+        if ((f.k-10)%5===0){ tm.squash = 3; for (let i=0;i<4;i++) tm.parts.push({ col:"#d9a25a", x:f.x+3, y:f.y, vx:(Math.random()-.5)*1.2, vy:-Math.random()*.8, g:.08, life:22 }); } }
+      else if (f.k > 28){ tm.food = null; f.done && f.done(); } }
+  }
+  if (S.sl){ tx.fillStyle = "rgba(25,22,70,.42)"; tx.fillRect(0,0,120,100);
+    if (r && tm.t % 22 === 0) tm.parts.push({ px:PX.z, x:r.x+r.w-6, y:r.y+4, vx:.18, vy:-.25, life:70 }); }
+  if (tm.emote && Date.now() < tm.emoteT && r){ const e = PX[tm.emote], ex = r.x + r.w - 4, ey = r.y - 2 + (Math.floor(tm.t/6)%2);
+    tx.fillStyle = "#fff"; tx.fillRect(ex-2, ey-2, e.width+4, e.height+4); tx.fillStyle = "#3c2444"; tx.fillRect(ex-3,ey-1,1,e.height+2); tx.fillRect(ex+e.width+2,ey-1,1,e.height+2); tx.fillRect(ex-1,ey-3,e.width+2,1); tx.fillRect(ex-1,ey+e.height+2,e.width+2,1);
+    tx.drawImage(e, ex, ey); }
+  tmFx();
+}
+function tmFx(){
+  tm.parts = tm.parts.filter(p=>p.life-- > 0);
+  tm.parts.forEach(p=>{ p.x += p.vx||0; p.y += p.vy||0; if (p.g) p.vy += p.g;
+    if (p.px) tx.drawImage(p.px, Math.round(p.x), Math.round(p.y)); else { tx.fillStyle = p.col; tx.fillRect(Math.round(p.x), Math.round(p.y), 1, 1); } });
+}
+function tmDrawSpoon(){
+  tx.fillStyle = "#3a2c55"; tx.fillRect(0,0,120,100);
+  tx.fillStyle = "#4a3a6a"; for (let y=4;y<70;y+=8) for (let x=(y/8)%2?4:0;x<120;x+=8) tx.fillRect(x,y,1,1);
+  tx.fillStyle = "#ffd98a"; [[14,14],[30,8],[100,12],[84,22],[50,6],[70,16]].forEach((s,i)=>{ if ((tm.t+i*7)%40<30) tx.fillRect(s[0],s[1],1,1); });
+  // pat
+  tx.fillStyle = "#8a5a3a"; tx.fillRect(8,40,6,52); tx.fillRect(8,38,8,3);
+  tx.fillStyle = "#6e4429"; tx.fillRect(8,88,104,6); tx.fillRect(108,70,4,24);
+  tx.fillStyle = "#fbf7f0"; tx.fillRect(14,56,46,14); tx.fillStyle = "#e9e1d6"; tx.fillRect(14,68,46,2);
+  const b = tmImgs[Math.min(tmS().st,4)], dd = tmDiuta;
+  if (b.complete) tx.drawImage(b, 18, 66 - b.naturalHeight + 6);
+  if (dd.complete) tx.drawImage(dd, 46, 72 - dd.naturalHeight + 6);
+  // pătura
+  tx.fillStyle = "#e8457f"; tx.fillRect(14,68,96,22);
+  tx.fillStyle = "#f27bb0"; for (let x=16;x<110;x+=8) for (let y=70;y<90;y+=6) tx.fillRect(x+((y/6)%2?4:0),y,3,2);
+  tx.fillStyle = "#fbf7f0"; tx.fillRect(14,68,96,2);
+  if (tm.t % 9 === 0) tmHearts(1, 52, 50);
+  if (--tm.spoon <= 0){ tm.mode = "idle"; tmStats(); }
+}
+function tmLoop(){ tmFrame(); }
+
+/* acțiuni */
+function tmBusy(){ return tm.mode !== "idle" || tm.food; }
+function tmFeed(fd){
+  const S = tmS(); tmSheet(false);
+  if (S.sl){ tmSay("Shhh… doarme. Trezește-l întâi din butonul <b>Trezește-l</b>."); return; }
+  if (fd.veg){ tm.mode = "pout"; tm.shake = 40; tmEmote("anger", 4000); tmSay("Ce-i asta?? Iarbă? Eu nu mănânc iarbă. 😤");
+    tmAdd({ j:-10, d:-4 }); setTimeout(()=>{ tmSay("Hmpf. Acum fac boticul. Vreau burger. 🥺"); tm.shake = 14; }, 2600); setTimeout(()=>{ if (tm.mode==="pout") tm.mode = "idle"; }, 4200); return; }
+  if (S.f >= 95){ tm.shake = 8; tmEmote("sweat", 2200); tmSay("Gata, nu mai pot… mi-e doba plină. 🫃"); return; }
+  tm.food = { px:fd.px, x:tm.x + (tm.face>0 ? 30 : -30), y:50, k:0, done:()=>{
+    tmAdd({ f:fd.f, j:fd.j, d:fd.d }); tm.jump = 14; tmEmote("heart", 2200);
+    if (fd.star){ tmHearts(8); tm.mode = "dance"; setTimeout(()=>{ if (tm.mode==="dance") tm.mode = "idle"; }, 2600); tmSay(fd.say + "<br><b>+ bonus de fericire!</b>", 5200); }
+    else tmSay(fd.say); tmCheckHappy(); } };
+  tmSay("Nom nom nom…", 1800);
+}
+function tmSleep(){
+  const S = tmS();
+  if (S.sl){ S.sl = false; save(); tmStats(); tm.jump = 12;
+    tmSay(S.s < 50 ? "Încă cinci minute… bine, m-am trezit. Neata, bebedos. 🥱" : tmMorning()); if (S.s < 50) tmEmote("sweat"); return; }
+  if (S.s > 88){ tm.shake = 10; tmSay("Nu mi-e somn deloc!! …*cască*… deloc."); return; }
+  S.sl = true; save(); tmStats(); tmSay(tmPick(TM_LINES.s.slice(0,2)) + "<br><i>Noapte bună, Bobi.</i>", 5000);
+}
+function tmMorning(){ return now().getHours() < 12 ? "Neata bebedos! ☀️" : "Gata, sunt odihnit! Ce facem, puric mic?"; }
+function tmHug(){
+  const S = tmS();
+  if (S.sl){ tmAdd({ d:15 }); tmHearts(3); tmSay(tmPick(TM_LINES.sleepy)); return; }
+  if (S.d >= 98){ tmHearts(4); tm.jump = 10; tmSay("Gata, sunt plin de iubire până la refuz. 🥰"); return; }
+  tmAdd({ d:25, j:4 }); tm.squash = 6; tm.jump = 12; tmHearts(7); tmEmote("heart", 2600);
+  tmSay(tmPick(["Mmmuac! Mai vreau puțină draga draga.","Așa da. Ăsta a fost un pupic de calitate.","Încă unul. Pe nas. Te rog.","Bebeu… mai stai puțin aici."])); tmCheckHappy();
+}
+function tmSpoon(){
+  const S = tmS(); tm.mode = "spoon"; tm.spoon = 70; tmStats();
+  tmAdd({ d:45, s:8, j:5 }); tmSay("Lingurul perfect. Nu mișca, puric mic. 🥄", 5600);
+  setTimeout(()=>{ tmCheckHappy(); }, 6000);
+}
+function tmTalk(){
+  const S = tmS();
+  if (S.sl){ tmSay(tmPick(TM_LINES.sleepy)); return; }
+  tmAdd({ j:3 }); tm.jump = 8;
+  const low = ["f","s","d","j"].sort((a,b)=>S[a]-S[b])[0];
+  if (S[low] < 45 && Math.random()<.7){ tmSay(tmPick(TM_LINES[low])); tmEmote(low==="d" ? "heart" : "sweat"); }
+  else { tmSay(Math.random()<.25 ? `Încă ${Math.max(0,21-tmDay())} zile și vin acasă pe bune. Numără cu mine.` : tmPick(TM_LINES.happy)); tmEmote("note"); }
+}
+function tmCheckHappy(){
+  const S = tmS(); if (!S.h || S.sl) return;
+  if (S.f>=80 && S.s>=70 && S.d>=80 && S.j>=70 && S.hap !== S.st+"|"+tmDay()){
+    S.hap = S.st+"|"+tmDay(); save();
+    setTimeout(()=>{ tm.mode = "dance"; tmHearts(10); tmEmote("note", 3500); tmSay("Ești cea mai bună Diuța din lume. 💗<br><small>(asta a fost dansul fericirii)</small>", 5200);
+      const r = tmCv.getBoundingClientRect(); confetti(r.left + r.width/2, r.top + r.height/2, 50);
+      setTimeout(()=>{ if (tm.mode==="dance") tm.mode = "idle"; }, 3000); }, 1800);
+  }
+}
+/* joc: prinde-l de dobiță */
+function tmPlay(){
+  const S = tmS();
+  if (S.sl){ tmSay("Doarme… nu-l poți prinde de dobiță în somn. Sau poți, dar nu e frumos."); return; }
+  tm.mode = "game"; tmStats();
+  tm.game = { hit:0, need:6, end:Date.now()+15000, pos:1, show:0, next:Date.now()+700 };
+  tmSay("Prinde-l de dobiță! Atinge-l când apare. <b>0/6</b>", 16000);
+}
+function tmGameFrame(img){
+  const g = tm.game, n = Date.now();
+  if (n > g.end || g.hit >= g.need){ tmGameEnd(); return; }
+  if (!g.show && n > g.next){ let p; do { p = Math.floor(Math.random()*3); } while (p === g.pos); g.pos = p; g.show = n; g.hide = n + Math.max(650, 1100 - g.hit*80); }
+  if (g.show && n > g.hide){ g.show = 0; g.next = n + 260; }
+  const xs = [30, 60, 90];
+  [0,1,2].forEach(i=>{ tx.fillStyle = "#cfa77b"; tx.fillRect(xs[i]-14, 84, 28, 3); tx.fillStyle = "#3c2444"; tx.fillRect(xs[i]-12, 85, 24, 2); });
+  if (g.show){ const rise = Math.min(1, (n - g.show)/140); const by = 86 + (1-rise)*30;
+    tx.save(); tx.beginPath(); tx.rect(0,0,120,85); tx.clip(); tm.box = tmDrawSprite(img, xs[g.pos], by, g.pos===0, false); tx.restore(); } else tm.box = null;
+  const left = Math.max(0, (g.end - n)/15000); tx.fillStyle = "#3c2444"; tx.fillRect(4, 95, 112, 3); tx.fillStyle = left < .3 ? "#f0623a" : "#e8457f"; tx.fillRect(5, 96, Math.round(110*left), 1);
+}
+function tmGameEnd(){
+  const g = tm.game; tm.mode = "idle"; tm.game = null; tmStats(); tm.x = 60; tm.tx = 60;
+  if (g.hit >= g.need){ tmAdd({ j:45, d:8 }); tm.jump = 14; tmHearts(8); tmEmote("heart", 3000); tmSay("M-ai prins de dobiță!! 😆 Ok, ok, recunosc, ești mai rapidă ca mine.", 5200);
+    const r = tmCv.getBoundingClientRect(); confetti(r.left + r.width/2, r.top + r.height*.6, 40); tmCheckHappy(); }
+  else { tmAdd({ j:18 }); tm.jump = 10; tmEmote("note"); tmSay(`Hehe, nimic nu știi. 😝 Doar ${g.hit}/6. Mai încercăm?`, 5000); }
+}
+function tmTap(e){
+  const S = tmS(), r = tmCv.getBoundingClientRect(), x = (e.clientX - r.left) * 120 / r.width, y = (e.clientY - r.top) * 100 / r.height;
+  if (tm.mode === "hatch"){ tm.taps++; tm.shake = 6;
+    if (tm.taps < 3){ tmSay(tm.taps===1 ? "Ceva se mișcă înăuntru… 👀" : "Încă o dată! Crapă!"); return; }
+    tm.mode = "hatching"; tmSay("…", 1200);
+    let k = 0; const iv = setInterval(()=>{ tx.fillStyle = k%2 ? "#fff" : "#ffe3ee"; tx.fillRect(0,0,120,100); if (++k > 6){ clearInterval(iv);
+      S.h = true; S.t = Date.now(); S.st = tmStage(); S.f = 55; S.s = 80; S.d = 40; S.j = 60; save(); tm.mode = "idle"; tm.x = 60; tm.jump = 16; tmHearts(10, 60, 50); tmStats(); tmHeader();
+      confetti(r.left + r.width/2, r.top + r.height/2, 90); tmSay("Gu-gu… adică: neata, Diuța! Aș băga ceva la dobă. 🍼", 6000);
+      setTimeout(()=>document.getElementById("tmCard").classList.add("show"), 2600); } }, 110);
+    return; }
+  if (tm.mode === "game"){ const b = tm.box;
+    if (b && tm.game.show && x>=b.x-3 && x<=b.x+b.w+3 && y>=b.y-3){ tm.game.hit++; tm.game.show = 0; tm.game.next = Date.now() + 300; tmHearts(3, x, y-6);
+      tmSay(`${tmPick(["Hei!","Aoleu!","Hihi!","M-ai prins!","Nuuu!"])} <b>${tm.game.hit}/6</b>`, 16000); }
+    return; }
+  if (tm.mode !== "idle" || !S.h) return;
+  const b = tm.box; if (!b || x < b.x-2 || x > b.x+b.w+2 || y < b.y-2) return;
+  if (S.sl){ tmSay(tmPick(TM_LINES.sleepy)); tm.shake = 4; return; }
+  tm.taps = (tm.taps||0) + 1; tm.jump = 10; tmAdd({ j:2 });
+  if (y > b.y + b.h*.62){ tmSay("Ce faci?! Mă prinzi de dobiță?! 😳 Hihi."); tmEmote("heart"); }
+  else tmSay(tmPick(TM_LINES.tap));
+}
+function tmIdleTalk(){
+  if (!TM.classList.contains("show") || tm.mode !== "idle" || tm.food) return;
+  tmDecay(); tmStats(); save(); const S = tmS(); if (!S.h) return;
+  if (Date.now() - tmLastSay < 9000) return;
+  if (S.sl){ if (Math.random()<.5) tmSay(tmPick(TM_LINES.sleepy), 3000); return; }
+  const low = ["f","s","d","j"].sort((a,b)=>S[a]-S[b])[0];
+  if (S[low] < 30){ tm.shake = 16; tmEmote("anger", 3000); tmSay(tmPick(TM_LINES[low]) + (S[low] < 12 ? " 🥺 *face boticul*" : "")); }
+  else if (S[low] < 55){ tmEmote(low==="d" ? "heart" : "sweat"); tmSay(tmPick(TM_LINES[low])); }
+  else if (Math.random() < .5){ tmEmote("note"); tmSay(tmPick(TM_LINES.happy)); }
+}
+function tmHeader(){ const S = tmS(), st = TM_STAGES[Math.min(S.st,4)];
+  document.getElementById("tmName").textContent = S.h ? st.name : "Un ou misterios";
+  document.getElementById("tmCount").innerHTML = S.h ? `<span style="opacity:.8">${st.sub}</span><br>${tmCountText()}` : "Moșul l-a lăsat sub brad. E cald.";
+}
+function tmSheet(on){ document.getElementById("tmSheet").classList.toggle("show", on); document.getElementById("tmShade").classList.toggle("show", on); }
+function openTama(){
+  TM.classList.add("show"); const S = tmS(); tmDecay(); save();
+  tm.mode = S.h ? "idle" : "hatch"; tm.taps = 0; tm.parts = []; tm.food = null; tm.game = null;
+  tmHeader(); tmStats();
+  clearInterval(tmLoopT); tmLoopT = setInterval(tmLoop, 110);
+  clearInterval(tmTalkT); tmTalkT = setInterval(tmIdleTalk, 6000);
+  if (!S.h){ tmSay("Atinge oul de 3 ori. 🥚", 60000); return; }
+  const stg = tmStage();
+  if (stg > S.st){ S.st = stg; save(); tm.mode = "evolve"; tm.evo = 40; tmStats(); tmHeader();
+    tmSay(`Ia uite… Bobi a crescut! 🎉<br>Acum e <b>${TM_STAGES[stg].name.replace("Bobi ","")}</b>.`, 6000);
+    setTimeout(()=>{ const r = tmCv.getBoundingClientRect(); confetti(r.left + r.width/2, r.top + r.height/2, 70); }, 4300); return; }
+  if (S.woke){ S.woke = false; save(); tmSay(tmMorning()); return; }
+  if (tmDay() >= 21) { tmSay("Azi vin acasă! Pregătește-te de lingurul adevărat. 🥄🏠", 6000); return; }
+  const low = ["f","s","d","j"].sort((a,b)=>S[a]-S[b])[0];
+  if (S[low] < 30){ tm.shake = 16; tmEmote("anger", 3000); tmSay("Unde ai fost?! " + tmPick(TM_LINES[low])); }
+  else tmSay(now().getHours() < 12 ? "Neata bebedos! ☀️" : tmPick(["Ai venit! Mi-a fost dor de tine.","Bebeuuu! Te așteptam.","Uite-o pe Micuțica mea!"]));
+}
+function closeTama(){ TM.classList.remove("show"); clearInterval(tmLoopT); clearInterval(tmTalkT); tmSheet(false); save(); tmFabUpdate(); }
+function tmFabUpdate(){
+  const S = state.t12; const on = TAMA_READY && S && S.h && isUnlocked(12);
+  tmFab.classList.toggle("show", !!on); if (!on) return;
+  if (TM.classList.contains("show")) return;
+  tmDecay(); save();
+  document.getElementById("tamaFabImg").src = TM_STAGES[Math.min(tmStage(),4)].img;
+  tmFab.classList.toggle("alert", ["f","s","d","j"].some(k=>S[k] < 30) || tmStage() > S.st);
+}
+tmCv.addEventListener("pointerdown", tmTap);
+document.getElementById("tmClose").addEventListener("click", e=>{ e.stopPropagation(); closeTama(); });
+document.getElementById("tmShade").addEventListener("click", ()=>tmSheet(false));
+document.getElementById("tmCardOk").addEventListener("click", ()=>{ document.getElementById("tmCard").classList.remove("show"); tmSay("Aș băga ceva la dobă… 👉 Mâncare"); });
+tmFoodsEl.addEventListener("click", e=>{ const b = e.target.closest(".tm-food"); if (b) tmFeed(TM_FOODS.find(f=>f.k===b.dataset.k)); });
+document.getElementById("tmMenu").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if (!b || b.disabled) return;
+  if (tmBusy() && b.dataset.a !== "feed"){ tmSay("Stai, termină întâi ce face. 😄", 1600); return; }
+  if (tmBusy()) return;
+  ({ feed:()=>{ if (tmS().sl) tmSay("Shhh… doarme. Trezește-l întâi."); else tmSheet(true); }, sleep:tmSleep, hug:tmHug, spoon:tmSpoon, play:tmPlay, talk:tmTalk })[b.dataset.a]();
+});
+tmFab.addEventListener("click", e=>{ e.stopPropagation(); openTama(); });
+addEventListener("keydown", e=>{ if (e.key==="Escape" && TM.classList.contains("show")) closeTama(); });
+tmFabUpdate(); setInterval(tmFabUpdate, 60000);
+
 /* ---------- toast ---------- */
 const toastEl = document.getElementById("toast"); let toastT;
 function toast(msg){ toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(()=>toastEl.classList.remove("show"), 2600); }
@@ -3214,7 +3722,7 @@ function burst(x, y, n, glyphs){
   }
 }
 document.addEventListener("pointerdown", e=>{
-  if (e.target.closest(".gift, .letter, .ticket, .wcard, .qcard, .fwrap, .fzoom, .nwrap, .gwrap, .vwrap, .rwrap, .ctwrap, .ct-bonus, .cert-ov, .dwrap, .interro, .twrap, #xp, h1")) return;
+  if (e.target.closest(".gift, .letter, .ticket, .wcard, .qcard, .fwrap, .fzoom, .nwrap, .gwrap, .vwrap, .rwrap, .ctwrap, .ct-bonus, .cert-ov, .dwrap, .interro, .twrap, #xp, #tama, #tamaFab, h1")) return;
   burst(e.clientX, e.clientY, 9, ["❄","✦","❅","♥"]);
 });
 
