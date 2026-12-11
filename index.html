@@ -3292,7 +3292,7 @@ document.getElementById("xpClose").addEventListener("click", e=>{ e.stopPropagat
 addEventListener("keydown", e=>{ if (e.key==="Escape" && XP.classList.contains("show")) closeLaptop(); });
 
 /* ---------- ziua 12: Bobi de buzunar ---------- */
-const TAMA_READY = new URLSearchParams(location.search).has("preview");
+const TAMA_READY = true;
 const TM = document.getElementById("tama"), tmCv = document.getElementById("tmCv"), tx = tmCv.getContext("2d");
 tx.imageSmoothingEnabled = false;
 const tmBubble = document.getElementById("tmBubble"), tmFab = document.getElementById("tamaFab");
@@ -3314,8 +3314,8 @@ const PX = {
     {d:"#6b3a14",b:"#e0a24a",s:"#fff1c9",l:"#6cbf3f",c:"#f7c531",m:"#7a3f1d"}),
   crispy: pxMap(["....gggg....","...gGGGGg...","..gGGhGGGg..",".gGGGGGGhGg.",".gGhGGGGGGg.",".gGGGGhGGGg.","..gGGGGGGg..","...gGGGGg...",".....gwg....",".....www....","....ww.ww...","....w...w..."],
     {g:"#8a4b12",G:"#e39a35",h:"#f7d27c",w:"#f6f0e1"}),
-  pizza: pxMap(["kkkkkkkkkkkk","kKKKKKKKKKKk",".yyyRRyyyyy.",".yyRRRyyRRy.","..yyRyyRRR..","..yyyyyyRy..","...yRRyyy...","...RRRyyy...","....Ryyy....","....yyy.....",".....yy.....",".....y......"],
-    {k:"#a8641f",K:"#d9913a",y:"#f8d15a",R:"#c4382d"}),
+  pizza: pxMap(["kkkkkkkkkkkk","kKKKKKKKKKKk",".yttyyyoyyy.",".yTtyywyyty.","..yyoyyyTt..","..wyyttyyy..","...yTtyoy...","...yyywyy...","....tyyy....","....yoy.....",".....yy.....",".....y......"],
+    {k:"#a8641f",K:"#d9913a",y:"#f8d15a",t:"#c9a98a",T:"#9c7a5e",o:"#2b2b2b",w:"#f3e6f0"}),
   lasagna: pxMap(["............",".rryrrryrry.",".pppppppppp.",".mmmmmmmmmm.",".pppppppppp.",".wwwwwwwwww.",".pppppppppp.",".mmmmmmmmmm.","oooooooooooo",".oooooooooo."],
     {r:"#c9452c",y:"#f7d778",p:"#f1cf7f",m:"#a83a22",w:"#fff3d9",o:"#dfe3ee"}),
   brocoli: pxMap(["...LL.LLL...","..LlLLLlLL..",".LLLLlLLLlL.","LlLLLLLLLLLL",".LLLlLLLlLL.","..LLLLLLLL..","....ssss....","....sSss....",".....sss....",".....sSs....",".....ss.....","............"],
@@ -3341,7 +3341,7 @@ PX.egg = (()=>{ const c = document.createElement("canvas"); c.width = 22; c.heig
 const TM_FOODS = [
   { k:"burger",  name:"Burger",       px:"burger",  f:35, j:5,  d:0,  say:"Mmm, burger… bun, dar tot nu ca ăla din Palma. 🍔" },
   { k:"crispy",  name:"Crispy",       px:"crispy",  f:30, j:6,  d:0,  say:"Crispyyy! Crocant fix cum îmi place mie." },
-  { k:"pizza",   name:"Pizza Coton",  px:"pizza",   f:40, j:8,  d:0,  say:"Pizza de la Coton… asta da viață. 🍕" },
+  { k:"pizza",   name:"Pizza cu ton",  px:"pizza",   f:40, j:8,  d:0,  say:"Pizza cu ton… asta da viață. 🍕" },
   { k:"lasagna", name:"Lasagna",      px:"lasagna", f:45, j:5,  d:6,  say:"Lasagna?! Tu chiar mă iubești." },
   { k:"vulcano", name:"Vulcano Roll", px:"vulcano", f:30, j:25, d:12, star:true, say:"VULCANO ROLL?! Opt bucăți, crab, mango… mă topesc. ✨" },
   { k:"brocoli", name:"Legume",       px:"brocoli", veg:true }
