@@ -4098,11 +4098,13 @@ function muPanels(){
   ];
 }
 const MU_KEYS = ["intro","iunesc","cadou","bordura","valize","mare","cerere","portocale","cheesecake","unghi","botic","furat","buton","onoare","portret","scrisoare","viitor","magazin","iesire"];
-const MU_AUDIO = {};
+const MU_AUDIO = { intro:"muzeu/audio/1.m4a", iunesc:"muzeu/audio/2.m4a", cadou:"muzeu/audio/3.m4a", bordura:"muzeu/audio/4.m4a", valize:"muzeu/audio/5.m4a", mare:"muzeu/audio/5.m4a", cerere:"muzeu/audio/5.m4a", portocale:"muzeu/audio/5.m4a", buton:"muzeu/audio/6.m4a", onoare:"muzeu/audio/7.m4a", portret:"muzeu/audio/7.m4a", scrisoare:"muzeu/audio/8.m4a", viitor:"muzeu/audio/9.m4a", magazin:"muzeu/audio/10.m4a", iesire:"muzeu/audio/11.m4a" };
 const muAud = new Audio(); muAud.preload = "none"; let muAuto = false, muVolHint = false;
+let muAudFile = "";
 function muAudSet(){ const g = document.getElementById("muGuide"), f = MU_AUDIO[MU_KEYS[muIdx]];
+  if (f && f === muAudFile && !muAud.paused){ g.classList.add("has"); return; }
   muAud.pause(); g.classList.remove("playing"); document.getElementById("muPl").textContent = "▶"; document.getElementById("muRing").style.strokeDashoffset = 163.4;
-  g.classList.toggle("has", !!f); if (!f) return; muAud.src = f; if (muAuto) muAudPlay(); }
+  g.classList.toggle("has", !!f); if (!f) return; if (f !== muAudFile){ muAud.src = f; muAudFile = f; } else muAud.currentTime = 0; if (muAuto) muAudPlay(); }
 function muAudPlay(){ const g = document.getElementById("muGuide"); muAud.play().then(()=>{ g.classList.add("playing"); document.getElementById("muPl").textContent = "❚❚";
   if (!muVolHint){ muVolHint = true; toast("Dă volumul mai tare ca să-l auzi pe Bobi 🔊"); } }).catch(()=>{}); }
 muAud.addEventListener("timeupdate", ()=>{ if (muAud.duration) document.getElementById("muRing").style.strokeDashoffset = 163.4 * (1 - muAud.currentTime / muAud.duration); });
@@ -4135,7 +4137,7 @@ function muUpdateUI(){
   document.getElementById("muProg").style.width = ((muIdx+1)/muPanelsData.length*100) + "%";
   document.getElementById("muL").hidden = muIdx === 0; document.getElementById("muR").hidden = muIdx === muPanelsData.length-1;
   const gb = document.getElementById("muGb"); gb.classList.remove("show"); clearTimeout(gb._t);
-  const hasA = !!MU_AUDIO[MU_KEYS[muIdx]];
+  const hasA = !!MU_AUDIO[MU_KEYS[muIdx]] && !(MU_AUDIO[MU_KEYS[muIdx]] === muAudFile && !muAud.paused);
   gb._t = setTimeout(()=>{ gb.innerHTML = `<span class="who">Shumi, ghidul muzeului</span>${p.g}${hasA && !muAuto ? `<span class="lis">Atinge medalionul ca să-l asculți pe Bobi.</span>` : ""}`; gb.classList.add("show"); }, 350);
   muAudSet();
   const S = muS(); S.last = muIdx; save();
