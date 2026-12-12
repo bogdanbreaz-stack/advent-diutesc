@@ -1249,6 +1249,191 @@ button.claim{border:0;cursor:pointer}
 @keyframes tmFab{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-3px)}}
 @media (max-height:700px){.tm-title{font-size:26px}.tm-egg{width:min(270px,76vw)}.tm-menu button{padding:6px 4px}.tm-menu button .e{font-size:18px}}
 
+/* ---------- ziua 13: Muzeul Național al Diuței și al lui Bobi ---------- */
+#mus{position:fixed;inset:0;z-index:60;display:none;overflow:hidden;background:#141018;color:#2a2018;font-family:Fraunces,Georgia,serif;user-select:none;-webkit-user-select:none}
+#mus.show{display:block}
+.mu-close{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;z-index:30;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(20,14,20,.55);color:#f3e6c8;font-size:22px;line-height:36px;cursor:pointer;backdrop-filter:blur(4px)}
+/* intrare */
+.mu-entry{position:absolute;inset:0;z-index:29;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;
+  background:radial-gradient(ellipse at 50% 0%,#3b2d5c 0%,#1b1530 55%,#0f0b18 100%)}
+.mu-entry.gone{animation:muFade .9s forwards}
+@keyframes muFade{to{opacity:0;visibility:hidden}}
+.mu-facade{width:min(380px,96vw);margin-top:max(40px,env(safe-area-inset-top));filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+.mu-ticket{position:relative;width:min(330px,88vw);margin:6px 0 28px;display:flex;filter:drop-shadow(0 8px 16px rgba(0,0,0,.45));cursor:pointer;animation:muBob 3s ease-in-out infinite}
+@keyframes muBob{50%{transform:translateY(-4px) rotate(-.6deg)}}
+.mu-tk-main,.mu-tk-stub{background:linear-gradient(180deg,#f6ead0,#eedcb4);position:relative}
+.mu-tk-main{flex:1;padding:14px 14px 12px 16px;border-radius:10px 0 0 10px}
+.mu-tk-stub{width:78px;border-radius:0 10px 10px 0;border-left:2px dashed #b8996a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:10px;color:#7a5a30;transition:transform .7s cubic-bezier(.3,.7,.3,1),opacity .7s}
+.mu-ticket.torn .mu-tk-stub{transform:translate(30px,70px) rotate(28deg);opacity:0}
+.mu-tk-main::before,.mu-tk-main::after{content:"";position:absolute;right:-9px;width:18px;height:18px;border-radius:50%;background:#16112a}
+.mu-tk-main::before{top:-9px}.mu-tk-main::after{bottom:-9px}
+.mu-tk-k{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#9b7b48}
+.mu-tk-t{font-weight:600;font-size:17px;color:#3a2412;line-height:1.15;margin:2px 0 6px}
+.mu-tk-r{display:flex;gap:14px;font-size:11px;color:#5a4128}
+.mu-tk-r b{display:block;font-size:13px;color:#2a1a0c}
+.mu-tk-stub b{font-size:20px;color:#8a2f2f;font-family:"Special Elite",monospace}
+.mu-tear{color:#e9d9b4;font-size:13px;opacity:.8;margin-top:-16px;margin-bottom:24px;font-style:italic}
+/* holul */
+.mu-hall{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mu-hall::-webkit-scrollbar{display:none}
+.mu-p{flex:0 0 100%;height:100%;scroll-snap-align:start;position:relative;overflow:hidden;--wall:#3d5246;--wall2:#2f4136;--trim:#c9a45c}
+.mu-p::before{content:"";position:absolute;left:0;right:0;top:0;bottom:22%;background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 60px),linear-gradient(180deg,var(--wall2),var(--wall) 30%,var(--wall))}
+.mu-p::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:
+  linear-gradient(180deg,rgba(0,0,0,.35),transparent 18%),
+  repeating-linear-gradient(90deg,#6e4a2c 0 46px,#7a5333 46px 48px,#734d2f 48px 94px,#5f3f25 94px 96px),#6e4a2c;box-shadow:inset 0 3px 0 var(--trim)}
+.mu-spot{position:absolute;left:50%;top:0;width:150%;height:78%;transform:translateX(-50%);pointer-events:none;z-index:1;
+  background:radial-gradient(ellipse 34% 62% at 50% 0%,rgba(255,236,190,.24),rgba(255,236,190,.06) 55%,transparent 75%)}
+.mu-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:safe center;padding:70px 18px calc(22% + 4px);box-sizing:border-box;overflow-y:auto}
+.mu-lab{position:relative;background:#fbf7ee;border-radius:3px;padding:9px 12px 10px;max-width:310px;width:100%;box-shadow:0 4px 12px rgba(0,0,0,.35);margin-top:14px;font-size:12.5px;line-height:1.42;color:#3a2e22}
+.mu-lab h3{margin:0 0 2px;font-size:15px;font-weight:600;color:#1e160e;line-height:1.2}
+.mu-lab .meta{font-size:10.5px;letter-spacing:.06em;color:#8a7356;text-transform:uppercase;margin-bottom:5px}
+.mu-lab p{margin:0}
+.mu-lab .more{display:inline-block;margin-top:6px;font-size:11px;color:#8a5a20;font-weight:600}
+.mu-frame{position:relative;padding:12px;background:linear-gradient(135deg,#e8c77a,#a87b2e 40%,#f1d58f 60%,#9b6f26);box-shadow:0 12px 26px rgba(0,0,0,.5),inset 0 0 0 2px #7a5418;border-radius:2px}
+.mu-frame>div{padding:7px;background:#f5efe1;box-shadow:inset 0 0 0 1px #d6c7a4}
+.mu-frame img{display:block;max-width:min(260px,70vw);max-height:min(300px,40vh);object-fit:cover}
+.mu-frame.sm{padding:7px}.mu-frame.sm>div{padding:4px}.mu-frame.sm img{max-width:104px;max-height:120px;width:104px;height:120px}
+/* vitrina */
+.mu-case{position:relative;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.mu-glass{position:relative;width:220px;height:190px;border:2px solid rgba(220,235,245,.55);border-bottom:0;border-radius:6px 6px 0 0;
+  background:linear-gradient(115deg,rgba(255,255,255,.18) 0 12%,rgba(255,255,255,.03) 13% 40%,rgba(255,255,255,.12) 41% 45%,rgba(255,255,255,.02) 46%);
+  display:flex;align-items:flex-end;justify-content:center;transition:transform .8s cubic-bezier(.3,.8,.3,1)}
+.mu-case.open .mu-glass{transform:translateY(-36px)}
+.mu-glass svg{width:200px;margin-bottom:4px}
+.mu-ped{width:250px;height:56px;background:linear-gradient(180deg,#f2ece0,#cfc4ae);box-shadow:0 10px 18px rgba(0,0,0,.45),inset 0 -6px 0 rgba(0,0,0,.08);border-radius:2px;position:relative}
+.mu-ped::before{content:"";position:absolute;left:-6px;right:-6px;top:-6px;height:8px;background:#e9e1cf;border-radius:2px}
+.mu-hint{position:absolute;bottom:-26px;font-size:11px;color:rgba(255,240,210,.75);font-style:italic;animation:muBlink 2.4s infinite}
+@keyframes muBlink{50%{opacity:.35}}
+/* plachetă sală */
+.mu-top{position:absolute;top:max(10px,env(safe-area-inset-top));left:10px;right:56px;z-index:25;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.mu-plq{align-self:flex-start;background:linear-gradient(135deg,#e7c676,#b08433 50%,#ebcd80);color:#2b1a05;padding:5px 12px 6px;border-radius:3px;box-shadow:0 3px 8px rgba(0,0,0,.4),inset 0 0 0 1px rgba(90,60,10,.5);font-size:12.5px;font-weight:600;letter-spacing:.03em;transition:opacity .3s}
+.mu-plq small{display:block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;opacity:.75;font-weight:500}
+.mu-dots{display:flex;gap:4px;flex-wrap:wrap}
+.mu-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,240,210,.25)}
+.mu-dots i.on{background:#f1d58f;box-shadow:0 0 6px #f1d58f}
+.mu-arr{position:absolute;top:44%;z-index:24;width:34px;height:54px;border:0;background:rgba(0,0,0,.25);color:#f3e6c8;font-size:26px;cursor:pointer;border-radius:8px}
+.mu-arr.l{left:4px}.mu-arr.r{right:4px}
+.mu-arr[hidden]{display:none}
+/* ghid Shumi */
+.mu-guide{position:absolute;left:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:26;display:flex;align-items:flex-end;gap:4px;pointer-events:none;max-width:calc(100% - 16px)}
+.mu-guide svg{width:58px;flex:0 0 58px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4));animation:muNod 2.6s ease-in-out infinite}
+@keyframes muNod{50%{transform:rotate(-4deg) translateY(-2px)}}
+.mu-gb{background:#fffaf0;border-radius:12px 12px 12px 3px;padding:6px 10px;font-size:12.5px;line-height:1.3;color:#2e2418;box-shadow:0 3px 10px rgba(0,0,0,.35);margin-bottom:26px;font-family:Fredoka,system-ui,sans-serif;font-weight:500;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;max-width:250px}
+.mu-gb.show{opacity:1;transform:none}
+.mu-gb b{color:#7a3e10}
+/* paznic */
+.mu-guard{position:absolute;left:50%;top:36%;z-index:28;transform:translate(-50%,-20px) scale(.9);opacity:0;pointer-events:none;transition:all .3s;background:#1f2a44;color:#fff;border-radius:14px;padding:12px 16px 12px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 30px rgba(0,0,0,.5);width:max-content;max-width:86vw;font-family:Fredoka,sans-serif;font-size:14px}
+.mu-guard.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.mu-guard .cap{font-size:30px}
+/* modal */
+.mu-modal{position:absolute;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(10,6,12,.78);padding:16px;backdrop-filter:blur(3px)}
+.mu-modal.show{display:flex}
+.mu-mbox{position:relative;width:min(360px,100%);max-height:92%;overflow-y:auto;background:#fbf7ee;border-radius:6px;padding:18px 16px 16px;box-shadow:0 20px 50px rgba(0,0,0,.6);animation:muIn .35s}
+@keyframes muIn{from{transform:translateY(16px) scale(.97);opacity:0}}
+.mu-mbox h4{margin:0 0 4px;font-size:19px;color:#1e160e;line-height:1.2}
+.mu-mbox .meta{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8a7356;margin-bottom:8px}
+.mu-mbox p{font-size:14px;line-height:1.5;color:#3a2e22;margin:0 0 9px}
+.mu-mx{position:absolute;top:6px;right:8px;border:0;background:none;font-size:24px;color:#8a7356;cursor:pointer}
+.mu-btn{display:inline-block;border:0;border-radius:999px;padding:10px 20px;font-family:Fraunces,serif;font-weight:600;font-size:14.5px;color:#2b1a05;background:linear-gradient(135deg,#f1d58f,#c99a43);box-shadow:0 3px 0 #8a6420,0 6px 14px rgba(0,0,0,.3);cursor:pointer}
+.mu-btn.ghost{background:#efe6d2;box-shadow:0 2px 0 #cdbf9f}
+/* cărți poștale */
+.mu-pc{position:relative;background:#fffdf7;padding:10px 10px 12px;box-shadow:0 10px 24px rgba(0,0,0,.45);transform:rotate(-1.2deg);border-radius:2px}
+.mu-pc img{width:100%;max-height:52vh;object-fit:cover;display:block}
+.mu-pc .st{position:absolute;top:2px;right:2px;width:58px;height:66px;background:#fff;border:3px dotted #d8cdb8;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;text-align:center;color:#8a2f2f;transform:rotate(6deg);font-family:"Special Elite",monospace;line-height:1.1}
+.mu-pc .st b{font-size:20px}
+.mu-pc .wr{font-family:Caveat,cursive;font-size:21px;line-height:1.1;color:#2b3a78;margin-top:8px}
+.mu-pc .pm{position:absolute;left:12px;top:14px;width:74px;height:74px;border:2px solid rgba(138,47,47,.55);border-radius:50%;color:rgba(138,47,47,.7);font:10px/1.1 "Special Elite",monospace;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-14deg)}
+.mu-pcnav{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:10px;color:#f3e6c8;font-size:13px}
+.mu-pcnav button{width:44px;height:44px;border-radius:50%;border:0;background:#f1d58f;font-size:20px;cursor:pointer}
+.mu-pcwrap{width:min(340px,100%)}
+/* valize */
+.mu-shelf{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px;width:min(330px,100%)}
+.mu-suit{position:relative;height:116px;border-radius:12px;cursor:pointer;box-shadow:0 10px 18px rgba(0,0,0,.45),inset 0 -8px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.25);transition:transform .2s}
+.mu-suit:active{transform:scale(.96)}
+.mu-suit::before{content:"";position:absolute;top:-14px;left:50%;width:44px;height:18px;margin-left:-22px;border:5px solid #3b2a1e;border-bottom:0;border-radius:10px 10px 0 0}
+.mu-suit::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:rgba(0,0,0,.18)}
+.mu-suit .nm{position:absolute;left:8px;bottom:8px;background:#fbf3df;padding:3px 7px;border-radius:3px;font-size:12px;font-weight:600;color:#2a1a0c;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.mu-suit .nm small{display:block;font-weight:500;font-size:9.5px;color:#7a6040}
+.mu-suit .stk{position:absolute;font-size:9px;font-weight:700;padding:3px 6px;border-radius:12px;color:#fff;transform:rotate(-8deg);font-family:Fredoka,sans-serif;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.mu-suit .fav{position:absolute;right:-6px;top:-10px;background:#e8457f;color:#fff;font:600 9.5px/1 Fredoka,sans-serif;padding:5px 7px;border-radius:12px;transform:rotate(8deg);box-shadow:0 2px 4px rgba(0,0,0,.35);z-index:2}
+/* document */
+.mu-doc{width:min(300px,84vw);background:linear-gradient(180deg,#efe2c0,#e4d2a8);padding:14px 14px 18px;box-shadow:0 10px 22px rgba(0,0,0,.45);position:relative;border-radius:2px;transform:rotate(-1deg);cursor:pointer}
+.mu-doc .hd{font-family:"Special Elite",monospace;font-size:11px;color:#6b5330;border-bottom:1px solid rgba(107,83,48,.35);padding-bottom:6px;margin-bottom:10px}
+.mu-bub{max-width:78%;padding:7px 11px;border-radius:16px;font-family:system-ui,sans-serif;font-size:14px;margin:6px 0;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.mu-bub.her{background:#fff;color:#222;border-bottom-left-radius:4px}
+.mu-bub.him{background:#3d8bfd;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.mu-mag{position:absolute;right:-6px;bottom:-14px;width:74px;height:74px;border-radius:50%;border:6px solid #3b2a1e;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.55),rgba(255,255,255,.1) 60%);box-shadow:0 6px 12px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font:700 13px/1 system-ui;color:#c0392b;transform:rotate(-10deg)}
+.mu-mag::after{content:"";position:absolute;right:-26px;bottom:-14px;width:36px;height:10px;background:#3b2a1e;border-radius:5px;transform:rotate(45deg)}
+/* card bordura */
+.mu-card{width:min(300px,84vw);background:#fffaf0;border-radius:10px;padding:14px;box-shadow:0 10px 22px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.mu-card::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(90deg,#c0392b 0 14px,#fff 14px 28px)}
+.mu-card h5{margin:6px 0 2px;font-size:16px;color:#2a1a0c}
+.mu-card .sub{font-size:11px;color:#8a7356;margin-bottom:10px}
+.mu-stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mu-stamps div{aspect-ratio:1;border:2px dashed #cdbf9f;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;color:#8a7356;position:relative}
+.mu-stamps div b{font-size:12px;color:#3a2e22}
+.mu-stamps .ok::after{content:"✓";position:absolute;inset:-2px;border-radius:50%;border:3px solid rgba(46,125,50,.8);color:rgba(46,125,50,.85);font:700 26px/1 Fredoka,sans-serif;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);background:rgba(232,245,233,.75)}
+.mu-stamps .no::after{content:"✗";position:absolute;inset:-2px;border-radius:50%;border:3px solid rgba(192,57,43,.7);color:rgba(192,57,43,.8);font:700 26px/1 Fredoka,sans-serif;display:flex;align-items:center;justify-content:center;transform:rotate(10deg);background:rgba(253,236,234,.7)}
+.mu-stamps .free{border-color:#c9a45c;color:#8a5a20;animation:muBlink 2s infinite}
+/* buton NU APĂSAȚI */
+.mu-red{position:relative;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 50% 60%,#3a3a3a,#1b1b1b);box-shadow:0 10px 20px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+.mu-red button{width:104px;height:104px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 40% 32%,#ff8a80,#e53935 45%,#a31515);box-shadow:0 10px 0 #7a0f0f,0 14px 18px rgba(0,0,0,.5);font:700 13px/1.1 Fredoka,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);transition:transform .08s,box-shadow .08s}
+.mu-red button:active{transform:translateY(8px);box-shadow:0 2px 0 #7a0f0f,0 4px 8px rgba(0,0,0,.5)}
+.mu-p.alarm::before{animation:muAlarm .35s 6}
+@keyframes muAlarm{50%{background:#7a1010}}
+.mu-neon{font-family:Caveat,cursive;font-size:40px;color:#fff;text-shadow:0 0 6px #ff4fa3,0 0 14px #ff4fa3,0 0 28px #ff1f7a;opacity:0;transition:opacity .8s;margin-top:18px;text-align:center;line-height:1}
+.mu-neon.on{opacity:1;animation:muFlick 3s infinite}
+.mu-neon small{display:block;font-size:20px;margin-top:4px}
+@keyframes muFlick{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.4}94%{opacity:1}96%{opacity:.6}97%{opacity:1}}
+/* sala de onoare */
+.mu-p.honor{--wall:#2a1a22;--wall2:#1a1016;--trim:#8a2f2f}
+.mu-rope{display:flex;align-items:center;gap:0;margin:16px 0 6px;cursor:pointer}
+.mu-rope .post{width:16px;height:90px;background:linear-gradient(90deg,#9b6f26,#f1d58f,#9b6f26);border-radius:8px 8px 3px 3px;position:relative}
+.mu-rope .post::before{content:"";position:absolute;top:-10px;left:-3px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff1c0,#c99a43)}
+.mu-rope .post::after{content:"";position:absolute;bottom:-4px;left:-10px;width:36px;height:8px;border-radius:50%;background:#7a5418}
+.mu-rope .rp{width:150px;height:40px;border-bottom:7px solid #a3142a;border-radius:0 0 80px 80px;margin-top:-50px;transition:transform .7s cubic-bezier(.3,.8,.3,1);transform-origin:left top}
+.mu-rope.open .rp{transform:rotate(70deg)}
+.mu-honor-t{font-size:22px;color:#f3e6c8;text-align:center;line-height:1.2;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.mu-honor-t small{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#d9b770;margin-bottom:4px}
+/* scena diorama */
+.mu-stage{position:absolute;inset:0;z-index:42;display:none;flex-direction:column;align-items:center;justify-content:center;background:#07050a;padding:16px}
+.mu-stage.show{display:flex;animation:muIn .6s}
+.mu-dio{width:min(380px,100%);border-radius:10px;overflow:hidden;box-shadow:0 0 0 6px #2a1a22,0 0 0 8px #c9a45c,0 20px 40px rgba(0,0,0,.7)}
+.mu-dio svg{display:block;width:100%}
+.mu-cap{width:min(380px,100%);min-height:118px;margin-top:16px;color:#f3e6c8;font-size:15px;line-height:1.5;text-align:center}
+.mu-cap .n{display:block;font-size:10.5px;letter-spacing:.24em;color:#d9b770;margin-bottom:6px;text-transform:uppercase}
+.mu-cap i{color:#f1d58f}
+#dCar{transition:transform 1.6s cubic-bezier(.45,.05,.35,1)}
+.dz{transition:opacity .9s}
+/* scrisoare */
+.mu-letter{width:min(320px,88vw);background:#fffdf6;padding:20px 20px 16px;box-shadow:0 12px 28px rgba(0,0,0,.6);background-image:repeating-linear-gradient(180deg,transparent 0 27px,rgba(80,110,170,.18) 27px 28px);background-position:0 46px;font-family:Caveat,cursive;font-size:19px;line-height:25px;color:#26335e;transform:rotate(.6deg);background-position:0 42px;background-image:repeating-linear-gradient(180deg,transparent 0 24px,rgba(80,110,170,.18) 24px 25px)}
+.mu-letter p{margin:0 0 6px}
+.mu-letter .sig{text-align:right;font-size:24px}
+/* viitor */
+.mu-p.future{--wall:#e9e2d3;--wall2:#ddd4c2;--trim:#b9a27a}
+.mu-p.future .mu-spot{background:radial-gradient(ellipse 40% 60% at 50% 0%,rgba(255,255,255,.5),transparent 75%)}
+.mu-fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;width:min(320px,100%)}
+.mu-ff{display:flex;flex-direction:column;align-items:center}
+.mu-ff .fr{width:100%;aspect-ratio:4/3;padding:8px;background:linear-gradient(135deg,#e8c77a,#a87b2e 40%,#f1d58f 60%,#9b6f26);box-shadow:0 6px 12px rgba(0,0,0,.25)}
+.mu-ff .fr div{width:100%;height:100%;background:repeating-linear-gradient(45deg,#f5efe1 0 8px,#efe6d2 8px 16px);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:inset 0 0 0 1px #d6c7a4}
+.mu-ff .tg{margin-top:6px;background:#fff;padding:4px 7px;font-size:10.5px;line-height:1.25;text-align:center;color:#3a2e22;box-shadow:0 1px 3px rgba(0,0,0,.2);width:100%;box-sizing:border-box}
+.mu-ff .tg b{display:block;font-size:11.5px}
+.mu-ff .tg em{color:#a8641f;font-style:normal;font-size:9.5px;letter-spacing:.05em;text-transform:uppercase}
+.mu-add{display:flex;gap:6px;width:min(320px,100%);margin-top:14px}
+.mu-add input{flex:1;min-width:0;border:1px solid #cdbf9f;border-radius:8px;padding:9px 10px;font:14px Fraunces,serif;background:#fffdf7}
+/* magazin */
+.mu-p.shop{--wall:#2f4a4a;--wall2:#243a3a}
+.mu-shopsign{font-family:"Mountains of Christmas",serif;font-weight:700;font-size:30px;color:#f1d58f;text-shadow:0 2px 0 #7a5418,0 0 18px rgba(241,213,143,.35);margin-bottom:10px;text-align:center}
+.mu-box{width:200px;cursor:pointer;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5));animation:muBob 3.2s ease-in-out infinite}
+.mu-cert{width:100%;border-radius:4px;box-shadow:0 8px 18px rgba(0,0,0,.35);display:block;margin:8px 0 12px}
+.mu-name{width:100%;box-sizing:border-box;border:1px solid #cdbf9f;border-radius:8px;padding:10px;font:16px Fraunces,serif;margin:6px 0 12px;background:#fffdf7}
+.mu-ta{width:100%;box-sizing:border-box;min-height:110px;border:1px solid #cdbf9f;border-radius:8px;padding:10px;font:20px/1.2 Caveat,cursive;color:#26335e;background:#fffdf7;resize:vertical}
+.mu-exit{text-align:center;color:#f3e6c8}
+.mu-exit h3{font-size:24px;margin:0 0 6px;font-weight:600}
+.mu-exit p{font-size:13.5px;line-height:1.5;opacity:.85;margin:0 0 14px}
+@media (max-height:700px){.mu-glass{height:160px}.mu-frame img{max-height:34vh}.mu-in{padding-top:62px}}
+
 /* ---------- toast ---------- */
 .toast{
   position:fixed;left:50%;bottom:28px;z-index:70;transform:translate(-50%,30px);opacity:0;
@@ -2005,6 +2190,65 @@ Te iubesc tare, tare și îți doresc un advent calendar drăguț!</p>
   </div></div>
 </div>
 <button id="tamaFab" aria-label="Bobi de buzunar"><img id="tamaFabImg" alt=""><b>!</b></button>
+<div id="mus" role="dialog" aria-modal="true" aria-label="Ziua 13: Muzeul Național al Diuței și al lui Bobi">
+  <button class="mu-close" id="muClose" aria-label="Închide">×</button>
+  <div class="mu-hall" id="muHall"></div>
+  <div class="mu-top"><div class="mu-plq" id="muPlq"></div><div class="mu-dots" id="muDots"></div></div>
+  <button class="mu-arr l" id="muL" aria-label="Înapoi">‹</button>
+  <button class="mu-arr r" id="muR" aria-label="Înainte">›</button>
+  <div class="mu-guide"><svg viewBox="0 0 64 64" aria-hidden="true">
+    <ellipse cx="34" cy="48" rx="26" ry="12" fill="#5a7d2f"/><path d="M10 48 Q34 18 58 48Z" fill="#7a9a3a"/><path d="M18 44 Q34 26 50 44" fill="none" stroke="#5a7d2f" stroke-width="2"/><path d="M26 34 L34 44 L42 34" fill="none" stroke="#5a7d2f" stroke-width="2"/>
+    <ellipse cx="14" cy="34" rx="11" ry="10" fill="#9cc25a"/><circle cx="10" cy="32" r="4.2" fill="#fff" stroke="#3b2a1e" stroke-width="1.6"/><circle cx="19" cy="32" r="4.2" fill="#fff" stroke="#3b2a1e" stroke-width="1.6"/><path d="M14 32h1" stroke="#3b2a1e" stroke-width="1.6"/>
+    <circle cx="10.5" cy="32.5" r="1.6" fill="#222"/><circle cx="19.5" cy="32.5" r="1.6" fill="#222"/><path d="M10 39 Q14 41 18 39" fill="none" stroke="#3b2a1e" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M6 25 L22 25 L20 21 L8 21Z" fill="#2b2b4a"/><rect x="11" y="17" width="6" height="4" fill="#2b2b4a"/></svg>
+    <div class="mu-gb" id="muGb"></div></div>
+  <div class="mu-guard" id="muGuard"><span class="cap">👮</span><span id="muGuardT">Doamnă, nu alergați prin muzeu!</span></div>
+  <div class="mu-modal" id="muModal"><div class="mu-mbox" id="muMbox"></div></div>
+  <div class="mu-stage" id="muStage">
+    <div class="mu-dio" id="muDio"></div>
+    <div class="mu-cap" id="muCap"></div>
+    <button class="mu-btn" id="muNext">Mai departe</button>
+  </div>
+  <div class="mu-entry" id="muEntry">
+    <svg class="mu-facade" viewBox="0 0 360 300" aria-hidden="true">
+      <defs>
+        <linearGradient id="mfCol" x1="0" x2="1"><stop offset="0" stop-color="#cfc4ae"/><stop offset=".45" stop-color="#fbf6ea"/><stop offset="1" stop-color="#b9ad95"/></linearGradient>
+        <linearGradient id="mfStone" y1="0" y2="1"><stop offset="0" stop-color="#efe7d6"/><stop offset="1" stop-color="#cbbfa6"/></linearGradient>
+        <radialGradient id="mfDoor" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".6" stop-color="#e8a948"/><stop offset="1" stop-color="#8a5418"/></radialGradient>
+        <radialGradient id="mfGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".75"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g fill="#fff" opacity=".8"><circle cx="30" cy="20" r="1"/><circle cx="80" cy="40" r=".8"/><circle cx="300" cy="24" r="1.2"/><circle cx="330" cy="60" r=".8"/><circle cx="200" cy="12" r=".9"/><circle cx="140" cy="30" r=".7"/></g>
+      <path d="M40 110 L180 52 L320 110Z" fill="url(#mfStone)" stroke="#a8987a" stroke-width="1.5"/>
+      <path d="M62 106 L180 60 L298 106Z" fill="none" stroke="#b9a880" stroke-width="1"/>
+      <circle cx="180" cy="88" r="11" fill="none" stroke="#b08433" stroke-width="2"/><path d="M174 88 Q180 80 186 88 Q180 96 174 88Z" fill="#b08433"/>
+      <rect x="34" y="110" width="292" height="26" fill="url(#mfStone)" stroke="#a8987a"/>
+      <text x="180" y="122" text-anchor="middle" font-family="Fraunces,serif" font-size="9.4" font-weight="600" letter-spacing="1.6" fill="#4a3a22">MUZEUL NAȚIONAL AL DIUȚEI</text>
+      <text x="180" y="132" text-anchor="middle" font-family="Fraunces,serif" font-size="9.4" font-weight="600" letter-spacing="1.6" fill="#4a3a22">ȘI AL LUI BOBI</text>
+      <rect x="44" y="136" width="272" height="114" fill="#2a2030"/>
+      <ellipse cx="180" cy="205" rx="60" ry="50" fill="url(#mfGlow)"/>
+      <path d="M160 250 V200 Q180 178 200 200 V250Z" fill="url(#mfDoor)" stroke="#5a3a12" stroke-width="2"/><path d="M180 192 V250" stroke="#7a4a14" stroke-width="1.5"/>
+      <g fill="url(#mfCol)" stroke="#a8987a" stroke-width=".8">
+        <rect x="52" y="140" width="16" height="108"/><rect x="92" y="140" width="16" height="108"/><rect x="132" y="140" width="16" height="108"/>
+        <rect x="212" y="140" width="16" height="108"/><rect x="252" y="140" width="16" height="108"/><rect x="292" y="140" width="16" height="108"/></g>
+      <g fill="#e3d8c2" stroke="#a8987a" stroke-width=".8"><rect x="48" y="136" width="24" height="6"/><rect x="88" y="136" width="24" height="6"/><rect x="128" y="136" width="24" height="6"/><rect x="208" y="136" width="24" height="6"/><rect x="248" y="136" width="24" height="6"/><rect x="288" y="136" width="24" height="6"/></g>
+      <g><rect x="72" y="146" width="18" height="62" fill="#8a1f2f"/><path d="M72 208 L81 200 L90 208Z" fill="#2a2030"/><text x="81" y="166" text-anchor="middle" font-family="Fraunces,serif" font-size="9" font-weight="600" fill="#f1d58f">45</text><text x="81" y="178" text-anchor="middle" font-family="Fraunces,serif" font-size="6" fill="#f1d58f">LUNI</text><circle cx="81" cy="190" r="3" fill="none" stroke="#f1d58f"/></g>
+      <g><rect x="270" y="146" width="18" height="62" fill="#8a1f2f"/><path d="M270 208 L279 200 L288 208Z" fill="#2a2030"/><text x="279" y="166" text-anchor="middle" font-family="Fraunces,serif" font-size="7" font-weight="600" fill="#f1d58f">13.12</text><text x="279" y="178" text-anchor="middle" font-family="Fraunces,serif" font-size="6" fill="#f1d58f">2026</text><circle cx="279" cy="190" r="3" fill="none" stroke="#f1d58f"/></g>
+      <rect x="26" y="250" width="308" height="8" fill="#d8ccb2"/><rect x="18" y="258" width="324" height="8" fill="#c9bc9f"/><rect x="10" y="266" width="340" height="8" fill="#b9ab8c"/>
+      <g><rect x="18" y="214" width="3" height="36" fill="#2b2b2b"/><circle cx="19.5" cy="210" r="6" fill="#ffe7a8"/><circle cx="19.5" cy="210" r="16" fill="url(#mfGlow)"/>
+        <rect x="339" y="214" width="3" height="36" fill="#2b2b2b"/><circle cx="340.5" cy="210" r="6" fill="#ffe7a8"/><circle cx="340.5" cy="210" r="16" fill="url(#mfGlow)"/></g>
+      <text x="180" y="292" text-anchor="middle" font-family="Fraunces,serif" font-style="italic" font-size="11" fill="#e9d9b4">Expoziție aniversară · 45 de luni</text>
+    </svg>
+    <div class="mu-ticket" id="muTicket">
+      <div class="mu-tk-main">
+        <div class="mu-tk-k">Bilet de intrare · Vizitator VIP</div>
+        <div class="mu-tk-t">Diuța<br><span style="font-weight:400;font-size:13px">intrare gratuită pe viață</span></div>
+        <div class="mu-tk-r"><div>Data<b>13.12.2026</b></div><div>Expoziția<b>45 de luni</b></div></div>
+      </div>
+      <div class="mu-tk-stub">ADMIT<br>ONE<b>Nº 45</b>rupe aici</div>
+    </div>
+    <div class="mu-tear">Atinge biletul ca să-l rupi și să intri.</div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 <canvas id="fx"></canvas>
 
@@ -3666,6 +3910,323 @@ tmFab.addEventListener("click", e=>{ e.stopPropagation(); openTama(); });
 addEventListener("keydown", e=>{ if (e.key==="Escape" && TM.classList.contains("show")) closeTama(); });
 tmFabUpdate(); setInterval(tmFabUpdate, 60000);
 
+/* ---------- ziua 13: Muzeul Național al Diuței și al lui Bobi ---------- */
+const MUSEUM_READY = new URLSearchParams(location.search).has("preview");
+const MU = document.getElementById("mus"), muHall = document.getElementById("muHall");
+function muS(){ if (!state.m13) state.m13 = { in:false, w:[], cat:"", imp:"" }; return state.m13; }
+const MU_SVG = {
+  bracelet: `<svg viewBox="0 0 200 150"><defs><radialGradient id="mbV" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#7a2340"/><stop offset="1" stop-color="#3f0f20"/></radialGradient><linearGradient id="mbS" x1="0" x2="1"><stop offset="0" stop-color="#8d939b"/><stop offset=".5" stop-color="#f4f6f8"/><stop offset="1" stop-color="#9aa1aa"/></linearGradient><radialGradient id="mbW" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#b07a4f"/><stop offset="1" stop-color="#6e4428"/></radialGradient><linearGradient id="mbG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9be08f"/><stop offset=".55" stop-color="#3fa34d"/><stop offset="1" stop-color="#1f6e2e"/></linearGradient></defs>
+    <ellipse cx="100" cy="128" rx="92" ry="18" fill="url(#mbV)"/><ellipse cx="100" cy="124" rx="86" ry="13" fill="#8c2a4c" opacity=".5"/>
+    <ellipse cx="72" cy="116" rx="44" ry="14" fill="none" stroke="url(#mbS)" stroke-width="2.6"/><ellipse cx="72" cy="116" rx="44" ry="14" fill="none" stroke="#fff" stroke-width=".6" stroke-dasharray="2 9" opacity=".8"/>
+    <path d="M86 103 q3 -6 1 -12" stroke="#c9ced4" stroke-width="1.4" fill="none"/>
+    <g transform="translate(78 64)"><ellipse cx="10" cy="22" rx="17" ry="15" fill="url(#mbW)"/><ellipse cx="10" cy="10" rx="12" ry="11" fill="url(#mbW)"/><circle cx="5.5" cy="7.5" r="1.9" fill="#1b1b1b"/><circle cx="14.5" cy="7.5" r="1.9" fill="#1b1b1b"/><circle cx="6" cy="7" r=".6" fill="#fff"/><circle cx="15" cy="7" r=".6" fill="#fff"/>
+      <ellipse cx="10" cy="13.5" rx="6.5" ry="4.2" fill="#c99a70"/><circle cx="10" cy="11.5" r="1.6" fill="#3a2414"/><path d="M7 15 q-1 9 -2.4 12 M13 15 q1 9 2.4 12" stroke="#fffaf0" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      <path d="M4 14 l-7 -1 M4 15.5 l-7 1.5 M16 14 l7 -1 M16 15.5 l7 1.5" stroke="#3a2414" stroke-width=".6"/><ellipse cx="-4" cy="32" rx="6" ry="3.4" fill="#6e4428"/><ellipse cx="24" cy="32" rx="6" ry="3.4" fill="#6e4428"/></g>
+    <g transform="translate(150 92)"><path d="M0 36 Q-4 18 2 4" stroke="#2f7d32" stroke-width="2.4" fill="none"/>${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-13" rx="8.5" ry="13" fill="url(#mbG)" stroke="#bff5b4" stroke-width="1" opacity=".92" transform="translate(2 0) rotate(${a})"/>`).join("")}<circle cx="2" cy="0" r="5.5" fill="#d7f7cf" stroke="#3fa34d" stroke-width="1"/><circle cx="2" cy="0" r="2.2" fill="#8fd88a"/><path d="M-6 -20 q4 -3 7 0" stroke="#fff" stroke-width="1" fill="none" opacity=".8"/></g></svg>`,
+  cake: `<svg viewBox="0 0 200 150"><defs><linearGradient id="mcB" x1="0" x2="1"><stop offset="0" stop-color="#e8dcc0"/><stop offset=".5" stop-color="#fff8e6"/><stop offset="1" stop-color="#e2d3b2"/></linearGradient><linearGradient id="mcC" x1="0" x2="1"><stop offset="0" stop-color="#a86a32"/><stop offset=".5" stop-color="#cf9150"/><stop offset="1" stop-color="#9c602b"/></linearGradient><radialGradient id="mcP" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#ffb3c9"/><stop offset="1" stop-color="#e0607f"/></radialGradient></defs>
+    <ellipse cx="100" cy="136" rx="88" ry="12" fill="#f4f1ec"/><ellipse cx="100" cy="134" rx="80" ry="9" fill="#e4e0d8"/>
+    <path d="M36 70 V122 Q100 140 164 122 V70" fill="url(#mcB)"/><path d="M36 112 V124 Q100 142 164 124 V112 Q100 130 36 112Z" fill="url(#mcC)"/>
+    <ellipse cx="100" cy="70" rx="64" ry="16" fill="url(#mcP)"/><path d="M36 70 q4 12 8 4 q4 14 9 3 q5 10 10 2 q6 13 11 1 q6 9 12 2 q5 11 12 1 q6 10 11 2 q6 12 11 1 q5 9 10 3 q5 10 10 1 q4 6 6 -16" fill="#e8708f"/>
+    ${[[78,62,"#c62839"],[96,58,"#b0203a"],[116,63,"#c62839"],[88,70,"#2b3f8f"],[106,71,"#2b3f8f"],[124,70,"#c62839"],[70,72,"#2b3f8f"],[134,64,"#2b3f8f"]].map(b=>`<circle cx="${b[0]}" cy="${b[1]}" r="${b[2]==="#2b3f8f"?3.4:5}" fill="${b[2]}"/><circle cx="${b[0]-1.4}" cy="${b[1]-1.6}" r="1.2" fill="#fff" opacity=".6"/>`).join("")}
+    <path d="M100 56 q-6 -10 2 -14 q4 6 -2 14" fill="#4caf50"/><ellipse cx="80" cy="66" rx="14" ry="3" fill="#fff" opacity=".35"/></svg>`,
+  catbox: `<svg viewBox="0 0 200 210"><defs><linearGradient id="mxB" y1="0" y2="1"><stop offset="0" stop-color="#fbd0df"/><stop offset="1" stop-color="#e99bb8"/></linearGradient><radialGradient id="mxC" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#f3f1ee"/><stop offset="1" stop-color="#b9b3ad"/></radialGradient></defs>
+    <path d="M24 40 L100 18 L176 40 L176 196 L24 196Z" fill="url(#mxB)" stroke="#c76a8f" stroke-width="2"/><rect x="44" y="58" width="112" height="110" rx="10" fill="#fff7fb" stroke="#c76a8f" stroke-width="2"/>
+    <g transform="translate(100 120)"><path d="M-34 -18 L-28 -48 L-10 -30Z" fill="#a9a29b"/><path d="M34 -18 L28 -48 L10 -30Z" fill="#a9a29b"/><path d="M-29 -24 L-26 -41 L-16 -31Z" fill="#f5b5c8"/><path d="M29 -24 L26 -41 L16 -31Z" fill="#f5b5c8"/>
+      <ellipse cx="0" cy="0" rx="40" ry="34" fill="url(#mxC)"/><path d="M-12 -30 q4 8 0 14 M0 -33 v14 M12 -30 q-4 8 0 14" stroke="#8d857e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="-14" cy="0" rx="7" ry="8.5" fill="#2b2b2b"/><ellipse cx="14" cy="0" rx="7" ry="8.5" fill="#2b2b2b"/><circle cx="-11.5" cy="-3" r="2.6" fill="#fff"/><circle cx="16.5" cy="-3" r="2.6" fill="#fff"/>
+      <path d="M-3 10 h6 l-3 3.5Z" fill="#f08aa8"/><path d="M0 13.5 q-4 5 -8 2 M0 13.5 q4 5 8 2" stroke="#6b625b" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M-20 10 l-18 -3 M-20 14 l-18 3 M20 10 l18 -3 M20 14 l18 3" stroke="#6b625b" stroke-width="1"/>
+      <ellipse cx="-24" cy="12" rx="6" ry="3.5" fill="#f5b5c8" opacity=".7"/><ellipse cx="24" cy="12" rx="6" ry="3.5" fill="#f5b5c8" opacity=".7"/></g>
+    <path d="M44 58 L156 168" stroke="#fff" stroke-width="10" opacity=".35"/><path d="M100 18 V58 M100 168 V196" stroke="#e8457f" stroke-width="7" opacity=".85"/><path d="M24 100 H176" stroke="#e8457f" stroke-width="7" opacity=".0"/>
+    <path d="M100 30 q-26 -26 -30 -6 q4 14 30 6 q26 8 30 -6 q-4 -20 -30 6Z" fill="#e8457f" stroke="#b02a5c" stroke-width="1.5"/><circle cx="100" cy="30" r="6" fill="#d23a70"/>
+    <rect x="58" y="174" width="84" height="16" rx="3" fill="#fff" stroke="#c76a8f"/><text x="100" y="186" text-anchor="middle" font-family="Fraunces,serif" font-size="10" font-weight="600" fill="#8a2f5a">ADOPȚIE PROVIZORIE</text></svg>`,
+  diorama: `<svg viewBox="0 0 360 240" font-family="Fredoka,sans-serif"><defs><linearGradient id="mdS" y1="0" y2="1"><stop offset="0" stop-color="#070b22"/><stop offset="1" stop-color="#27244e"/></linearGradient><radialGradient id="mdL" cx="0" cy=".5" r="1"><stop offset="0" stop-color="#fff3c0" stop-opacity=".55"/><stop offset="1" stop-color="#fff3c0" stop-opacity="0"/></radialGradient><radialGradient id="mdM" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe8"/><stop offset=".6" stop-color="#fff4c4"/><stop offset="1" stop-color="#fff4c4" stop-opacity="0"/></radialGradient></defs>
+    <rect width="360" height="240" fill="url(#mdS)"/>
+    <g fill="#fff">${Array.from({length:46},(_,i)=>`<circle cx="${(i*73)%360}" cy="${(i*41)%118}" r="${i%5?0.7:1.2}" opacity="${0.4+((i*7)%6)/10}"/>`).join("")}</g>
+    <circle cx="312" cy="36" r="26" fill="url(#mdM)"/><circle cx="312" cy="36" r="11" fill="#fffbe8"/>
+    <g fill="#1a1830"><rect x="0" y="92" width="22" height="42"/><rect x="24" y="104" width="16" height="30"/><rect x="42" y="98" width="30" height="36"/></g>
+    <g fill="#ffd27a">${[[4,98],[12,98],[4,108],[12,116],[28,110],[46,104],[56,104],[64,112],[46,120],[56,120]].map(p=>`<rect x="${p[0]}" y="${p[1]}" width="4" height="4"/>`).join("")}</g>
+    <g id="dHome" class="dz" opacity="0"><rect x="12" y="116" width="4" height="4" fill="#fff4a0"/><path d="M14 86 c-4 -5 -10 0 0 7 c10 -7 4 -12 0 -7Z" fill="#ff6fa6"/></g>
+    <rect x="80" y="112" width="44" height="22" fill="#24203c"/><rect x="84" y="104" width="36" height="9" rx="2" fill="#2f2a4d"/><text id="dSushi" x="102" y="111" text-anchor="middle" font-size="6.5" font-weight="700" fill="#ff8fb8">SUSHI</text><rect x="86" y="118" width="32" height="10" fill="#ffd27a" opacity=".6"/>
+    <rect x="148" y="116" width="36" height="18" fill="#22203a"/><path d="M146 116 L166 106 L186 116Z" fill="#2a2748"/><text x="166" y="128" text-anchor="middle" font-size="5" fill="#ffd27a" letter-spacing=".5">FLONTA</text>
+    <rect x="0" y="134" width="360" height="106" fill="#14200f"/><g stroke="#1f3018" stroke-width="1">${Array.from({length:18},(_,i)=>`<path d="M${i*21} 140 q6 -3 12 0"/>`).join("")}</g>
+    <rect x="0" y="150" width="360" height="26" fill="#2a2a30"/><rect x="0" y="150" width="360" height="1.5" fill="#55555e"/><rect x="0" y="174.5" width="360" height="1.5" fill="#55555e"/>
+    <g id="dLine"><rect x="0" y="161" width="360" height="1.4" fill="#f4f4f4"/><rect x="0" y="164" width="360" height="1.4" fill="#f4f4f4"/></g>
+    <rect id="dLineGlow" class="dz" opacity="0" x="70" y="158" width="70" height="10" rx="5" fill="#ff3b5c" style="mix-blend-mode:screen"/>
+    <rect x="200" y="188" width="160" height="14" fill="#0c1309"/><rect x="200" y="186" width="160" height="2" fill="#24361d"/>
+    <rect x="262" y="182" width="40" height="8" fill="#9a9aa0"/><rect x="262" y="190" width="40" height="3" fill="#6d6d74"/><text x="282" y="214" text-anchor="middle" font-size="7" fill="#d9b770" letter-spacing=".5">la bordură</text>
+    <g id="dPeople" class="dz" opacity="0"><g transform="translate(270 160)"><path d="M0 22 v-10 q0 -6 6 -6 q6 0 6 6 v10Z" fill="#1d2a52"/><path d="M2 12 h8 v10 h-8Z" fill="#111"/><circle cx="6" cy="3" r="4.2" fill="#e8b991"/><path d="M1.5 2 q0 -6 4.5 -6 q5 0 4.5 6 q-1 -3 -2 -1 q-1 -3 -2.5 0 q-1 -3 -2.5 0 q-1 -2 -2 1Z" fill="#3a2414"/></g>
+      <g transform="translate(284 160)"><path d="M0 22 v-10 q0 -6 6 -6 q6 0 6 6 v10Z" fill="#c9b8a6"/><circle cx="6" cy="3" r="4.2" fill="#f0c9a8"/><path d="M1 3 q0 -7 5 -7 q5 0 5 7 v8 h-2 v-8 q-3 -1 -6 0 v8 h-2Z" fill="#6b4a2e"/><path d="M3 3 h2.5 M7 3 h2.5" stroke="#111" stroke-width=".9"/></g>
+      <rect x="280" y="176" width="8" height="5" rx="1" fill="#fff"/><circle cx="282.5" cy="178.5" r="1.2" fill="#ff7a59"/><circle cx="285.5" cy="178.5" r="1.2" fill="#ff7a59"/></g>
+    <g id="dCold" class="dz" opacity="0" fill="#dff3ff">${Array.from({length:22},(_,i)=>`<text x="${(i*53)%360}" y="${20+(i*37)%170}" font-size="${6+(i%3)*2}">❄</text>`).join("")}<text x="250" y="140" font-size="11" fill="#bfe6ff" font-weight="700">brrr…</text></g>
+    <g id="dCar" transform="translate(16 0)"><path id="dBeam" d="M50 160 L130 148 L130 176Z" fill="url(#mdL)"/><g id="dCarIn"><path d="M0 168 q0 -9 8 -11 l8 -8 q4 -3 10 -3 h12 q6 0 9 4 l5 7 q6 1 6 7 v6 h-58Z" fill="#3a3f48"/><path d="M16 150 l-6 7 h16 v-9 h-6Z M28 148 v9 h16 l-4 -6 q-2 -3 -6 -3Z" fill="#7fa6c9" opacity=".85"/><rect x="50" y="160" width="5" height="3" rx="1" fill="#fff6c8"/><rect x="0" y="162" width="3" height="3" fill="#d23a3a"/><circle cx="13" cy="174" r="5.5" fill="#151515"/><circle cx="13" cy="174" r="2.4" fill="#9aa"/><circle cx="45" cy="174" r="5.5" fill="#151515"/><circle cx="45" cy="174" r="2.4" fill="#9aa"/><text x="29" y="166" text-anchor="middle" font-size="4" fill="#cfd6df">Q5</text></g></g>
+    <g id="dBubble" class="dz" opacity="0"><rect x="150" y="116" width="98" height="22" rx="8" fill="#fff"/><path d="M180 138 l-6 8 l12 -8Z" fill="#fff"/><text x="199" y="131" text-anchor="middle" font-size="8.5" fill="#2a1a0c">„Cu ce te ocupi?”</text></g>
+    <g id="dHeart" class="dz" opacity="0" transform="translate(-56 0)"><path d="M262 128 c-8 -10 -20 0 0 14 c20 -14 8 -24 0 -14Z" fill="#ff4f8f"/><path d="M262 128 c-8 -10 -20 0 0 14 c20 -14 8 -24 0 -14Z" fill="none" stroke="#fff" stroke-width="1" opacity=".6"/></g>
+  </svg>`
+};
+const MU_STEPS = [
+  { t:"13 martie 2023", c:"Bobi pleacă spre blocul Diuței, cu Audi-ul Q5. Tricou negru, lărguț, cu desene verzi pe spate. Geacă albastră, subțire.<br><i>Gândul ascuns: azi închei totul.</i>", car:16, show:[] },
+  { t:"Drumul spre sushi", c:"Lângă blocul ei e un shopping center cu un restaurant de sushi. Pe drum, Bobi taie o linie dublă continuă.<br><i>Notă de curator: infracțiune rutieră comisă din dragoste, nedeclarată până azi.</i>", car:96, show:["dLineGlow"] },
+  { t:"Discuția din mașină", c:"Diuța îl întreabă cu ce se ocupă. Bobi îi povestește cum face bănuți, ajutându-l pe frățiorul lui.", car:150, show:["dBubble"] },
+  { t:"La bordură", c:"Ies din oraș, pe lângă Flonta. Câmp în stânga, câmp în dreapta. Peste un șanț, un pod mic de ciment, de un metru.<br>Acolo mănâncă sushi. Locul primește un nume pentru totdeauna: <i>bordura</i>.", car:176, show:["dPeople"] },
+  { t:"Frigul", c:"Se face frig. Fug înapoi în mașină. Și vorbesc. Mult.", car:176, show:["dCold"] },
+  { t:"Pupicul", c:"Un pupic. După mult timp.<br><i>Planul inițial: anulat oficial.</i>", car:176, show:["dHeart"] },
+  { t:"Drumul spre casă", c:"Mai târziu, Bobi o lasă în fața blocului. Pleacă spre casă cu alt gând decât cel cu care venise.", car:16, flip:true, show:["dHome"] },
+  { t:"Concluzia curatorului", c:"<span style=\"font-size:19px;color:#f1d58f\">Bobi a venit să-și ia la revedere.<br>A rămas 45 de luni.<br>Și numără în continuare.</span>", car:16, show:["dHome","dHeart"] }
+];
+const MU_TRIPS = {
+  paris:{ n:"Paris", d:"august 2023", st:"FR", pics:[
+    ["muzeu/paris-1-arche.jpg","Grande Arche, La Défense. Prima poză pe care ți-am făcut-o. Abia ajunseserăm."],
+    ["muzeu/paris-2-notredame.jpg","Notre-Dame, încă în renovare. Noi, nu."],
+    ["muzeu/paris-3-pantheon.jpg","Panthéon. Tot Parisul în spate și Bobi face boticul."],
+    ["muzeu/paris-4-eiffel.jpg","Turnul Eiffel noaptea. Două siluete care nu se mai săturau să se uite."]]},
+  italia:{ n:"Italia", d:"septembrie 2024", st:"IT", pics:[
+    ["muzeu/italia-1-milano.jpg","Duomo din Milano. Porumbei: mulți. Noi: doi."],
+    ["muzeu/italia-2-como.jpg","Lacul Como. Un pupic pe obraz, cu munții martori."],
+    ["muzeu/italia-4-pisa.jpg","Pisa. Turnul stă în picioare doar pentru că îl țin eu."]]},
+  sevilla:{ n:"Sevilla", d:"primăvara 2025", st:"ES", fav:"preferata Diuței", pics:[
+    ["muzeu/sevilla-2-giralda.jpg","Catedrala și Giralda. Am dat capul pe spate ca să încăpem amândoi."],
+    ["muzeu/sevilla-3-plaza.jpg","Plaza de España. Diuța face boticul, Bobi zâmbește. Clasic."],
+    ["muzeu/sevilla-5-setas.jpg","Las Setas, noaptea. Toată Sevilla luminată sub noi."]]},
+  mallorca:{ n:"Mallorca", d:"toamna 2025", st:"ES", fav:"preferata lui Bobi", pics:[
+    ["muzeu/mallorca-1-fantana.jpg","Palma. Bobi, mândru că a ajuns în sfârșit la mare."],
+    ["muzeu/mallorca-5-cala.jpg","Calanca aia turcoaz pentru care am insistat. Merita, nu?"],
+    ["muzeu/mallorca-6-valldemossa.jpg","Valldemossa. Străduțe de piatră și noi, lipiți."],
+    ["muzeu/mallorca-4-pestera.jpg","Peștera. Diuța își trimite pupicii direct din subteran."]]}
+};
+const MU_SUIT = { paris:["#c0392b","#e74c3c"], italia:["#1e7a4c","#2e9d63"], sevilla:["#d4862a","#efa63e"], mallorca:["#2a6fa8","#3d8fd1"] };
+const MU_EX = {
+  iunesc:{ h:"„Te iunesc”", m:"Document istoric · începuturile", p:["Primul „te iubesc” a venit pe mesaje. L-a scris Diuța.","Bobi simțea de mult același lucru, dar nu apucase să-l spună. A fost atât de fericit încât a răspuns repede. Prea repede.","Greșeala de tastare a fost păstrată intenționat, ca dovadă a emoției autorului. Specialiștii o consideră cea mai frumoasă greșeală din colecție."] },
+  bratara:{ h:"Primul cadou", m:"Ziua Diuței · artizanat original", p:["O brățară argintie, subțirică. O morsă de pluș, maro.","Și o floare făcută de mână dintr-o sticlă verde de Tușnad: petalele decupate una câte una, rotunjite la foc ca plasticul să se strângă frumos, apoi lipite.","<b>Tehnica:</b> foc și răbdare. <b>Artizan:</b> Bobi. <b>Valoare:</b> inestimabilă."] },
+  cake:{ h:"Cheesecake cu glazură de zmeură", m:"Ziua lui Bobi · cofetăria Diuța", p:["Cheesecake cu fructe deasupra și glazură roz de zmeură.","Inițial, exponatul a fost suspectat că provine dintr-o cofetărie, din cauza aspectului impecabil. Expertiza a stabilit fără dubiu: realizat integral de Diuța.","Exponatul original nu a supraviețuit vizitei. A fost mâncat cu mare plăcere."] }
+};
+
+/* panouri */
+function muP(room, g, html, cls){ return { room, g, html, cls:cls||"" }; }
+function muLab(h, m, p, more){ return `<div class="mu-lab"><h3>${h}</h3><div class="meta">${m}</div><p>${p}</p>${more?`<span class="more">${more}</span>`:""}</div>`; }
+function muFrame(src, sm){ return `<div class="mu-frame${sm?" sm":""}"><div><img src="${src}" alt="" loading="lazy" decoding="async"></div></div>`; }
+function muCase(key, svg){ return `<div class="mu-case" data-ex="${key}"><div class="mu-glass">${svg}</div><div class="mu-ped"></div><div class="mu-hint">atinge vitrina</div></div>`; }
+const R = ["Holul de intrare","Sala I · Începuturile","Sala II · Călătorii","Sala III · Viața de zi cu zi","Sala de onoare","Sala viitorului","Magazinul muzeului","Ieșirea"];
+function muPanels(){
+  const S = muS();
+  return [
+    muP(0, "Bună ziua! Eu sunt <b>Shumi</b>, ghidul muzeului. Glisați spre dreapta. <b>Încet</b>, vă rog, eu sunt țestoasă.",
+      `<div class="mu-honor-t" style="margin-bottom:8px"><small>Bine ați venit la</small>Muzeul Național<br>al Diuței și al lui Bobi</div>
+       <div class="mu-lab" style="text-align:center"><div class="meta">Expoziție aniversară · 13.12.2026</div><p><b>45 de luni</b> de la prima întâlnire, prezentate în cinci săli. Exponatele sunt originale. Unele au fost mâncate.</p>
+       <p style="margin-top:8px;font-size:11.5px;color:#8a7356">I · Începuturile &nbsp;·&nbsp; II · Călătorii &nbsp;·&nbsp; III · Viața de zi cu zi<br>Sala de onoare &nbsp;·&nbsp; Sala viitorului &nbsp;·&nbsp; Magazinul</p></div>`),
+    muP(1, "Cel mai vechi document din colecție. Puneți-vă ochelarii și atingeți-l.",
+      `<div class="mu-doc" data-ex="iunesc"><div class="hd">ARHIVA NAȚIONALĂ · DOSAR 001 · CONVERSAȚIE</div>
+         <div class="mu-bub her">Te iubesc</div><div class="mu-bub him">Te iunesc ❤️</div><div class="mu-mag">iun?!</div></div>
+       ${muLab("„Te iunesc”","Document istoric · începuturile","Primul „te iubesc”, primit pe mesaje. Răspunsul lui Bobi conține o greșeală celebră.","Atinge documentul →")}`),
+    muP(1, "Nu atingeți sticla! …Bine, pentru dumneavoastră fac o excepție.",
+      `${muCase("bratara", MU_SVG.bracelet)}${muLab("Primul cadou","Ziua Diuței · artizanat original","Brățară argintie, morsă de pluș și o floare făcută de mână dintr-o sticlă verde de Tușnad.","Tehnica: foc și răbdare")}`),
+    muP(1, "O tradiție sacră. Comisia a analizat cazul din 2026 și a acceptat scuza.",
+      `<div class="mu-card"><h5>Tradiția bordurii</h5><div class="sub">Card de fidelitate · o ștampilă la fiecare aniversare</div>
+        <div class="mu-stamps"><div class="ok"><b>2024</b>1 an</div><div class="ok"><b>2025</b>2 ani</div><div class="no"><b>2026</b>3 ani</div><div class="free"><b>2027</b>4 ani</div></div>
+        <p style="font-size:11.5px;color:#6b5a44;margin:10px 0 0;line-height:1.4">2026: <i>ratată din cauza frigului. Scuza a fost acceptată de comisie.</i><br>2027: <b>loc liber.</b> Ștampila se aplică doar la fața locului.</p></div>
+       ${muLab("Tradiția bordurii","Exponat în desfășurare","La fiecare aniversare de an, Diuța și Bobi se întorc la locul primei întâlniri. Cardul se completează în continuare.")}`),
+    muP(2, "Sala călătoriilor. Fiecare valiză are înăuntru cărți poștale. Deschideți-le!",
+      `<div class="mu-shelf">${Object.keys(MU_TRIPS).map(k=>{ const t = MU_TRIPS[k], c = MU_SUIT[k];
+        return `<div class="mu-suit" data-trip="${k}" style="background:linear-gradient(160deg,${c[1]},${c[0]})">${t.fav?`<span class="fav">♥ ${t.fav}</span>`:""}
+          <span class="stk" style="top:12px;left:10px;background:#3b2a1e">${t.st}</span><span class="stk" style="top:30px;right:12px;background:rgba(255,255,255,.85);color:#3b2a1e">✈ ${t.d.split(" ").pop()}</span>
+          <span class="nm">${t.n}<small>${t.d}</small></span></div>`; }).join("")}</div>
+       ${muLab("Colecția de valize","Patru călătorii din multe","Paris, Italia, Sevilla, Mallorca. Budapesta și Valencia sunt în depozit, pentru o expoziție viitoare.","Atinge o valiză →")}`, "travel"),
+    muP(2, "Acest exponat a provocat dezbateri aprinse în lumea academică.",
+      `${muFrame("muzeu/mallorca-3-plaja.jpg")}${muLab("Diuța la mare. Dovada.","Mallorca · toamna 2025 · fotografie","Prima expediție la mare. Organizator: Bobi, care își dorea foarte mult. Participantă: Diuța, care nu prea. Starea participantei: vizibilă în imagine.")}`, "travel"),
+    muP(2, "Vă rog să nu spuneți nimănui. Publicul încă nu știe.",
+      `${muFrame("muzeu/italia-3-cerere.jpg")}${muLab("Cererea în căsătorie (de probă)","Lacul Como · septembrie 2024","„Pune mâna aici, să se vadă frumos inelul.” Cu lacul Como în spate, scopul a fost fentarea publicului. Publicul a fost fentat cu succes.")}`, "travel"),
+    muP(2, "Artă contemporană. Nu le mâncați, vă rog.",
+      `${muFrame("muzeu/sevilla-4-portocale.jpg")}${muLab("„Bobi și Diuța”, sculptură în citrice","Sevilla · primăvara 2025 · artist necunoscut","Găsite într-un parc din Sevilla. În stânga, Bobi: ochi mari, sprâncene expresive. În dreapta, Diuța: foarte mulțumită de sine. Asemănarea cu subiecții e izbitoare.")}`, "travel"),
+    muP(3, "Sala Vieții de zi cu zi. Atenție, urmează exponate cu un grad ridicat de dulceață.",
+      `${muCase("cake", MU_SVG.cake)}${muLab("Cheesecake cu glazură de zmeură","Ziua lui Bobi · cofetăria Diuța","Suspectat inițial că ar fi fost cumpărat, atât de bine arăta. Expertiza a confirmat: făcut de Diuța.","Atinge vitrina →")}`, "daily"),
+    muP(3, "O tehnică fotografică brevetată. Nimeni n-a reușit s-o copieze.",
+      `${muFrame("muzeu/sevilla-1-noi.jpg")}${muLab("„Unghiul Diuța”","Tehnică fotografică brevetată","Telefonul ținut sus, deasupra. Privirea de bebeluș mic, în sus, spre ecran. Efect asupra lui Bobi: devastator. De fiecare dată.")}`, "daily"),
+    muP(3, "Colecția cu cele mai multe vizualizări din muzeu.",
+      `<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">${["paris-3-pantheon","sevilla-3-plaza","mallorca-2-botic"].map(f=>muFrame("muzeu/"+f+".jpg",true)).join("")}</div>
+       ${muLab("Boticul de-a lungul timpului","Colecție permanentă · 2023–2025","Paris: Bobi. Sevilla: Diuța. Palma: Diuța.<br><b>Scor: Bobi 1 – Diuța 2.</b> Competiția continuă.")}`, "daily"),
+    muP(3, "Aici a fost un exponat. A fost… împrumutat.",
+      `<div class="mu-case"><div class="mu-glass" style="align-items:center"><div style="font:600 13px/1.3 Fraunces,serif;color:rgba(255,240,210,.8);text-align:center;padding:0 16px">[ soclu gol ]</div></div><div class="mu-ped"></div></div>
+       ${muLab("Exponat împrumutat permanent","Inima lui Bobi","Deținătoare actuală: Diuța. Muzeul a renunțat oficial la recuperare. Vezi dosarul din 9 decembrie.")}`, "daily"),
+    muP(3, "Vă rog frumos. Nu apăsați butonul ăla.",
+      `<div class="mu-red"><button id="muRed">NU<br>APĂSAȚI</button></div><div class="mu-neon" id="muNeon">Te iubesc<small>(cu b, de data asta)</small></div>
+       ${muLab("Butonul","Instalație interactivă","Nu apăsați. Serios.")}`, "daily"),
+    muP(4, "Sala de onoare. Aici vorbim mai încet. Trageți cordonul.",
+      `<div class="mu-honor-t"><small>Sala de onoare</small>13 martie 2023</div>
+       <div class="mu-rope${S.dio?" open":""}" id="muRope"><div class="post"></div><div class="rp"></div><div class="post"></div></div>
+       ${muLab("Prima întâlnire","Diorama · reconstituire","Un drum pe lângă Flonta, un pod mic peste un șanț și o cutie de sushi.", S.dio?"Atinge cordonul ca s-o revezi →":"Atinge cordonul →")}`, "honor"),
+    muP(4, "Portretul fondatorilor. Deghizarea a funcționat perfect.",
+      `${muFrame("muzeu/portret.jpg")}${muLab("Portretul fondatorilor","Primăvara 2023 · Snapchat pe hârtie digitală","Subiecții, deghizați în domni distinși cu mustață, ca să nu fie recunoscuți de paparazzi. Trandafirul de pe nasul domnului Bobi rămâne, până azi, un mister pentru istorici.")}`, "honor"),
+    muP(4, "…",
+      `<div class="mu-letter"><p>Diuța,</p><p>În seara aia am venit la tine cu gândul să închei totul. Îmi mulțumesc mie că n-am dus ideea aia până la capăt.</p><p>Și îți mulțumesc ție că ai rămas lângă mine după ce ți-am spus și că m-ai înțeles. Mi-ai dat o șansă, și s-a meritat din plin.</p><p>De atunci am construit împreună o relație atât de frumoasă. Ne înțelegem, și de fiecare dată când apare o problemă, o rezolvăm împreună.</p><p>Dacă aș fi acum cu tine la bordură, te-aș strânge tare în brațe, te-aș pupa pe frunte și aș retrăi prima noastră întâlnire exact cum a fost. N-aș schimba nimic.</p><p>La mulți ani nouă.</p><p class="sig">Bobi</p></div>`, "honor"),
+    muP(5, "Sala viitorului. Ramele sunt goale deocamdată. Dar nu pentru mult timp.",
+      `<div class="mu-fgrid" id="muFgrid"></div><div class="mu-add"><input id="muAddIn" maxlength="60" placeholder="Adaugă și tu un exponat așteptat…"><button class="mu-btn" id="muAddBtn" style="padding:8px 14px">+</button></div>`, "future"),
+    muP(6, "Magazinul muzeului. Avem un singur produs, dar e cel mai bun.",
+      `<div class="mu-shopsign">Suveniruri</div><svg class="mu-box" id="muBox" viewBox="0 0 200 210">${MU_SVG.catbox.replace(/^<svg[^>]*>|<\/svg>$/g,"")}</svg>
+       ${muLab("Pisicuța de probă","Ediție limitată · un singur exemplar", S.cat ? `Adoptată de Diuța. Nume: <b>${muEsc(S.cat)}</b>.` : "Disponibilă pentru adopție provizorie, până la sosirea pisicii adevărate.", S.cat ? "Atinge cutia ca să revezi certificatul →" : "Atinge cutia ca s-o adopți →")}`, "shop"),
+    muP(7, "Vă mulțumim pentru vizită! Lăsați-ne un mesaj în cartea de impresii.",
+      `<div class="mu-exit"><h3>Cartea de impresii</h3><p>Scrie ceva pentru curatorul principal. Mesajul devine o pagină pe care i-o poți trimite.</p></div>
+       <textarea class="mu-ta" id="muImp" placeholder="Dragă Bobi,…">${muEsc(S.imp||"")}</textarea>
+       <div style="margin-top:12px"><button class="mu-btn" id="muImpBtn">Semnează și trimite-i-o lui Bobi 📖</button></div>`, "shop")
+  ];
+}
+function muEsc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+const MU_ROOMWALL = { 1:["#3d5246","#2f4136"], 2:["#2a3a5c","#1f2c47"], 3:["#5a2f36","#47242a"] };
+
+let muPanelsData = [], muIdx = 0;
+function muBuild(){
+  muPanelsData = muPanels();
+  muHall.innerHTML = muPanelsData.map((p,i)=>{ const w = MU_ROOMWALL[p.room];
+    return `<section class="mu-p ${p.cls}" data-i="${i}" ${w?`style="--wall:${w[0]};--wall2:${w[1]}"`:""}><div class="mu-spot"></div><div class="mu-in">${p.html}</div></section>`; }).join("");
+  document.getElementById("muDots").innerHTML = muPanelsData.map(()=>"<i></i>").join("");
+  muRenderFuture();
+}
+function muRenderFuture(){
+  const g = document.getElementById("muFgrid"); if (!g) return;
+  const base = [["🏔️","Norvegia","Vacanța din nord"],["🏡","Apartamentul nostru","Unul drăguț"],["🚗","Turul Europei","Cu prima noastră mașină (model: necunoscut)"],["🐱","Pisicuța","Copilașul casei"]];
+  g.innerHTML = base.concat(muS().w.map(w=>["✍️",muEsc(w),"Propus de Diuța"])).map(b=>`<div class="mu-ff"><div class="fr"><div>${b[0]}</div></div><div class="tg"><b>${b[1]}</b>${b[2]}<br><em>în curs de achiziție</em></div></div>`).join("");
+}
+/* navigare */
+let muLastT = [], muGuardAt = 0;
+function muGuard(t){ const g = document.getElementById("muGuard"); document.getElementById("muGuardT").textContent = t; g.classList.add("show"); clearTimeout(g._t); g._t = setTimeout(()=>g.classList.remove("show"), 2400); }
+function muOnScroll(){
+  const i = Math.round(muHall.scrollLeft / muHall.clientWidth); if (i === muIdx) return;
+  muIdx = i; const p = muPanelsData[i]; if (!p) return;
+  const now = Date.now(); muLastT.push(now); muLastT = muLastT.filter(t=>now - t < 1600);
+  if (muLastT.length >= 4 && now - muGuardAt > 25000){ muGuardAt = now; muGuard("Doamnă, nu alergați prin muzeu!"); }
+  muUpdateUI();
+}
+function muUpdateUI(){
+  const p = muPanelsData[muIdx];
+  document.getElementById("muPlq").innerHTML = `<small>${muIdx+1} / ${muPanelsData.length}</small>${R[p.room]}`;
+  document.querySelectorAll("#muDots i").forEach((d,k)=>d.classList.toggle("on", k<=muIdx));
+  document.getElementById("muL").hidden = muIdx === 0; document.getElementById("muR").hidden = muIdx === muPanelsData.length-1;
+  const gb = document.getElementById("muGb"); gb.classList.remove("show"); clearTimeout(gb._t);
+  gb._t = setTimeout(()=>{ gb.innerHTML = p.g; gb.classList.add("show"); }, 350);
+  const S = muS(); S.last = muIdx; save();
+}
+function muGo(d){ muHall.scrollTo({ left:(muIdx + d) * muHall.clientWidth, behavior:"smooth" }); }
+/* modale */
+function muModal(html){ const md = document.getElementById("muModal"); md.innerHTML = `<div class="mu-mbox" id="muMbox"><button class="mu-mx" aria-label="Închide">×</button>${html}</div>`; md.classList.add("show"); }
+function muModalClose(){ document.getElementById("muModal").classList.remove("show"); document.querySelectorAll(".mu-case.open").forEach(c=>c.classList.remove("open")); }
+function muExhibit(k){ const e = MU_EX[k]; muModal(`<h4>${e.h}</h4><div class="meta">${e.m}</div>${e.p.map(x=>`<p>${x}</p>`).join("")}`); }
+function muTrip(k){
+  const t = MU_TRIPS[k]; let j = 0; const md = document.getElementById("muModal");
+  const draw = ()=>{ const pc = t.pics[j];
+    md.innerHTML = `<div class="mu-pcwrap"><div class="mu-pc"><img src="${pc[0]}" alt=""><div class="st">${t.st}<b>♥</b>45 LUNI</div><div class="wr">${pc[1]}</div><div style="font:11px Fraunces,serif;color:#8a7356;margin-top:6px">${t.n} · ${t.d}</div></div>
+      <div class="mu-pcnav"><button id="muPcP" ${j===0?"style=\"visibility:hidden\"":""}>‹</button><span>${j+1} / ${t.pics.length}</span><button id="muPcN">${j===t.pics.length-1?"✓":"›"}</button></div></div>`;
+    md.classList.add("show");
+    md.querySelector("#muPcP").onclick = e=>{ e.stopPropagation(); j--; draw(); };
+    md.querySelector("#muPcN").onclick = e=>{ e.stopPropagation(); if (j===t.pics.length-1){ md.classList.remove("show"); return; } j++; draw(); };
+  };
+  draw();
+}
+/* diorama */
+let muStep = 0;
+function muDioStart(){ const st = document.getElementById("muStage"); document.getElementById("muDio").innerHTML = MU_SVG.diorama; st.classList.add("show"); muStep = 0; muDioShow(); }
+function muDioShow(){
+  const s = MU_STEPS[muStep];
+  document.getElementById("muCap").innerHTML = `<span class="n">${muStep+1} / ${MU_STEPS.length} · ${s.t}</span>${s.c}`;
+  ["dLineGlow","dBubble","dPeople","dCold","dHeart","dHome"].forEach(id=>{ const el = document.getElementById(id); if (el) el.setAttribute("opacity", s.show.includes(id) ? (id==="dLineGlow" ? .55 : 1) : 0); });
+  const car = document.getElementById("dCar"), inn = document.getElementById("dCarIn"), beam = document.getElementById("dBeam");
+  car.style.transform = `translate(${s.car}px,0)`; inn.setAttribute("transform", s.flip ? "translate(58 0) scale(-1 1)" : ""); beam.style.opacity = (s.flip || muStep>=3 && muStep<=5) ? 0 : 1;
+  document.getElementById("muNext").textContent = muStep === MU_STEPS.length-1 ? "Mergi mai departe" : "Mai departe";
+}
+/* imagini de trimis */
+async function muShareCanvas(can, name, title, msg){
+  const blob = await new Promise(r=>can.toBlob(r,"image/png")), file = new File([blob], name, { type:"image/png" });
+  try { if (navigator.canShare && navigator.canShare({ files:[file] })){ await navigator.share({ files:[file], title }); return; } } catch(err){ if (err && err.name==="AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(()=>a.remove(),1000); toast(msg);
+}
+function muWrap(ctx, text, x, y, maxW, lh){ const words = String(text).split(/\s+/); let line = "", lines = 0;
+  for (const w of words){ const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line){ ctx.fillText(line, x, y + lines*lh); lines++; line = w; } else line = t; }
+  if (line){ ctx.fillText(line, x, y + lines*lh); lines++; } return lines; }
+function muPaper(ctx, W, H){ ctx.fillStyle = "#fbf5e6"; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle = "#b08433"; ctx.lineWidth = 10; ctx.strokeRect(34,34,W-68,H-68); ctx.lineWidth = 2; ctx.strokeRect(56,56,W-112,H-112);
+  ctx.fillStyle = "#8a6420"; ctx.textAlign = "center"; ctx.font = "600 26px Fraunces, serif"; ctx.fillText("MUZEUL NAȚIONAL AL DIUȚEI ȘI AL LUI BOBI", W/2, 120); }
+function muStamp(ctx, x, y){ ctx.save(); ctx.translate(x,y); ctx.rotate(-.22); ctx.strokeStyle = "rgba(168,30,40,.75)"; ctx.fillStyle = "rgba(168,30,40,.75)"; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.arc(0,0,92,0,Math.PI*2); ctx.stroke(); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0,0,78,0,Math.PI*2); ctx.stroke();
+  ctx.textAlign = "center"; ctx.font = "700 22px Fraunces, serif"; ctx.fillText("APROBAT", 0, -4); ctx.font = "600 17px Fraunces, serif"; ctx.fillText("13.12.2026", 0, 22); ctx.fillText("♥ 45 LUNI ♥", 0, 46); ctx.restore(); }
+function muCatCanvas(ctx, cx, cy, s){
+  ctx.save(); ctx.translate(cx,cy); ctx.scale(s,s);
+  ctx.fillStyle = "#a9a29b"; ctx.beginPath(); ctx.moveTo(-34,-18); ctx.lineTo(-28,-50); ctx.lineTo(-8,-30); ctx.fill(); ctx.beginPath(); ctx.moveTo(34,-18); ctx.lineTo(28,-50); ctx.lineTo(8,-30); ctx.fill();
+  ctx.fillStyle = "#f5b5c8"; ctx.beginPath(); ctx.moveTo(-29,-24); ctx.lineTo(-26,-42); ctx.lineTo(-15,-31); ctx.fill(); ctx.beginPath(); ctx.moveTo(29,-24); ctx.lineTo(26,-42); ctx.lineTo(15,-31); ctx.fill();
+  const g = ctx.createRadialGradient(-6,-8,4,0,0,44); g.addColorStop(0,"#f3f1ee"); g.addColorStop(1,"#b9b3ad"); ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0,0,40,34,0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#2b2b2b"; ctx.beginPath(); ctx.ellipse(-14,0,7,8.5,0,0,Math.PI*2); ctx.ellipse(14,0,7,8.5,0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(-11.5,-3,2.6,0,Math.PI*2); ctx.arc(16.5,-3,2.6,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#f08aa8"; ctx.beginPath(); ctx.moveTo(-3,10); ctx.lineTo(3,10); ctx.lineTo(0,13.5); ctx.fill();
+  ctx.strokeStyle = "#6b625b"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(-20,10); ctx.lineTo(-40,7); ctx.moveTo(-20,14); ctx.lineTo(-40,17); ctx.moveTo(20,10); ctx.lineTo(40,7); ctx.moveTo(20,14); ctx.lineTo(40,17); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0,13.5); ctx.quadraticCurveTo(-4,18,-8,15.5); ctx.moveTo(0,13.5); ctx.quadraticCurveTo(4,18,8,15.5); ctx.stroke();
+  ctx.fillStyle = "#e8457f"; ctx.beginPath(); ctx.moveTo(18,-30); ctx.quadraticCurveTo(10,-46,28,-42); ctx.quadraticCurveTo(26,-32,18,-30); ctx.quadraticCurveTo(28,-24,36,-34); ctx.quadraticCurveTo(30,-44,18,-30); ctx.fill();
+  ctx.restore(); }
+async function muCert(){
+  const S = muS(); try { await document.fonts.ready; } catch(e){}
+  const W = 1080, H = 1350, can = document.createElement("canvas"); can.width = W; can.height = H; const ctx = can.getContext("2d");
+  muPaper(ctx, W, H); ctx.fillStyle = "#2a1a0c"; ctx.font = "600 62px Fraunces, serif"; ctx.fillText("Certificat de adopție", W/2, 220); ctx.font = "italic 400 40px Fraunces, serif"; ctx.fillText("provizorie", W/2, 272);
+  ctx.fillStyle = "#fbe3ec"; ctx.beginPath(); ctx.arc(W/2, 440, 120, 0, Math.PI*2); ctx.fill(); muCatCanvas(ctx, W/2, 450, 2.6);
+  ctx.fillStyle = "#3a2e22"; ctx.font = "400 34px Fraunces, serif"; ctx.fillText("Se certifică faptul că pisicuța", W/2, 640);
+  ctx.fillStyle = "#c2366f"; ctx.font = "700 120px Caveat, cursive"; ctx.fillText(S.cat, W/2, 760);
+  ctx.fillStyle = "#3a2e22"; ctx.font = "400 34px Fraunces, serif"; ctx.fillText("a fost adoptată provizoriu de Diuța.", W/2, 832);
+  ctx.font = "italic 400 30px Fraunces, serif"; ctx.fillStyle = "#6b5a44"; ctx.fillText("Valabil până la sosirea pisicii adevărate.", W/2, 900);
+  ctx.font = "600 30px Fraunces, serif"; ctx.fillStyle = "#3a2e22"; ctx.fillText("Predare: 21.12.2026, de la Bobi personal.", W/2, 952);
+  muStamp(ctx, 290, 1120);
+  ctx.strokeStyle = "#8a7356"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(650,1160); ctx.lineTo(900,1160); ctx.stroke();
+  ctx.fillStyle = "#26335e"; ctx.font = "700 76px Caveat, cursive"; ctx.fillText("Bobi", 775, 1145); ctx.fillStyle = "#8a7356"; ctx.font = "400 22px Fraunces, serif"; ctx.fillText("Curator principal", 775, 1196);
+  return can;
+}
+async function muImpCanvas(){
+  const S = muS(); try { await document.fonts.ready; } catch(e){}
+  const W = 1080, H = 1350, can = document.createElement("canvas"); can.width = W; can.height = H; const ctx = can.getContext("2d");
+  muPaper(ctx, W, H); ctx.fillStyle = "#2a1a0c"; ctx.font = "600 60px Fraunces, serif"; ctx.fillText("Cartea de impresii", W/2, 220);
+  ctx.font = "italic 400 28px Fraunces, serif"; ctx.fillStyle = "#8a7356"; ctx.fillText("Expoziția aniversară · 45 de luni · 13.12.2026", W/2, 268);
+  ctx.textAlign = "left"; ctx.fillStyle = "#26335e"; ctx.font = "500 54px Caveat, cursive";
+  let y = 360; const n = muWrap(ctx, S.imp || "…", 120, y, W-240, 62); y += n*62 + 30;
+  if (S.w.length){ ctx.fillStyle = "#8a6420"; ctx.font = "600 28px Fraunces, serif"; ctx.fillText("Exponate noi propuse pentru sala viitorului:", 120, Math.min(y, 1050)); y = Math.min(y, 1050) + 46;
+    ctx.fillStyle = "#3a2e22"; ctx.font = "400 30px Fraunces, serif"; S.w.slice(0,4).forEach(w=>{ ctx.fillText("• " + w, 140, y); y += 42; }); }
+  ctx.textAlign = "center"; ctx.fillStyle = "#26335e"; ctx.font = "700 64px Caveat, cursive"; ctx.fillText("Diuța", 820, 1230); ctx.fillStyle = "#8a7356"; ctx.font = "400 22px Fraunces, serif"; ctx.fillText("Vizitator VIP · Nº 45", 820, 1268);
+  return can;
+}
+async function muAdopt(){
+  const S = muS();
+  if (S.cat){ const can = await muCert(); muModal(`<h4>Certificatul tău</h4><div class="meta">Pisicuța ${muEsc(S.cat)}</div><img class="mu-cert" src="${can.toDataURL("image/jpeg",.9)}" alt=""><button class="mu-btn" id="muCertSh">Salvează certificatul 📜</button>`);
+    document.getElementById("muCertSh").onclick = e=>{ e.stopPropagation(); muShareCanvas(can, "certificat-adoptie.png", "Certificat de adopție", "📜 Certificatul s-a salvat."); }; return; }
+  muModal(`<h4>Adopție provizorie</h4><div class="meta">Magazinul muzeului</div><p>Această pisicuță își caută o stăpână până sosește pisica adevărată, cea din sala viitorului.</p><p>Cum o cheamă?</p><input class="mu-name" id="muCatIn" maxlength="18" placeholder="Numele pisicuței"><button class="mu-btn" id="muCatOk">Adopt 🐾</button>`);
+  document.getElementById("muCatOk").onclick = async e=>{ e.stopPropagation(); const v = document.getElementById("muCatIn").value.trim(); if (!v){ document.getElementById("muCatIn").focus(); return; }
+    S.cat = v; save(); const r = e.target.getBoundingClientRect(); confetti(r.left + r.width/2, r.top, 80); muBuildKeep(); muAdopt(); };
+}
+function muBuildKeep(){ const i = muIdx; muBuild(); muHall.scrollLeft = i * muHall.clientWidth; muIdx = i; muUpdateUI(); }
+/* evenimente */
+MU.addEventListener("click", e=>{
+  if (e.target.closest(".mu-mx") || e.target.id === "muModal"){ muModalClose(); return; }
+  const ex = e.target.closest("[data-ex]"); if (ex){ const c = ex.closest(".mu-case"); if (c){ c.classList.add("open"); setTimeout(()=>muExhibit(ex.dataset.ex), 550); } else muExhibit(ex.dataset.ex); return; }
+  const tr = e.target.closest("[data-trip]"); if (tr){ muTrip(tr.dataset.trip); return; }
+  if (e.target.closest("#muRope")){ const r = document.getElementById("muRope"); r.classList.add("open"); setTimeout(muDioStart, 700); return; }
+  if (e.target.id === "muRed"){ const p = e.target.closest(".mu-p"); p.classList.remove("alarm"); void p.offsetWidth; p.classList.add("alarm"); muGuard("Doamnă!! Scria clar „NU APĂSAȚI”!");
+    setTimeout(()=>document.getElementById("muNeon").classList.add("on"), 1500); return; }
+  if (e.target.closest("#muBox")){ muAdopt(); return; }
+  if (e.target.id === "muAddBtn"){ const inp = document.getElementById("muAddIn"), v = inp.value.trim(); const S = muS(); if (!v) return; if (S.w.length >= 6){ toast("Sala viitorului e plină. Deocamdată. ✨"); return; }
+    S.w.push(v); save(); inp.value = ""; muRenderFuture(); toast("🖼️ Exponat nou adăugat în sala viitorului"); return; }
+  if (e.target.id === "muImpBtn"){ const S = muS(); S.imp = document.getElementById("muImp").value.trim(); save(); if (!S.imp){ document.getElementById("muImp").focus(); return; }
+    muImpCanvas().then(can=>muShareCanvas(can, "carte-de-impresii.png", "Cartea de impresii", "📖 Pagina s-a salvat. Trimite-i-o lui Bobi!")); return; }
+});
+document.getElementById("muNext").addEventListener("click", e=>{ e.stopPropagation();
+  if (muStep < MU_STEPS.length-1){ muStep++; muDioShow(); return; }
+  document.getElementById("muStage").classList.remove("show"); const S = muS(); S.dio = true; save(); setTimeout(()=>muGo(1), 300); });
+document.getElementById("muTicket").addEventListener("click", e=>{ e.stopPropagation(); const t = e.currentTarget; if (t.classList.contains("torn")) return;
+  t.classList.add("torn"); const r = t.getBoundingClientRect(); confetti(r.right - 40, r.top + 30, 40);
+  setTimeout(()=>{ document.getElementById("muEntry").classList.add("gone"); const S = muS(); S.in = true; save(); muUpdateUI(); }, 900); });
+muHall.addEventListener("scroll", ()=>requestAnimationFrame(muOnScroll), { passive:true });
+document.getElementById("muL").addEventListener("click", e=>{ e.stopPropagation(); muGo(-1); });
+document.getElementById("muR").addEventListener("click", e=>{ e.stopPropagation(); muGo(1); });
+document.getElementById("muClose").addEventListener("click", e=>{ e.stopPropagation(); closeMuseum(); });
+addEventListener("keydown", e=>{ if (!MU.classList.contains("show")) return; if (e.key==="Escape") closeMuseum(); if (e.key==="ArrowRight") muGo(1); if (e.key==="ArrowLeft") muGo(-1); });
+addEventListener("resize", ()=>{ if (MU.classList.contains("show")) muHall.scrollLeft = muIdx * muHall.clientWidth; });
+function openMuseum(){
+  const S = muS(); MU.classList.add("show"); muBuild(); muIdx = 0;
+  const en = document.getElementById("muEntry"), tk = document.getElementById("muTicket");
+  if (S.in){ en.style.display = "none"; muIdx = Math.min(S.last||0, muPanelsData.length-1); requestAnimationFrame(()=>{ muHall.scrollLeft = muIdx * muHall.clientWidth; muUpdateUI(); }); }
+  else { en.style.display = ""; en.classList.remove("gone"); tk.classList.remove("torn"); muUpdateUI(); }
+}
+function closeMuseum(){ MU.classList.remove("show"); muModalClose(); document.getElementById("muStage").classList.remove("show"); }
+
 /* ---------- toast ---------- */
 const toastEl = document.getElementById("toast"); let toastT;
 function toast(msg){ toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(()=>toastEl.classList.remove("show"), 2600); }
@@ -3723,7 +4284,7 @@ function burst(x, y, n, glyphs){
   }
 }
 document.addEventListener("pointerdown", e=>{
-  if (e.target.closest(".gift, .letter, .ticket, .wcard, .qcard, .fwrap, .fzoom, .nwrap, .gwrap, .vwrap, .rwrap, .ctwrap, .ct-bonus, .cert-ov, .dwrap, .interro, .twrap, #xp, #tama, #tamaFab, h1")) return;
+  if (e.target.closest(".gift, .letter, .ticket, .wcard, .qcard, .fwrap, .fzoom, .nwrap, .gwrap, .vwrap, .rwrap, .ctwrap, .ct-bonus, .cert-ov, .dwrap, .interro, .twrap, #xp, #tama, #tamaFab, #mus, h1")) return;
   burst(e.clientX, e.clientY, 9, ["❄","✦","❅","♥"]);
 });
 
