@@ -1310,7 +1310,16 @@ button.claim{border:0;cursor:pointer}
 .mu-arr.l{left:4px}.mu-arr.r{right:4px}
 .mu-arr[hidden]{display:none}
 .mu-guide{position:absolute;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:26;display:flex;align-items:center;gap:10px;pointer-events:none}
-.mu-guide svg{width:48px;height:48px;flex:0 0 48px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+.mu-guide .med{position:relative;width:48px;height:48px;flex:0 0 48px;pointer-events:none}
+.mu-guide .med>svg:first-child{width:48px;height:48px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+.mu-guide .ring{position:absolute;left:-4px;top:-4px;width:56px;height:56px;transform:rotate(-90deg);pointer-events:none}
+.mu-guide .ring circle{fill:none;stroke:#f1d58f;stroke-width:2.4;stroke-dasharray:163.4;stroke-dashoffset:163.4;stroke-linecap:round;transition:stroke-dashoffset .3s linear}
+.mu-guide .pl{position:absolute;right:-5px;bottom:-5px;width:21px;height:21px;border-radius:50%;background:#8a2a2a;color:#fff;font-size:9px;display:none;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,.5);font-family:system-ui,sans-serif}
+.mu-guide.has .med{pointer-events:auto;cursor:pointer}
+.mu-guide.has .pl{display:flex}
+.mu-guide.has:not(.playing) .med{animation:muPulse 2.2s ease-in-out infinite}
+@keyframes muPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.mu-gb .lis{display:block;font-style:normal;font-size:11.5px;color:#f1d58f;margin-top:3px}
 .mu-gb{flex:1;max-width:300px;background:rgba(20,14,11,.84);border:1px solid rgba(233,207,143,.3);border-radius:4px;padding:7px 11px;font-size:13px;line-height:1.35;color:#efe4cc;font-style:italic;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
 .mu-gb.show{opacity:1;transform:none}
 .mu-gb .who{display:block;font-style:normal;font-size:11px;color:var(--brass2);margin-bottom:1px}
@@ -2179,13 +2188,13 @@ Te iubesc tare, tare și îți doresc un advent calendar drăguț!</p>
   <div class="mu-top"><div class="mu-plq" id="muPlq"></div><div class="mu-prog"><i id="muProg"></i></div></div>
   <button class="mu-arr l" id="muL" aria-label="Înapoi">‹</button>
   <button class="mu-arr r" id="muR" aria-label="Înainte">›</button>
-  <div class="mu-guide"><svg viewBox="0 0 48 48" aria-hidden="true">
+  <div class="mu-guide" id="muGuide"><div class="med" id="muMed" role="button" aria-label="Audioghid"><svg viewBox="0 0 48 48" aria-hidden="true">
     <defs><radialGradient id="mgB" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fbe7b0"/><stop offset=".55" stop-color="#c9a45c"/><stop offset="1" stop-color="#7a5a1e"/></radialGradient></defs>
     <circle cx="24" cy="24" r="23" fill="url(#mgB)"/><circle cx="24" cy="24" r="19.5" fill="#1f1813"/><circle cx="24" cy="24" r="19.5" fill="none" stroke="#e9cf8f" stroke-width=".8"/>
     <g fill="none" stroke="#e9cf8f" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
       <path d="M13 29 Q15 17 25 17 Q35 17 37 29 Z"/><path d="M19 29 Q20 22 25 22 Q30 22 31 29"/><path d="M25 17 V22 M16.5 22.5 L20 24 M33.5 22.5 L30 24"/>
       <path d="M13 29 Q10 29 9 26 Q8 22 11.5 21.5 Q14.5 21.5 15 25"/><circle cx="10.8" cy="24.2" r="1.7"/><circle cx="14.2" cy="24.6" r="1.7"/>
-      <path d="M17 29 L16 32.5 M33 29 L34 32.5 M37 29 Q40 29 40.5 27"/></g></svg>
+      <path d="M17 29 L16 32.5 M33 29 L34 32.5 M37 29 Q40 29 40.5 27"/></g></svg><svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" id="muRing"/></svg><span class="pl" id="muPl">▶</span></div>
     <div class="mu-gb" id="muGb"></div></div>
   <div class="mu-guard" id="muGuard"><small>Paznicul muzeului</small><span id="muGuardT"></span></div>
   <div class="mu-modal" id="muModal"></div>
@@ -4088,6 +4097,18 @@ function muPanels(){
        <div style="margin-top:14px"><button class="mu-btn" id="muImpBtn">Semnează și trimite-i-o lui Bobi</button></div>`)
   ];
 }
+const MU_KEYS = ["intro","iunesc","cadou","bordura","valize","mare","cerere","portocale","cheesecake","unghi","botic","furat","buton","onoare","portret","scrisoare","viitor","magazin","iesire"];
+const MU_AUDIO = {};
+const muAud = new Audio(); muAud.preload = "none"; let muAuto = false, muVolHint = false;
+function muAudSet(){ const g = document.getElementById("muGuide"), f = MU_AUDIO[MU_KEYS[muIdx]];
+  muAud.pause(); g.classList.remove("playing"); document.getElementById("muPl").textContent = "▶"; document.getElementById("muRing").style.strokeDashoffset = 163.4;
+  g.classList.toggle("has", !!f); if (!f) return; muAud.src = f; if (muAuto) muAudPlay(); }
+function muAudPlay(){ const g = document.getElementById("muGuide"); muAud.play().then(()=>{ g.classList.add("playing"); document.getElementById("muPl").textContent = "❚❚";
+  if (!muVolHint){ muVolHint = true; toast("Dă volumul mai tare ca să-l auzi pe Bobi 🔊"); } }).catch(()=>{}); }
+muAud.addEventListener("timeupdate", ()=>{ if (muAud.duration) document.getElementById("muRing").style.strokeDashoffset = 163.4 * (1 - muAud.currentTime / muAud.duration); });
+muAud.addEventListener("ended", ()=>{ document.getElementById("muGuide").classList.remove("playing"); document.getElementById("muPl").textContent = "▶"; });
+document.getElementById("muMed").addEventListener("click", e=>{ e.stopPropagation(); if (!MU_AUDIO[MU_KEYS[muIdx]]) return;
+  if (muAud.paused){ muAuto = true; muAudPlay(); } else { muAud.pause(); muAuto = false; document.getElementById("muGuide").classList.remove("playing"); document.getElementById("muPl").textContent = "▶"; } });
 let muPanelsData = [], muIdx = 0;
 function muBuild(){
   muPanelsData = muPanels();
@@ -4114,7 +4135,9 @@ function muUpdateUI(){
   document.getElementById("muProg").style.width = ((muIdx+1)/muPanelsData.length*100) + "%";
   document.getElementById("muL").hidden = muIdx === 0; document.getElementById("muR").hidden = muIdx === muPanelsData.length-1;
   const gb = document.getElementById("muGb"); gb.classList.remove("show"); clearTimeout(gb._t);
-  gb._t = setTimeout(()=>{ gb.innerHTML = `<span class="who">Shumi, ghidul muzeului</span>${p.g}`; gb.classList.add("show"); }, 350);
+  const hasA = !!MU_AUDIO[MU_KEYS[muIdx]];
+  gb._t = setTimeout(()=>{ gb.innerHTML = `<span class="who">Shumi, ghidul muzeului</span>${p.g}${hasA && !muAuto ? `<span class="lis">Atinge medalionul ca să-l asculți pe Bobi.</span>` : ""}`; gb.classList.add("show"); }, 350);
+  muAudSet();
   const S = muS(); S.last = muIdx; save();
 }
 function muGo(d){ muHall.scrollTo({ left:(muIdx + d) * muHall.clientWidth, behavior:"smooth" }); }
@@ -4235,7 +4258,7 @@ function openMuseum(){
   if (S.in){ en.style.display = "none"; muIdx = Math.min(S.last||0, muPanelsData.length-1); requestAnimationFrame(()=>{ muHall.scrollLeft = muIdx * muHall.clientWidth; muUpdateUI(); }); }
   else { en.style.display = ""; en.classList.remove("gone"); tk.classList.remove("torn"); muUpdateUI(); }
 }
-function closeMuseum(){ MU.classList.remove("show"); muModalClose(); cancelAnimationFrame(muCarAnim); document.getElementById("muStage").classList.remove("show"); }
+function closeMuseum(){ muAud.pause(); muAuto = false; MU.classList.remove("show"); muModalClose(); cancelAnimationFrame(muCarAnim); document.getElementById("muStage").classList.remove("show"); }
 
 /* ---------- toast ---------- */
 const toastEl = document.getElementById("toast"); let toastT;
