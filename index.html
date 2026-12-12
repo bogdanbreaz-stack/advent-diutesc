@@ -1294,11 +1294,11 @@ button.claim{border:0;cursor:pointer}
 .mu-frame img{display:block;max-width:min(250px,66vw);max-height:min(300px,38vh);object-fit:cover}
 .mu-frame.sm{padding:7px}.mu-frame.sm>div{padding:4px}.mu-frame.sm img{width:96px;height:118px}
 .mu-case{position:relative;display:flex;flex-direction:column;align-items:center;cursor:pointer}
-.mu-glass{position:relative;width:230px;height:200px;border:1px solid rgba(230,240,245,.45);border-bottom:0;
-  background:linear-gradient(105deg,rgba(255,255,255,.14) 0 8%,rgba(255,255,255,.02) 9% 62%,rgba(255,255,255,.08) 63% 66%,rgba(255,255,255,.01) 67%),radial-gradient(70% 80% at 50% 100%,#3a1420,#1c0a10);
-  box-shadow:inset 0 -30px 40px rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center;transition:transform .9s cubic-bezier(.3,.8,.3,1)}
-.mu-case.open .mu-glass{transform:translateY(-30px)}
-.mu-glass svg{width:206px;margin-bottom:6px}
+.mu-vit{position:relative;width:230px;height:200px}
+.mu-obj{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(70% 80% at 50% 100%,#3a1420,#1c0a10);box-shadow:inset 0 -30px 40px rgba(0,0,0,.35)}
+.mu-glass{position:absolute;inset:0;border:1px solid rgba(230,240,245,.45);border-bottom:0;background:linear-gradient(105deg,rgba(255,255,255,.14) 0 8%,rgba(255,255,255,.02) 9% 62%,rgba(255,255,255,.08) 63% 66%,rgba(255,255,255,.01) 67%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);transition:transform .9s cubic-bezier(.3,.8,.3,1),opacity .9s}
+.mu-case.open .mu-glass{transform:translateY(-46px);opacity:.75}
+.mu-obj svg{width:206px;margin-bottom:6px}
 .mu-ped{width:250px;height:60px;background:linear-gradient(90deg,#cfc6b4,#f2ede2 45%,#d9d0bf 60%,#b8ae9a);box-shadow:0 14px 22px rgba(0,0,0,.55);position:relative}
 .mu-ped::before{content:"";position:absolute;left:-7px;right:-7px;top:-7px;height:8px;background:linear-gradient(90deg,#d8d0bf,#f6f2ea 45%,#cdc4b1)}
 .mu-hint{margin-top:10px;font-size:12px;color:rgba(233,207,143,.8);font-style:italic}
@@ -1414,7 +1414,7 @@ button.claim{border:0;cursor:pointer}
 .mu-exit{text-align:center;color:var(--parch);max-width:310px}
 .mu-exit h3{font-size:25px;margin:0 0 6px;font-weight:400}
 .mu-exit p{font-size:14px;line-height:1.5;opacity:.85;margin:0 0 14px;font-style:italic}
-@media (max-height:700px){.mu-glass{height:168px}.mu-frame img{max-height:32vh}.mu-in{padding-top:64px}}
+@media (max-height:700px){.mu-vit{height:168px}.mu-frame img{max-height:32vh}.mu-in{padding-top:64px}}
 @media (prefers-reduced-motion:reduce){#mus *{animation:none!important;transition:none!important}}
 
 /* ---------- toast ---------- */
@@ -4023,7 +4023,7 @@ const MU_EX = {
 function muP(room, g, html, cls){ return { room, g, html, cls:cls||"" }; }
 function muLab(h, m, p, more){ return `<div class="mu-lab"><h3>${h}</h3><div class="meta">${m}</div><p>${p}</p>${more?`<span class="more">${more}</span>`:""}</div>`; }
 function muFrame(src, sm){ return `<div class="mu-frame${sm?" sm":""}"><div><img src="${src}" alt="" loading="lazy" decoding="async"></div></div>`; }
-function muCase(key, svg){ return `<div class="mu-case" data-ex="${key}"><div class="mu-glass">${svg}</div><div class="mu-ped"></div><div class="mu-hint">Atinge vitrina</div></div>`; }
+function muCase(key, svg){ return `<div class="mu-case" data-ex="${key}"><div class="mu-vit"><div class="mu-obj">${svg}</div><div class="mu-glass"></div></div><div class="mu-ped"></div><div class="mu-hint">Atinge vitrina</div></div>`; }
 const R = ["Holul de intrare","Sala I, Începuturile","Sala II, Călătorii","Sala III, Viața de zi cu zi","Sala de onoare","Sala viitorului","Magazinul muzeului","Ieșirea"];
 const MU_WALL = { 0:["#3a2a2a","#281c1c"], 1:["#3b4031","#2b2f23"], 2:["#2a3346","#1d2433"], 3:["#4a2228","#35171c"], 4:["#24161c","#160d11"], 5:["#4a463c","#36332b"], 6:["#2c3b39","#1f2a29"], 7:["#3a2a2a","#281c1c"] };
 function muEsc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
@@ -4064,7 +4064,7 @@ function muPanels(){
       `<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">${["paris-3-pantheon","sevilla-3-plaza","mallorca-2-botic"].map(f=>muFrame("muzeu/"+f+".jpg",true)).join("")}</div>
        ${muLab("Boticul de-a lungul timpului","Colecție permanentă, 2023–2025","Paris: Bobi. Sevilla: Diuța. Palma: Diuța. Scor: Bobi 1, Diuța 2. Competiția continuă.")}`),
     muP(3, "Aici a fost un exponat. A fost… împrumutat.",
-      `<div class="mu-case"><div class="mu-glass" style="align-items:center"><div style="font-style:italic;font-size:13px;color:rgba(233,207,143,.7);text-align:center;padding:0 20px">soclu gol</div></div><div class="mu-ped"></div></div>
+      `<div class="mu-case"><div class="mu-vit"><div class="mu-obj" style="align-items:center"><div style="font-style:italic;font-size:13px;color:rgba(233,207,143,.7)">soclu gol</div></div><div class="mu-glass"></div></div><div class="mu-ped"></div></div>
        ${muLab("Exponat împrumutat permanent","Inima lui Bobi","Deținătoare actuală: Diuța. Muzeul a renunțat oficial la recuperare. Vezi dosarul din 9 decembrie.")}`),
     muP(3, "Vă rog frumos. Nu apăsați butonul ăla.",
       `<div class="mu-red"><button id="muRed">Nu<br>apăsați</button></div><div class="mu-neon" id="muNeon">Te iubesc<small>(cu b, de data asta)</small></div>
