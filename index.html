@@ -3897,7 +3897,7 @@ addEventListener("keydown", e=>{ if (e.key==="Escape" && TM.classList.contains("
 tmFabUpdate(); setInterval(tmFabUpdate, 60000);
 
 /* ---------- ziua 13: Muzeul Național al Diuței și al lui Bobi ---------- */
-const MUSEUM_READY = new URLSearchParams(location.search).has("preview");
+const MUSEUM_READY = true;
 const MU = document.getElementById("mus"), muHall = document.getElementById("muHall");
 function muS(){ if (!state.m13) state.m13 = { in:false, w:[], cat:"", imp:"" }; return state.m13; }
 const INK = "#24140c";
