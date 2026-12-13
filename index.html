@@ -4608,7 +4608,7 @@ function esPaint(){
     if (k === "⌫"){ code = code.slice(0,-1); show(); return; }
     if (k === "✓" || code.length === 4){ if (k !== "✓") return; }
     if (k !== "✓"){ code += k; show(); if (code.length < 4) return; }
-    if (code === "2704"){ disp.style.color = "#7dff9a"; disp.textContent = "OPEN";
+    if (code === "2708"){ disp.style.color = "#7dff9a"; disp.textContent = "OPEN";
       setTimeout(()=>{ esZoom(`<div class="es-zt">Seiful s-a deschis</div><div class="es-zs">Înăuntru e o lanternă ciudată, cu lumină violet.</div><div class="es-safe-open">${ES_ICON.uv.replace("<svg ","<svg width=\"110\" height=\"110\" ")}</div><button class="es-btn" id="esTakeUv" style="margin-top:20px">Ia lanterna</button>`);
         document.getElementById("esTakeUv").onclick = e=>{ e.stopPropagation(); esZoomClose(); esGain("safe", "Lanternă UV. Arată ce nu se vede la lumină."); }; }, 700); }
     else { disp.style.color = "#ff6b6b"; disp.textContent = "EROARE"; esShake(document.getElementById("esSafe")); setTimeout(()=>{ disp.style.color = ""; code = ""; show(); }, 900); } }));
@@ -4721,7 +4721,7 @@ function esDoor(){
 const ES_HINTS = [
   ["key1", ["Începe cu bradul. Bileții de lângă el îți spun ce caută.","Globurile, în ordinea: S-H-A-K-S-H-U-K-A."]],
   ["photo", ["Ai o cheiță. Ce mobilă din cameră are o gaură de cheie mică?","Sertarul de sus al biroului. Apoi trage bucățile pozei în ramă."]],
-  ["safe", ["Poza are ceva scris pe spate. Iar seifurile stau, de obicei, în spatele tablourilor.","Atinge tabloul de deasupra șemineului. Cifrul e ziua lui Bobi: 2704."]],
+  ["safe", ["Poza are ceva scris pe spate. Iar seifurile stau, de obicei, în spatele tablourilor.","Atinge tabloul de deasupra șemineului. Cifrul e ziua lui Bobi: 2708."]],
   ["uv", ["O lanternă UV arată doar pe întuneric. Ce sursă de lumină poți stinge?","Stinge veioza de pe birou și plimbă degetul pe peretele cu fereastra, între fereastră și ceas."]],
   ["fridge", ["Mesajul de pe perete te trimite la frigider. Unde mâncați sushi?","Magneții, în ordinea R-Y-I-O."]],
   ["winkey", ["Biletul din frigider zice să te uiți sub covor.","Atinge covorul. Lacătul trapei: MATCHATY."]],
