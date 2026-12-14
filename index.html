@@ -4900,7 +4900,7 @@ function closeDay14(){ esZoomClose(); esLight(); ES.classList.remove("show"); }
 addEventListener("keydown", e=>{ if (e.key==="Escape" && ES.classList.contains("show")) closeDay14(); });
 
 /* ---------- ziua 15: Diuța Wrapped ---------- */
-const D15_READY = new URLSearchParams(location.search).has("preview");
+const D15_READY = true;
 const WR = document.getElementById("wrap");
 const WR_CAP = `<svg viewBox="0 0 160 120"><path d="M80 10 L156 44 L80 78 L4 44Z" fill="#1a1a2a"/><path d="M80 10 L156 44 L80 78 L4 44Z" fill="none" stroke="#3a3a5a" stroke-width="2"/><path d="M36 58 V86 Q80 108 124 86 V58 L80 78Z" fill="#23233a"/><path d="M80 44 L132 56 V92" stroke="#ffd25f" stroke-width="3" fill="none"/><circle cx="132" cy="96" r="6" fill="#ffd25f"/><path d="M128 98 l-3 16 M132 100 v16 M136 98 l3 16" stroke="#ffd25f" stroke-width="2.4"/><circle cx="80" cy="44" r="4" fill="#ffd25f"/></svg>`;
 const WR_NIGHT = `<svg class="wr-night" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="wrSky" y1="0" y2="1"><stop offset="0" stop-color="#050a24"/><stop offset=".6" stop-color="#152060"/><stop offset="1" stop-color="#2a2a6a"/></linearGradient><linearGradient id="wrWat" y1="0" y2="1"><stop offset="0" stop-color="#1a2458"/><stop offset="1" stop-color="#05081a"/></linearGradient></defs>
