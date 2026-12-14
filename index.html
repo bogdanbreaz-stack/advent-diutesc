@@ -1546,6 +1546,38 @@ button.claim{border:0;cursor:pointer}
 .es-intro.gone{display:none}
 @media (prefers-reduced-motion:reduce){#esc *{animation:none!important;transition:none!important}}
 
+/* ---------- ziua 15: Diuța Wrapped ---------- */
+#wrap{position:fixed;inset:0;z-index:60;display:none;overflow:hidden;background:#111;font-family:Fredoka,system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
+#wrap.show{display:block}
+.wr-x{position:absolute;top:max(22px,calc(env(safe-area-inset-top) + 14px));right:12px;z-index:20;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.25);color:#fff;font-size:20px;line-height:36px;cursor:pointer}
+.wr-bars{position:absolute;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;z-index:20;display:flex;gap:4px}
+.wr-bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.wr-bars i b{display:block;height:100%;width:0;background:#fff}
+.wr-s{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:70px 28px 60px;box-sizing:border-box;overflow:hidden}
+.wr-s.on{display:flex}
+.wr-s>*{position:relative;z-index:2}
+.wr-blob{position:absolute;border-radius:50%;filter:blur(2px);z-index:1;animation:wrFloat 9s ease-in-out infinite}
+@keyframes wrFloat{50%{transform:translate(20px,-30px) scale(1.08)}}
+.wr-k{font-size:15px;font-weight:600;opacity:.85;margin-bottom:10px}
+.wr-h{font-size:38px;font-weight:700;line-height:1.05;letter-spacing:-.5px}
+.wr-big{font-size:120px;font-weight:700;line-height:.9;letter-spacing:-4px}
+.wr-p{font-size:18px;line-height:1.35;margin-top:14px;font-weight:500;opacity:.95}
+.wr-sm{font-size:14px;opacity:.75;margin-top:10px}
+.wr-s.on .wr-in{animation:wrIn .7s cubic-bezier(.2,.9,.3,1) both}
+.wr-s.on .wr-in.d1{animation-delay:.25s}.wr-s.on .wr-in.d2{animation-delay:.6s}.wr-s.on .wr-in.d3{animation-delay:1s}.wr-s.on .wr-in.d4{animation-delay:1.4s}.wr-s.on .wr-in.d5{animation-delay:1.8s}
+@keyframes wrIn{from{opacity:0;transform:translateY(24px)}}
+.wr-list{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.wr-list div{display:flex;align-items:center;gap:14px;font-size:21px;font-weight:600}
+.wr-list b{font-size:30px;width:34px;opacity:.6}
+.wr-list small{display:block;font-size:13px;font-weight:500;opacity:.75}
+.wr-tap{position:absolute;top:0;bottom:0;z-index:10;width:35%}
+.wr-tap.l{left:0}.wr-tap.r{right:0;width:65%}
+.wr-card{width:min(320px,86vw);align-self:center;border-radius:22px;padding:22px 20px;background:linear-gradient(160deg,#ff5f8f,#8a3ab0 55%,#2f2a8a);box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.wr-card h3{margin:0 0 14px;font-size:26px;line-height:1.05}
+.wr-card .g{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.wr-card .g div{font-size:12px;opacity:.85}
+.wr-card .g b{display:block;font-size:17px;opacity:1;margin-top:2px}
+.wr-btn{align-self:center;margin-top:20px;border:0;border-radius:999px;padding:13px 26px;font:700 16px Fredoka,sans-serif;background:#fff;color:#2a1a3a;cursor:pointer;z-index:12}
 /* ---------- toast ---------- */
 .toast{
   position:fixed;left:50%;bottom:28px;z-index:70;transform:translate(-50%,30px);opacity:0;
@@ -2501,6 +2533,12 @@ Te iubesc tare, tare și îți doresc un advent calendar drăguț!</p>
     <p>Moșul te-a încuiat în cămăruța lui. Ușa se deschide doar dacă îți amintești lucrurile pe care le știți doar voi doi.</p>
     <p style="font-size:13.5px;font-style:italic;color:#e9cf8f;margin-top:-8px">Atinge obiectele din cameră. Glisează ca să vezi și celălalt perete. Dacă te blochezi, ai indicii sus.</p>
     <button class="es-btn" id="esStart">Intră în cameră</button></div>
+</div>
+<div id="wrap" role="dialog" aria-modal="true" aria-label="Ziua 15: Diuța Wrapped">
+  <div class="wr-bars" id="wrBars"></div>
+  <button class="wr-x" id="wrX" aria-label="Închide">×</button>
+  <div id="wrSlides"></div>
+  <div class="wr-tap l" id="wrL"></div><div class="wr-tap r" id="wrR"></div>
 </div>
 <div class="toast" id="toast"></div>
 <canvas id="fx"></canvas>
@@ -4765,6 +4803,69 @@ function openDay14(){
 function closeDay14(){ esZoomClose(); esLight(); ES.classList.remove("show"); }
 addEventListener("keydown", e=>{ if (e.key==="Escape" && ES.classList.contains("show")) closeDay14(); });
 
+/* ---------- ziua 15: Diuța Wrapped ---------- */
+const D15_READY = new URLSearchParams(location.search).has("preview");
+const WR = document.getElementById("wrap");
+const WR_S = [
+  { bg:"linear-gradient(160deg,#1db954,#0b6b34)", b:["#b9ff5f","#0a3d20"], dur:5000, h:`<div class="wr-k wr-in">ziua 15</div><div class="wr-h wr-in d1">Diuța<br>Wrapped</div><div class="wr-p wr-in d2">Povestea ta cu Bobi, în cifre.<br>Pregătită special. Puțin exagerată.</div><div class="wr-sm wr-in d3">Atinge ca să mergi mai departe.</div>` },
+  { bg:"linear-gradient(160deg,#ff5f8f,#b0205a)", b:["#ffd25f","#6e0f3a"], h:`<div class="wr-k wr-in">Împreună de</div><div class="wr-big wr-in d1">45</div><div class="wr-h wr-in d2">de luni.</div><div class="wr-p wr-in d3">De la sushi la bordură, pe 13 martie 2023, până azi.</div><div class="wr-sm wr-in d4">Adică vreo 1.370 de zile. Bobi le-a numărat. Pe toate.</div>` },
+  { bg:"linear-gradient(160deg,#ff9a3a,#c2361a)", b:["#fff3b0","#7a1e0a"], dur:7500, h:`<div class="wr-k wr-in">Top mâncăruri</div><div class="wr-h wr-in d1">Topul vostru culinar</div><div class="wr-list">
+     <div class="wr-in d1"><b>1</b><span>Sushi de la Ryio<small>locul vostru, din când în când</small></span></div>
+     <div class="wr-in d2"><b>2</b><span>Shakshuka<small>prima dimineață, legendară</small></span></div>
+     <div class="wr-in d3"><b>3</b><span>Cheesecake cu zmeură<small>făcut de tine. Părea cumpărat.</small></span></div>
+     <div class="wr-in d4"><b>4</b><span>Pizza cu ton<small>favorita lui Bobi</small></span></div>
+     <div class="wr-in d5"><b>5</b><span>Broccoli<small>glumim. Niciodată.</small></span></div></div>` },
+  { bg:"linear-gradient(160deg,#5f8fff,#2a2a9a)", b:["#b3f0ff","#14145a"], h:`<div class="wr-k wr-in">Cuvântul anului</div><div class="wr-big wr-in d1" style="font-size:96px">bebeu</div><div class="wr-p wr-in d2">Rostit de Bobi de un număr de ori pe care matematica încă nu-l poate exprima.</div><div class="wr-sm wr-in d3">Locul 2: „puric mic”. Locul 3: „Micuțica”.</div>` },
+  { bg:"linear-gradient(160deg,#b05fff,#5a1a9a)", b:["#ffb3e6","#2a0a5a"], h:`<div class="wr-k wr-in">Statistica boticului</div><div class="wr-big wr-in d1">1.247</div><div class="wr-h wr-in d2">de boticuri.</div><div class="wr-p wr-in d3">Scorul oficial, certificat de Muzeul Național:<br><b>Diuța 2, Bobi 1.</b></div><div class="wr-sm wr-in d4">Bobi contestă. Contestația a fost respinsă.</div>` },
+  { bg:"linear-gradient(160deg,#7fd18a,#2f7a4a)", b:["#eaffd0","#14401f"], h:`<div class="wr-k wr-in">Matchaty</div><div class="wr-h wr-in d1">Ai încercat să-l convingi de</div><div class="wr-big wr-in d2">37</div><div class="wr-h wr-in d3">de ori.</div><div class="wr-p wr-in d4">Rată de succes: <b>0%</b>.<br>Dar ai perseverență. Și asta contează.</div>` },
+  { bg:"linear-gradient(160deg,#1f2a5a,#0a0f2a)", b:["#5f8fff","#ff5f8f"], h:`<div class="wr-k wr-in">Cea mai ascultată voce</div><div class="wr-h wr-in d1">Bobi, la telefon.<br>În fiecare seară.</div><div class="wr-p wr-in d2">Minute de apel luna asta: prea multe ca să încapă pe ecran.</div><div class="wr-sm wr-in d3">Recomandare personalizată: încă un apel. Diseară.</div>` },
+  { bg:"linear-gradient(160deg,#ffd25f,#e0802a)", b:["#fff","#a3401a"], txt:"#2a1a0c", h:`<div class="wr-k wr-in">Personalitatea ta</div><div class="wr-h wr-in d1">Pisicuța care cere matcha și face cel mai bun cheesecake.</div><div class="wr-p wr-in d2">Trăsături dominante: frumoasă, încăpățânată, drăgălașă cu fața de bebeluș în sus spre telefon.</div><div class="wr-sm wr-in d3">Compatibilitate cu Bobi: 100%.</div>` },
+  { bg:"linear-gradient(160deg,#ff5f8f,#5f2aff)", b:["#ffd25f","#1a0a5a"], dur:7000, h:`<div class="wr-k wr-in">Ce urmează</div><div class="wr-h wr-in d1">Pe playlistul viitorului:</div><div class="wr-list">
+     <div class="wr-in d1"><b>♥</b><span>21 decembrie<small>Bobi acasă</small></span></div>
+     <div class="wr-in d2"><b>♥</b><span>Revelion pe acoperiș<small>cu artificiile tale</small></span></div>
+     <div class="wr-in d3"><b>♥</b><span>Norvegia<small>vacanța din nord</small></span></div>
+     <div class="wr-in d4"><b>♥</b><span>Apartamentul și pisicuța<small>copilașul casei</small></span></div></div>` },
+  { bg:"linear-gradient(160deg,#1a1030,#0a0612)", b:["#ff5f8f","#5f2aff"], dur:0, h:`<div class="wr-card wr-in"><h3>Diuța Wrapped</h3><div class="g">
+     <div>Împreună<b>45 de luni</b></div><div>Cuvântul anului<b>bebeu</b></div><div>Mâncarea nr. 1<b>Sushi, Ryio</b></div><div>Boticuri<b>1.247</b></div><div>Matchaty<b>0 din 37</b></div><div>Personalitate<b>Pisicuța cu matcha</b></div></div>
+     <div style="margin-top:16px;font-size:14px;opacity:.9">Cu dragoste, de la Bobi.</div></div><button class="wr-btn wr-in d2" id="wrSave">Salvează cardul</button>` }
+];
+let wrI = 0, wrT = 0, wrStart = 0, wrRaf = 0;
+function wrBuild(){
+  document.getElementById("wrBars").innerHTML = WR_S.map(()=>"<i><b></b></i>").join("");
+  document.getElementById("wrSlides").innerHTML = WR_S.map(s=>`<section class="wr-s" style="background:${s.bg};${s.txt?`color:${s.txt}`:""}"><span class="wr-blob" style="width:260px;height:260px;right:-80px;top:-60px;background:radial-gradient(circle,${s.b[0]}aa,transparent 70%)"></span><span class="wr-blob" style="width:320px;height:320px;left:-120px;bottom:-100px;background:radial-gradient(circle,${s.b[1]}cc,transparent 70%);animation-delay:-4s"></span>${s.h}</section>`).join("");
+}
+function wrShow(i){
+  wrI = Math.max(0, Math.min(WR_S.length-1, i));
+  document.querySelectorAll(".wr-s").forEach((s,k)=>s.classList.toggle("on", k===wrI));
+  document.querySelectorAll("#wrBars b").forEach((b,k)=>b.style.width = k < wrI ? "100%" : "0");
+  wrStart = performance.now(); cancelAnimationFrame(wrRaf);
+  const dur = WR_S[wrI].dur === undefined ? 6000 : WR_S[wrI].dur;
+  const bar = document.querySelectorAll("#wrBars b")[wrI];
+  if (!dur){ bar.style.width = "100%"; return; }
+  const tick = t=>{ const k = (t - wrStart) / dur; bar.style.width = Math.min(100, k*100) + "%"; if (k >= 1) wrShow(wrI + 1); else wrRaf = requestAnimationFrame(tick); };
+  wrRaf = requestAnimationFrame(tick);
+  if (wrI === WR_S.length-1){ setTimeout(()=>confetti(innerWidth/2, innerHeight*.3, 90), 400); state.w15 = 1; save(); }
+}
+async function wrCard(){
+  try { await document.fonts.ready; } catch(e){}
+  const W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  let g = x.createLinearGradient(0,0,W,H); g.addColorStop(0,"#ff5f8f"); g.addColorStop(.55,"#8a3ab0"); g.addColorStop(1,"#2f2a8a"); x.fillStyle = g; x.fillRect(0,0,W,H);
+  const blob = (cx,cy,r,col)=>{ const rg = x.createRadialGradient(cx,cy,0,cx,cy,r); rg.addColorStop(0,col); rg.addColorStop(1,"rgba(0,0,0,0)"); x.fillStyle = rg; x.fillRect(cx-r,cy-r,r*2,r*2); };
+  blob(900,260,420,"rgba(255,210,95,.55)"); blob(120,1700,520,"rgba(26,10,90,.7)");
+  x.fillStyle = "#fff"; x.font = "700 120px Fredoka, sans-serif"; x.fillText("Diuța", 90, 330); x.fillText("Wrapped", 90, 460);
+  x.font = "500 40px Fredoka, sans-serif"; x.globalAlpha = .85; x.fillText("Povestea ta cu Bobi, în cifre", 92, 540); x.globalAlpha = 1;
+  const items = [["Împreună","45 de luni"],["Cuvântul anului","bebeu"],["Mâncarea nr. 1","Sushi, Ryio"],["Boticuri","1.247"],["Matchaty","0 din 37"],["Personalitate","Pisicuța cu matcha"]];
+  items.forEach((it,i)=>{ const cx = 90 + (i%2)*470, cy = 720 + Math.floor(i/2)*260; x.globalAlpha = .8; x.font = "500 38px Fredoka, sans-serif"; x.fillText(it[0], cx, cy); x.globalAlpha = 1; x.font = "700 " + (it[1].length > 12 ? 52 : 66) + "px Fredoka, sans-serif"; x.fillText(it[1], cx, cy + 82); });
+  x.font = "600 44px Fredoka, sans-serif"; x.fillText("Cu dragoste, de la Bobi ♥", 90, 1620);
+  return c;
+}
+document.getElementById("wrL").addEventListener("click", e=>{ e.stopPropagation(); wrShow(wrI - 1); });
+document.getElementById("wrR").addEventListener("click", e=>{ e.stopPropagation(); if (wrI < WR_S.length-1) wrShow(wrI + 1); });
+document.getElementById("wrX").addEventListener("click", e=>{ e.stopPropagation(); closeDay15(); });
+WR.addEventListener("click", e=>{ if (e.target.id === "wrSave"){ e.stopPropagation(); wrCard().then(c=>muShareCanvas(c, "diuta-wrapped.png", "Diuța Wrapped", "Cardul s-a salvat.")); } });
+function openDay15(){ wrBuild(); WR.classList.add("show"); wrShow(0); }
+function closeDay15(){ cancelAnimationFrame(wrRaf); WR.classList.remove("show"); }
+addEventListener("keydown", e=>{ if (!WR.classList.contains("show")) return; if (e.key==="Escape") closeDay15(); if (e.key==="ArrowRight") wrShow(wrI+1); if (e.key==="ArrowLeft") wrShow(wrI-1); });
 /* ---------- toast ---------- */
 const toastEl = document.getElementById("toast"); let toastT;
 function toast(msg){ toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(()=>toastEl.classList.remove("show"), 2600); }
@@ -4822,7 +4923,7 @@ function burst(x, y, n, glyphs){
   }
 }
 document.addEventListener("pointerdown", e=>{
-  if (e.target.closest(".gift, .letter, .ticket, .wcard, .qcard, .fwrap, .fzoom, .nwrap, .gwrap, .vwrap, .rwrap, .ctwrap, .ct-bonus, .cert-ov, .dwrap, .interro, .twrap, #xp, #tama, #tamaFab, #mus, #esc, h1")) return;
+  if (e.target.closest(".gift, .letter, .ticket, .wcard, .qcard, .fwrap, .fzoom, .nwrap, .gwrap, .vwrap, .rwrap, .ctwrap, .ct-bonus, .cert-ov, .dwrap, .interro, .twrap, #xp, #tama, #tamaFab, #mus, #esc, #wrap, h1")) return;
   burst(e.clientX, e.clientY, 9, ["❄","✦","❅","♥"]);
 });
 
