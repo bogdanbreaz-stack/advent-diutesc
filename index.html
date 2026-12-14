@@ -1550,34 +1550,130 @@ button.claim{border:0;cursor:pointer}
 #wrap{position:fixed;inset:0;z-index:60;display:none;overflow:hidden;background:#111;font-family:Fredoka,system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
 #wrap.show{display:block}
 .wr-x{position:absolute;top:max(22px,calc(env(safe-area-inset-top) + 14px));right:12px;z-index:20;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.25);color:#fff;font-size:20px;line-height:36px;cursor:pointer}
-.wr-bars{position:absolute;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;z-index:20;display:flex;gap:4px}
+.wr-bars{position:absolute;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;z-index:20;display:flex;gap:3px}
 .wr-bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
 .wr-bars i b{display:block;height:100%;width:0;background:#fff}
-.wr-s{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:70px 28px 60px;box-sizing:border-box;overflow:hidden}
+.wr-s{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:74px 28px 60px;box-sizing:border-box;overflow:hidden}
 .wr-s.on{display:flex}
 .wr-s>*{position:relative;z-index:2}
-.wr-blob{position:absolute;border-radius:50%;filter:blur(2px);z-index:1;animation:wrFloat 9s ease-in-out infinite}
-@keyframes wrFloat{50%{transform:translate(20px,-30px) scale(1.08)}}
+.wr-blob{position:absolute!important;z-index:1!important;border-radius:50%;animation:wrFloat 9s ease-in-out infinite}
+@keyframes wrFloat{50%{transform:translate(24px,-34px) scale(1.1)}}
+.wr-grain{position:absolute!important;inset:0;z-index:1!important;pointer-events:none;background:url(esc/noise.png) 0 0/128px;opacity:.18;mix-blend-mode:overlay}
 .wr-k{font-size:15px;font-weight:600;opacity:.85;margin-bottom:10px}
-.wr-h{font-size:38px;font-weight:700;line-height:1.05;letter-spacing:-.5px}
-.wr-big{font-size:120px;font-weight:700;line-height:.9;letter-spacing:-4px}
+.wr-h{font-size:36px;font-weight:700;line-height:1.05;letter-spacing:-.5px}
+.wr-big{font-size:112px;font-weight:700;line-height:.9;letter-spacing:-4px;font-variant-numeric:tabular-nums}
 .wr-p{font-size:18px;line-height:1.35;margin-top:14px;font-weight:500;opacity:.95}
-.wr-sm{font-size:14px;opacity:.75;margin-top:10px}
-.wr-s.on .wr-in{animation:wrIn .7s cubic-bezier(.2,.9,.3,1) both}
-.wr-s.on .wr-in.d1{animation-delay:.25s}.wr-s.on .wr-in.d2{animation-delay:.6s}.wr-s.on .wr-in.d3{animation-delay:1s}.wr-s.on .wr-in.d4{animation-delay:1.4s}.wr-s.on .wr-in.d5{animation-delay:1.8s}
-@keyframes wrIn{from{opacity:0;transform:translateY(24px)}}
-.wr-list{margin-top:18px;display:flex;flex-direction:column;gap:10px}
-.wr-list div{display:flex;align-items:center;gap:14px;font-size:21px;font-weight:600}
-.wr-list b{font-size:30px;width:34px;opacity:.6}
-.wr-list small{display:block;font-size:13px;font-weight:500;opacity:.75}
-.wr-tap{position:absolute;top:0;bottom:0;z-index:10;width:35%}
-.wr-tap.l{left:0}.wr-tap.r{right:0;width:65%}
+.wr-sm{font-size:14px;opacity:.78;margin-top:10px}
+.wr-s.on .wr-in{animation:wrIn .8s cubic-bezier(.2,.9,.3,1) both}
+.wr-s.on .d1{animation-delay:.3s!important}.wr-s.on .d2{animation-delay:.7s!important}.wr-s.on .d3{animation-delay:1.1s!important}.wr-s.on .d4{animation-delay:1.6s!important}.wr-s.on .d5{animation-delay:2.1s!important}.wr-s.on .d6{animation-delay:2.7s!important}.wr-s.on .d7{animation-delay:3.4s!important}
+@keyframes wrIn{from{opacity:0;transform:translateY(26px)}}
+.wr-tap{position:absolute;top:0;bottom:0;z-index:10;width:33%}
+.wr-tap.l{left:0}.wr-tap.r{right:0;width:67%}
+/* intro */
+.wr-title{font-size:72px;font-weight:700;line-height:.92;letter-spacing:-2px}
+.wr-title span{display:inline-block}
+.wr-s.on .wr-title span{animation:wrLetter .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes wrLetter{from{opacity:0;transform:translateY(40px) rotate(-12deg) scale(.6)}}
+.wr-disc{position:absolute!important;right:-90px;bottom:-60px;width:300px;height:300px;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#1c1c1c 2px 4px);box-shadow:0 0 0 6px rgba(0,0,0,.2);animation:wrSpin 6s linear infinite;z-index:1!important}
+.wr-disc::after{content:"";position:absolute;inset:38%;border-radius:50%;background:radial-gradient(circle,#111 0 8%,#b9ff5f 9%)}
+@keyframes wrSpin{to{transform:rotate(360deg)}}
+/* ștampile */
+.wr-pass{margin-top:22px;position:relative;height:300px;border-radius:12px;background:#f4ead2;box-shadow:0 20px 40px rgba(0,0,0,.35);background-image:repeating-linear-gradient(180deg,transparent 0 22px,rgba(120,90,40,.12) 22px 23px)}
+.wr-pass.thud{animation:wrThud .25s}
+@keyframes wrThud{40%{transform:translateY(4px) scale(.985)}}
+.wr-st{position:absolute;padding:10px 14px;border:4px double currentColor;border-radius:10px;font-weight:700;text-align:center;line-height:1.05;opacity:0;mix-blend-mode:multiply}
+.wr-st b{display:block;font-size:26px;letter-spacing:1px}
+.wr-st small{font-size:12px;font-weight:600}
+.wr-st.c{border-radius:50%;width:122px;height:122px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0}
+.wr-s.on .wr-st{animation:wrStamp .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes wrStamp{0%{opacity:0;transform:scale(2.6) rotate(var(--r))}100%{opacity:.88;transform:scale(1) rotate(var(--r))}}
+/* absolvire */
+.wr-cap{position:absolute!important;left:50%;top:44%;width:150px;margin-left:-75px;z-index:2!important}
+.wr-s.on .wr-cap{animation:wrToss 2.4s cubic-bezier(.3,.6,.4,1) .3s both}
+@keyframes wrToss{0%{transform:translateY(160px) rotate(0)}45%{transform:translateY(-230px) rotate(540deg)}75%{transform:translateY(-40px) rotate(700deg)}100%{transform:translateY(-70px) rotate(720deg)}}
+/* harry potter */
+.wr-hp{display:flex;gap:6px;margin-top:20px}
+.wr-hp i{flex:1;height:58px;border-radius:6px;background:rgba(255,255,255,.12);position:relative;overflow:hidden;font-style:normal;font-weight:700;font-size:18px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
+.wr-hp i::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#ffd25f,#c2861a);transform:scaleY(0);transform-origin:bottom}
+.wr-hp i span{position:relative}
+.wr-s.on .wr-hp i.f::before{animation:wrFill .45s ease-out var(--d) both}
+@keyframes wrFill{to{transform:scaleY(1)}}
+.wr-bolt{position:absolute!important;right:24px;top:90px;width:70px;z-index:1!important;animation:wrBolt 2.2s infinite}
+@keyframes wrBolt{0%,88%,100%{opacity:.35}90%,94%{opacity:1;filter:drop-shadow(0 0 16px #ffd25f)}}
+/* meniu */
+.wr-menu{background:#fbf6ea;color:#2a1a0c;border-radius:6px;padding:16px 16px 14px;box-shadow:0 18px 36px rgba(0,0,0,.35);margin-top:16px;font-family:Fraunces,Georgia,serif;position:relative}
+.wr-menu::before{content:"";position:absolute;inset:6px;border:1px solid rgba(120,80,30,.3);border-radius:3px;pointer-events:none}
+.wr-menu small{font-style:italic;color:#8a6a3a;font-size:12.5px;display:block}
+.wr-menu b{display:block;font-size:19px;line-height:1.2;margin:3px 0}
+.wr-menu i{font-size:13.5px;color:#5a4630}
+.wr-s.on .wr-menu.a{animation:wrCardL .8s cubic-bezier(.2,.9,.3,1) .4s both}
+.wr-s.on .wr-menu.b{animation:wrCardR .8s cubic-bezier(.2,.9,.3,1) 2.2s both}
+@keyframes wrCardL{from{opacity:0;transform:translateX(-120%) rotate(-14deg)}to{transform:rotate(-2deg)}}
+@keyframes wrCardR{from{opacity:0;transform:translateX(120%) rotate(14deg)}to{transform:rotate(2deg)}}
+/* ponton */
+.wr-night{position:absolute!important;inset:0;z-index:1!important;width:100%;height:100%}
+.wr-tw{animation:wrTw 2.4s ease-in-out infinite}
+@keyframes wrTw{50%{opacity:.2}}
+.wr-shoot{animation:wrShoot 4s ease-in 1.2s infinite;opacity:0}
+@keyframes wrShoot{0%{opacity:0;transform:translate(0,0)}5%{opacity:1}22%{opacity:0;transform:translate(-160px,90px)}100%{opacity:0}}
+.wr-ripple{animation:wrRip 3s ease-in-out infinite}
+@keyframes wrRip{50%{transform:translateX(10px);opacity:.4}}
+/* telefoane */
+.wr-phones{display:flex;align-items:center;justify-content:center;gap:26px;margin:22px 0 6px}
+.wr-ph{width:96px;height:196px;border-radius:24px;border:5px solid #d9dde2;background:linear-gradient(160deg,#2a2f3a,#0e1118);position:relative;box-shadow:0 18px 30px rgba(0,0,0,.4)}
+.wr-ph::before{content:"";position:absolute;left:50%;top:8px;width:30px;height:8px;margin-left:-15px;border-radius:6px;background:#000}
+.wr-ph b{position:absolute;left:0;right:0;top:44%;text-align:center;font-size:34px;font-variant-numeric:tabular-nums}
+.wr-ph.old{transform:scale(.82);opacity:.55;border-color:#9aa0a8}
+.wr-s.on .wr-ph.old{animation:wrOld 1.2s ease 1.8s both}
+@keyframes wrOld{to{transform:scale(.7) translateX(-10px) rotate(-8deg);opacity:.3;filter:grayscale(1)}}
+.wr-s.on .wr-ph.new{animation:wrNew 1s cubic-bezier(.2,1.3,.4,1) .6s both}
+@keyframes wrNew{from{transform:translateY(60px) scale(.6);opacity:0}}
+.wr-arrow{font-size:34px;opacity:.8}
+/* emoji */
+.wr-em{position:absolute!important;z-index:3!important;font-size:34px;animation:wrUp 4.5s linear forwards;pointer-events:none}
+@keyframes wrUp{from{transform:translateY(0) scale(.6);opacity:0}10%{opacity:1;transform:translateY(-40px) scale(1)}to{transform:translateY(-760px) translateX(var(--dx));opacity:0}}
+.wr-pair{font-size:86px;margin-top:16px;display:flex;gap:12px}
+.wr-s.on .wr-pair span{display:inline-block;animation:wrPop .7s cubic-bezier(.2,1.6,.4,1) both}
+.wr-s.on .wr-pair span+span{animation-delay:.35s}
+@keyframes wrPop{from{transform:scale(0) rotate(-30deg)}}
+/* contoare */
+.wr-cnt{display:flex;flex-direction:column;gap:18px;margin-top:18px}
+.wr-cnt div{background:rgba(255,255,255,.12);border-radius:16px;padding:14px 16px;backdrop-filter:blur(4px)}
+.wr-cnt b{display:block;font-size:64px;line-height:1;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.wr-cnt span{font-size:16px;font-weight:600}
+.wr-cnt small{display:block;font-size:13px;opacity:.75;margin-top:2px}
+/* mlaștina */
+.wr-bog{width:100%;max-width:340px;align-self:center;margin-top:18px}
+.wr-s.on .wr-slip{animation:wrSink 3.4s cubic-bezier(.5,0,.6,1) .8s both}
+@keyframes wrSink{0%{transform:translate(0,-120px) rotate(-30deg)}30%{transform:translate(0,0) rotate(8deg)}100%{transform:translate(0,46px) rotate(14deg)}}
+.wr-bub{animation:wrBub 2.2s ease-in infinite;opacity:0}
+@keyframes wrBub{0%{opacity:0;transform:translateY(0) scale(.4)}20%{opacity:.9}100%{opacity:0;transform:translateY(-40px) scale(1.2)}}
+.wr-ploc{font-weight:700;font-size:30px;fill:#fff;opacity:0}
+.wr-s.on .wr-ploc{animation:wrPloc 1s ease 1.7s both}
+@keyframes wrPloc{0%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+/* trist */
+.wr-rain{position:absolute!important;inset:0;z-index:1!important;background-image:linear-gradient(105deg,transparent 48%,rgba(190,210,255,.35) 50%,transparent 52%);background-size:22px 70px;animation:wrRain .6s linear infinite}
+@keyframes wrRain{to{background-position:-14px 70px}}
+.wr-s.on .wr-rain{animation:wrRain .6s linear infinite,wrStop 1.6s ease 3.2s forwards}
+@keyframes wrStop{to{opacity:0}}
+.wr-warm{position:absolute!important;inset:0;z-index:1!important;background:radial-gradient(70% 50% at 50% 70%,rgba(255,180,90,.55),transparent 70%);opacity:0}
+.wr-s.on .wr-warm{animation:wrWarm 2s ease 3.4s forwards}
+@keyframes wrWarm{to{opacity:1}}
+/* cuvinte */
+.wr-words{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.wr-words b{font-size:52px;line-height:1;letter-spacing:-1.5px}
+.wr-s.on .wr-words b{animation:wrWord .9s cubic-bezier(.2,1,.3,1) both}
+.wr-s.on .wr-words b:nth-child(2){animation-delay:1.1s}.wr-s.on .wr-words b:nth-child(3){animation-delay:2.2s}
+@keyframes wrWord{from{opacity:0;filter:blur(12px);transform:scale(1.4)}}
+.wr-words b:first-child{animation-delay:.2s}
+/* card */
 .wr-card{width:min(320px,86vw);align-self:center;border-radius:22px;padding:22px 20px;background:linear-gradient(160deg,#ff5f8f,#8a3ab0 55%,#2f2a8a);box-shadow:0 20px 40px rgba(0,0,0,.4)}
 .wr-card h3{margin:0 0 14px;font-size:26px;line-height:1.05}
 .wr-card .g{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
 .wr-card .g div{font-size:12px;opacity:.85}
-.wr-card .g b{display:block;font-size:17px;opacity:1;margin-top:2px}
-.wr-btn{align-self:center;margin-top:20px;border:0;border-radius:999px;padding:13px 26px;font:700 16px Fredoka,sans-serif;background:#fff;color:#2a1a3a;cursor:pointer;z-index:12}
+.wr-card .g b{display:block;font-size:16px;opacity:1;margin-top:2px}
+.wr-btn{align-self:center;margin-top:20px;border:0;border-radius:999px;padding:13px 26px;font:700 16px Fredoka,sans-serif;background:#fff;color:#2a1a3a;cursor:pointer;z-index:12!important}
+@media (prefers-reduced-motion:reduce){#wrap *{animation-duration:.01s!important}}
 /* ---------- toast ---------- */
 .toast{
   position:fixed;left:50%;bottom:28px;z-index:70;transform:translate(-50%,30px);opacity:0;
@@ -4806,45 +4902,80 @@ addEventListener("keydown", e=>{ if (e.key==="Escape" && ES.classList.contains("
 /* ---------- ziua 15: Diuța Wrapped ---------- */
 const D15_READY = new URLSearchParams(location.search).has("preview");
 const WR = document.getElementById("wrap");
+const WR_CAP = `<svg viewBox="0 0 160 120"><path d="M80 10 L156 44 L80 78 L4 44Z" fill="#1a1a2a"/><path d="M80 10 L156 44 L80 78 L4 44Z" fill="none" stroke="#3a3a5a" stroke-width="2"/><path d="M36 58 V86 Q80 108 124 86 V58 L80 78Z" fill="#23233a"/><path d="M80 44 L132 56 V92" stroke="#ffd25f" stroke-width="3" fill="none"/><circle cx="132" cy="96" r="6" fill="#ffd25f"/><path d="M128 98 l-3 16 M132 100 v16 M136 98 l3 16" stroke="#ffd25f" stroke-width="2.4"/><circle cx="80" cy="44" r="4" fill="#ffd25f"/></svg>`;
+const WR_NIGHT = `<svg class="wr-night" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="wrSky" y1="0" y2="1"><stop offset="0" stop-color="#050a24"/><stop offset=".6" stop-color="#152060"/><stop offset="1" stop-color="#2a2a6a"/></linearGradient><linearGradient id="wrWat" y1="0" y2="1"><stop offset="0" stop-color="#1a2458"/><stop offset="1" stop-color="#05081a"/></linearGradient></defs>
+  <rect width="390" height="844" fill="url(#wrSky)"/>${Array.from({length:70},(_,i)=>`<circle class="wr-tw" cx="${(i*97)%390}" cy="${(i*53)%520}" r="${i%7?0.9:1.8}" fill="#fff" style="animation-delay:${-(i%9)*.4}s"/>`).join("")}
+  <path class="wr-shoot" d="M330 120 l40 -22" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <path d="M0 600 Q60 586 120 596 T260 590 T390 598 V844 H0Z" fill="#0a1030"/><rect y="612" width="390" height="232" fill="url(#wrWat)"/>
+  ${Array.from({length:14},(_,i)=>`<path class="wr-ripple" d="M${(i*61)%360} ${630+i*14} h${30+i%4*12}" stroke="#9fb4ff" stroke-width="1.4" opacity=".25" style="animation-delay:${-i*.3}s"/>`).join("")}
+  <path d="M40 690 L250 690 L250 700 L40 700Z" fill="#3a2a1e"/>${[60,110,160,210,245].map(x=>`<rect x="${x}" y="700" width="6" height="70" fill="#2a1a10"/>`).join("")}
+  <g fill="#05060f"><circle cx="186" cy="652" r="9"/><path d="M174 690 q0 -26 12 -28 q12 2 12 28Z"/><circle cx="210" cy="654" r="8.5"/><path d="M199 690 q0 -24 11 -26 q11 2 11 26Z"/><path d="M203 650 q7 -8 15 0 v16 q-7 4 -15 0Z"/></g></svg>`;
+const WR_BOG = `<svg class="wr-bog" viewBox="0 0 340 220"><defs><radialGradient id="wrMud" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#6b4a26"/><stop offset="1" stop-color="#2a1a0a"/></radialGradient></defs>
+  <path d="M0 150 Q40 120 80 140 T170 132 T260 140 T340 128 V220 H0Z" fill="#4a7a3a"/>${Array.from({length:18},(_,i)=>`<path d="M${8+i*19} ${148-(i%3)*6} l3 -14 M${14+i*19} ${150-(i%2)*6} l-2 -12" stroke="#6faa4a" stroke-width="2"/>`).join("")}
+  <ellipse cx="170" cy="168" rx="120" ry="34" fill="url(#wrMud)"/><ellipse cx="170" cy="160" rx="96" ry="18" fill="#7a5530" opacity=".4"/>
+  <g class="wr-slip" style="transform-origin:170px 150px"><path d="M138 150 q2 -16 22 -18 l34 -2 q16 0 16 12 q0 12 -16 12 h-42 q-14 0 -14 -4Z" fill="#f4f0e6" stroke="#2a1a0c" stroke-width="1.5"/><path d="M160 134 q10 -10 22 -2" stroke="#e8457f" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+  <ellipse cx="170" cy="172" rx="120" ry="20" fill="url(#wrMud)" opacity=".92"/>
+  ${[[120,166,0],[200,160,.6],[160,174,1.2],[230,170,1.7],[100,172,.9]].map(b=>`<circle class="wr-bub" cx="${b[0]}" cy="${b[1]}" r="5" fill="none" stroke="#c9a070" stroke-width="2" style="animation-delay:${b[2]}s"/>`).join("")}
+  <text class="wr-ploc" x="236" y="100" style="transform-origin:250px 92px">PLOC!</text></svg>`;
+function wrTitle(t){ return t.split("").map((c,i)=>c===" "?"<br>":`<span style="animation-delay:${.15+i*.07}s">${c}</span>`).join(""); }
 const WR_S = [
-  { bg:"linear-gradient(160deg,#1db954,#0b6b34)", b:["#b9ff5f","#0a3d20"], dur:5000, h:`<div class="wr-k wr-in">ziua 15</div><div class="wr-h wr-in d1">Diuța<br>Wrapped</div><div class="wr-p wr-in d2">Povestea ta cu Bobi, în cifre.<br>Pregătită special. Puțin exagerată.</div><div class="wr-sm wr-in d3">Atinge ca să mergi mai departe.</div>` },
-  { bg:"linear-gradient(160deg,#ff5f8f,#b0205a)", b:["#ffd25f","#6e0f3a"], h:`<div class="wr-k wr-in">Împreună de</div><div class="wr-big wr-in d1">45</div><div class="wr-h wr-in d2">de luni.</div><div class="wr-p wr-in d3">De la sushi la bordură, pe 13 martie 2023, până azi.</div><div class="wr-sm wr-in d4">Adică vreo 1.370 de zile. Bobi le-a numărat. Pe toate.</div>` },
-  { bg:"linear-gradient(160deg,#ff9a3a,#c2361a)", b:["#fff3b0","#7a1e0a"], dur:7500, h:`<div class="wr-k wr-in">Top mâncăruri</div><div class="wr-h wr-in d1">Topul vostru culinar</div><div class="wr-list">
-     <div class="wr-in d1"><b>1</b><span>Sushi de la Ryio<small>locul vostru, din când în când</small></span></div>
-     <div class="wr-in d2"><b>2</b><span>Shakshuka<small>prima dimineață, legendară</small></span></div>
-     <div class="wr-in d3"><b>3</b><span>Cheesecake cu zmeură<small>făcut de tine. Părea cumpărat.</small></span></div>
-     <div class="wr-in d4"><b>4</b><span>Pizza cu ton<small>favorita lui Bobi</small></span></div>
-     <div class="wr-in d5"><b>5</b><span>Broccoli<small>glumim. Niciodată.</small></span></div></div>` },
-  { bg:"linear-gradient(160deg,#5f8fff,#2a2a9a)", b:["#b3f0ff","#14145a"], h:`<div class="wr-k wr-in">Cuvântul anului</div><div class="wr-big wr-in d1" style="font-size:96px">bebeu</div><div class="wr-p wr-in d2">Rostit de Bobi de un număr de ori pe care matematica încă nu-l poate exprima.</div><div class="wr-sm wr-in d3">Locul 2: „puric mic”. Locul 3: „Micuțica”.</div>` },
-  { bg:"linear-gradient(160deg,#b05fff,#5a1a9a)", b:["#ffb3e6","#2a0a5a"], h:`<div class="wr-k wr-in">Statistica boticului</div><div class="wr-big wr-in d1">1.247</div><div class="wr-h wr-in d2">de boticuri.</div><div class="wr-p wr-in d3">Scorul oficial, certificat de Muzeul Național:<br><b>Diuța 2, Bobi 1.</b></div><div class="wr-sm wr-in d4">Bobi contestă. Contestația a fost respinsă.</div>` },
-  { bg:"linear-gradient(160deg,#7fd18a,#2f7a4a)", b:["#eaffd0","#14401f"], h:`<div class="wr-k wr-in">Matchaty</div><div class="wr-h wr-in d1">Ai încercat să-l convingi de</div><div class="wr-big wr-in d2">37</div><div class="wr-h wr-in d3">de ori.</div><div class="wr-p wr-in d4">Rată de succes: <b>0%</b>.<br>Dar ai perseverență. Și asta contează.</div>` },
-  { bg:"linear-gradient(160deg,#1f2a5a,#0a0f2a)", b:["#5f8fff","#ff5f8f"], h:`<div class="wr-k wr-in">Cea mai ascultată voce</div><div class="wr-h wr-in d1">Bobi, la telefon.<br>În fiecare seară.</div><div class="wr-p wr-in d2">Minute de apel luna asta: prea multe ca să încapă pe ecran.</div><div class="wr-sm wr-in d3">Recomandare personalizată: încă un apel. Diseară.</div>` },
-  { bg:"linear-gradient(160deg,#ffd25f,#e0802a)", b:["#fff","#a3401a"], txt:"#2a1a0c", h:`<div class="wr-k wr-in">Personalitatea ta</div><div class="wr-h wr-in d1">Pisicuța care cere matcha și face cel mai bun cheesecake.</div><div class="wr-p wr-in d2">Trăsături dominante: frumoasă, încăpățânată, drăgălașă cu fața de bebeluș în sus spre telefon.</div><div class="wr-sm wr-in d3">Compatibilitate cu Bobi: 100%.</div>` },
-  { bg:"linear-gradient(160deg,#ff5f8f,#5f2aff)", b:["#ffd25f","#1a0a5a"], dur:7000, h:`<div class="wr-k wr-in">Ce urmează</div><div class="wr-h wr-in d1">Pe playlistul viitorului:</div><div class="wr-list">
-     <div class="wr-in d1"><b>♥</b><span>21 decembrie<small>Bobi acasă</small></span></div>
-     <div class="wr-in d2"><b>♥</b><span>Revelion pe acoperiș<small>cu artificiile tale</small></span></div>
-     <div class="wr-in d3"><b>♥</b><span>Norvegia<small>vacanța din nord</small></span></div>
-     <div class="wr-in d4"><b>♥</b><span>Apartamentul și pisicuța<small>copilașul casei</small></span></div></div>` },
-  { bg:"linear-gradient(160deg,#1a1030,#0a0612)", b:["#ff5f8f","#5f2aff"], dur:0, h:`<div class="wr-card wr-in"><h3>Diuța Wrapped</h3><div class="g">
-     <div>Împreună<b>45 de luni</b></div><div>Cuvântul anului<b>bebeu</b></div><div>Mâncarea nr. 1<b>Sushi, Ryio</b></div><div>Boticuri<b>1.247</b></div><div>Matchaty<b>0 din 37</b></div><div>Personalitate<b>Pisicuța cu matcha</b></div></div>
-     <div style="margin-top:16px;font-size:14px;opacity:.9">Cu dragoste, de la Bobi.</div></div><button class="wr-btn wr-in d2" id="wrSave">Salvează cardul</button>` }
+  { bg:"linear-gradient(160deg,#1db954,#0b5a2c)", b:["#b9ff5f","#04301a"], dur:6000, h:`<div class="wr-disc"></div><div class="wr-k wr-in">ediția 2026</div><div class="wr-title">${wrTitle("Diuța Wrapped")}</div><div class="wr-p wr-in d4">Anul tău cu Bobi, în cifre.<br>Ușor exagerate. Complet adevărate.</div>` },
+  { bg:"linear-gradient(160deg,#1f6fd1,#0a2a6a)", b:["#7fd4ff","#061840"], dur:7500, enter:i=>{ [1,2,3].forEach(k=>setTimeout(()=>{ const p = document.querySelector(".wr-s.on .wr-pass"); if (p){ p.classList.remove("thud"); void p.offsetWidth; p.classList.add("thud"); } }, 600 + k*900 - 450)); },
+    h:`<div class="wr-k wr-in">Pașaportul anului</div><div class="wr-h wr-in d1">3 locuri noi.</div><div class="wr-pass wr-in d1">
+      <div class="wr-st c" style="left:18px;top:24px;color:#c2361a;--r:-12deg;animation-delay:1.05s"><small>Revelion</small><b>MALTA</b><small>ian. 2026</small></div>
+      <div class="wr-st" style="right:16px;top:70px;color:#1a4a9a;--r:9deg;animation-delay:1.95s"><small>prima dată</small><b>MÁLAGA</b><small>España</small></div>
+      <div class="wr-st" style="left:44px;bottom:26px;color:#2a7a3a;--r:-4deg;animation-delay:2.85s"><b>MADRID</b><small>prima dată, împreună</small></div></div>` },
+  { bg:"linear-gradient(160deg,#8a3ab0,#2a0a5a)", b:["#ffd25f","#1a0a40"], dur:7500, enter:()=>setTimeout(()=>{ if (WR.classList.contains("show")) confetti(innerWidth/2, innerHeight*.3, 80); }, 1400),
+    h:`<div class="wr-cap">${WR_CAP}</div><div style="margin-top:auto"></div><div class="wr-k wr-in d2">Absolvenți</div><div class="wr-h wr-in d3">Amândoi ați terminat facultatea.</div><div class="wr-p wr-in d4">Tu: <b>Mobilier și amenajări interioare</b>.<br>Și ai început deja masterul.</div><div class="wr-sm wr-in d5">Bobi e foarte, foarte mândru.</div>` },
+  { bg:"linear-gradient(160deg,#5a1a2a,#1a0a12)", b:["#c2361a","#3a0a1a"], dur:7500,
+    h:`<svg class="wr-bolt" viewBox="0 0 60 100"><path d="M34 0 L8 54 H28 L18 100 L54 38 H32Z" fill="#ffd25f"/></svg><div class="wr-k wr-in">Maratonul anului</div><div class="wr-h wr-in d1">Harry Potter, împreună.</div>
+      <div class="wr-hp wr-in d1">${[1,2,3,4,5,6,7,8].map(n=>`<i class="${n<=6?"f":""}" style="${n<=6?`--d:${.6+n*.25}s`:""}"><span>${n}</span></i>`).join("")}</div>
+      <div class="wr-p wr-in d4">Filmul 6 din 8. <b>75%</b> din magie, gata.</div><div class="wr-sm wr-in d5">Bonus: tot sezonul Insula Iubirii. Prima dată. Fără nicio rușine.</div>` },
+  { bg:"linear-gradient(160deg,#e0802a,#8a2a1a)", b:["#ffe9a0","#4a1006"], dur:8500,
+    h:`<div class="wr-k wr-in">Descoperirile culinare</div><div class="wr-h wr-in">Cele mai bune gusturi noi.</div>
+      <div class="wr-menu a"><small>Felul principal, C House, Timișoara</small><b>Steak de țelină</b><i>cu baby spanac, roșii uscate și năut</i></div>
+      <div class="wr-menu b"><small>Desertul anului, Prego</small><b>Crumble cu vanilie și caramel</b><i>cel care merita împărțit. Dar nu l-ați împărțit.</i></div>` },
+  { bg:"#050a24", b:["#152060","#050a24"], dur:8000, night:true,
+    h:`<div style="margin-top:-200px"></div><div class="wr-k wr-in d1">Seara anului</div><div class="wr-h wr-in d2">Un ponton pe Bega.<br>Stele. Și voi doi, vorbind.</div><div class="wr-p wr-in d4">Nicio poză. Doar seara aia.</div>` },
+  { bg:"linear-gradient(160deg,#2a2f3a,#0a0c12)", b:["#7fd4ff","#000"], dur:7000, enter:()=>wrCount(".wr-s.on .wr-ph.new b", 13, 18, 1600, 900, v=>v),
+    h:`<div class="wr-k wr-in">Upgrade-ul anului</div><div class="wr-h wr-in d1">După 4 ani, un telefon nou.</div>
+      <div class="wr-phones"><div class="wr-ph old"><b>13</b></div><span class="wr-arrow wr-in d3">→</span><div class="wr-ph new"><b>13</b></div></div>
+      <div class="wr-p wr-in d4">iPhone 13 Pro → <b>iPhone 18 Pro</b>.</div><div class="wr-sm wr-in d5">Unghiul Diuța arată acum în 48 de megapixeli.</div>` },
+  { bg:"linear-gradient(160deg,#2a8a4a,#0a3a1a)", b:["#b9ff5f","#04200e"], dur:8000, emoji:true,
+    h:`<div class="wr-k wr-in">Noapte bună, în emoji</div><div class="wr-h wr-in d1">Combinația ta de fiecare seară:</div><div class="wr-pair"><span>🐛</span><span>❤️</span></div><div class="wr-p wr-in d3">Viermișorul verde și o inimă roșie, simplă.</div><div class="wr-sm wr-in d4">Trimise de aproximativ 365 de ori anul ăsta. Bobi le-a primit pe toate.</div>` },
+  { bg:"linear-gradient(160deg,#ff5f8f,#9a1a4a)", b:["#ffd25f","#4a0a20"], dur:8500, enter:()=>{ wrCount(".wr-s.on [data-n=a]", 0, 126, 2200, 700); wrCount(".wr-s.on [data-n=b]", 0, 50, 2000, 2400); },
+    h:`<div class="wr-k wr-in">Statistici controversate</div><div class="wr-cnt">
+      <div class="wr-in d1"><b data-n="a">0</b><span>coșuri sparte lui Bobi</span><small>fără anestezie</small></div>
+      <div class="wr-in d4"><b data-n="b">0</b><span>dușuri într-un an</span><small>record personal absolut, conform lui Bobi</small></div></div>` },
+  { bg:"linear-gradient(160deg,#4a7a8a,#1a3a3a)", b:["#d0f0ff","#0a2020"], dur:8500,
+    h:`<div class="wr-k wr-in">Momentul amuzant al anului</div><div class="wr-h wr-in d1">Excursia la munte de ziua lui Bobi.</div>${WR_BOG}<div class="wr-p wr-in d5">Jacuzzi, potecă, mlaștină. Papucul a rămas acolo. Piciorul, până la gleznă.</div><div class="wr-sm wr-in d6">Drumul spre casă a fost… memorabil.</div>` },
+  { bg:"linear-gradient(180deg,#2a3346,#12161f)", b:["#5f7fa0","#0a0c14"], dur:9000, sad:true,
+    h:`<div class="wr-k wr-in">Cea mai tristă seară</div><div class="wr-h wr-in d1">Seara în care Bobi ți-a spus că pleacă la București.</div><div class="wr-p wr-in d3">A fost grea pentru amândoi.</div><div class="wr-h wr-in d7" style="margin-top:26px;color:#ffd9a0">Dar în 6 zile vine acasă.</div>` },
+  { bg:"linear-gradient(160deg,#ffd25f,#e0602a)", b:["#fff","#8a2a0a"], txt:"#2a1206", dur:7000,
+    h:`<div class="wr-k wr-in">Personalitatea ta, în trei cuvinte</div><div class="wr-words"><b>micuță.</b><b>împăciuitoare.</b><b>migăloasă.</b></div><div class="wr-sm wr-in d6">Și, oficial, persoana preferată a lui Bobi.</div>` },
+  { bg:"linear-gradient(160deg,#1a1030,#0a0612)", b:["#ff5f8f","#5f2aff"], dur:0, h:`<div class="wr-card wr-in"><h3>Diuța Wrapped 2026</h3><div class="g">
+     <div>Locuri noi<b>Malta, Málaga, Madrid</b></div><div>Diplomă<b>Amenajări interioare</b></div><div>Maraton<b>Harry Potter 6/8</b></div><div>Gustul anului<b>Steak de țelină</b></div><div>Emoji<b>🐛❤️</b></div><div>Coșuri sparte<b>126</b></div></div>
+     <div style="margin-top:16px;font-size:14px;opacity:.9">micuță, împăciuitoare, migăloasă. Cu dragoste, Bobi.</div></div><button class="wr-btn wr-in d2" id="wrSave">Salvează cardul</button>` }
 ];
-let wrI = 0, wrT = 0, wrStart = 0, wrRaf = 0;
+let wrI = 0, wrStart = 0, wrRaf = 0, wrEmT = 0;
+function wrCount(sel, from, to, dur, delay, fmt){ setTimeout(()=>{ const el = document.querySelector(sel); if (!el) return; const t0 = performance.now();
+  const f = t=>{ const k = Math.min(1, (t - t0)/dur), e = 1 - Math.pow(1-k, 3); el.textContent = Math.round(from + (to - from)*e); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }, delay||0); }
 function wrBuild(){
   document.getElementById("wrBars").innerHTML = WR_S.map(()=>"<i><b></b></i>").join("");
-  document.getElementById("wrSlides").innerHTML = WR_S.map(s=>`<section class="wr-s" style="background:${s.bg};${s.txt?`color:${s.txt}`:""}"><span class="wr-blob" style="width:260px;height:260px;right:-80px;top:-60px;background:radial-gradient(circle,${s.b[0]}aa,transparent 70%)"></span><span class="wr-blob" style="width:320px;height:320px;left:-120px;bottom:-100px;background:radial-gradient(circle,${s.b[1]}cc,transparent 70%);animation-delay:-4s"></span>${s.h}</section>`).join("");
+  document.getElementById("wrSlides").innerHTML = WR_S.map(s=>`<section class="wr-s" style="background:${s.bg};${s.txt?`color:${s.txt}`:""}">${s.night?WR_NIGHT:`<span class="wr-blob" style="width:280px;height:280px;right:-90px;top:-70px;background:radial-gradient(circle,${s.b[0]}aa,transparent 70%)"></span><span class="wr-blob" style="width:340px;height:340px;left:-130px;bottom:-110px;background:radial-gradient(circle,${s.b[1]}cc,transparent 70%);animation-delay:-4s"></span>`}${s.sad?`<span class="wr-rain"></span><span class="wr-warm"></span>`:""}<span class="wr-grain"></span>${s.h}</section>`).join("");
 }
 function wrShow(i){
-  wrI = Math.max(0, Math.min(WR_S.length-1, i));
+  wrI = Math.max(0, Math.min(WR_S.length-1, i)); const S = WR_S[wrI];
   document.querySelectorAll(".wr-s").forEach((s,k)=>s.classList.toggle("on", k===wrI));
   document.querySelectorAll("#wrBars b").forEach((b,k)=>b.style.width = k < wrI ? "100%" : "0");
+  clearInterval(wrEmT); document.querySelectorAll(".wr-em").forEach(e=>e.remove());
+  if (S.emoji){ const sec = document.querySelectorAll(".wr-s")[wrI]; wrEmT = setInterval(()=>{ const e = document.createElement("span"); e.className = "wr-em"; e.textContent = Math.random() < .5 ? "🐛" : "❤️"; e.style.left = (10 + Math.random()*80) + "%"; e.style.bottom = "-40px"; e.style.setProperty("--dx", (Math.random()*80-40) + "px"); sec.appendChild(e); setTimeout(()=>e.remove(), 4600); }, 260); }
+  if (S.enter) S.enter(wrI);
   wrStart = performance.now(); cancelAnimationFrame(wrRaf);
-  const dur = WR_S[wrI].dur === undefined ? 6000 : WR_S[wrI].dur;
-  const bar = document.querySelectorAll("#wrBars b")[wrI];
-  if (!dur){ bar.style.width = "100%"; return; }
+  const dur = S.dur === undefined ? 6500 : S.dur, bar = document.querySelectorAll("#wrBars b")[wrI];
+  if (!dur){ bar.style.width = "100%"; state.w15 = 1; save(); setTimeout(()=>confetti(innerWidth/2, innerHeight*.3, 90), 400); return; }
   const tick = t=>{ const k = (t - wrStart) / dur; bar.style.width = Math.min(100, k*100) + "%"; if (k >= 1) wrShow(wrI + 1); else wrRaf = requestAnimationFrame(tick); };
   wrRaf = requestAnimationFrame(tick);
-  if (wrI === WR_S.length-1){ setTimeout(()=>confetti(innerWidth/2, innerHeight*.3, 90), 400); state.w15 = 1; save(); }
 }
 async function wrCard(){
   try { await document.fonts.ready; } catch(e){}
@@ -4853,10 +4984,10 @@ async function wrCard(){
   const blob = (cx,cy,r,col)=>{ const rg = x.createRadialGradient(cx,cy,0,cx,cy,r); rg.addColorStop(0,col); rg.addColorStop(1,"rgba(0,0,0,0)"); x.fillStyle = rg; x.fillRect(cx-r,cy-r,r*2,r*2); };
   blob(900,260,420,"rgba(255,210,95,.55)"); blob(120,1700,520,"rgba(26,10,90,.7)");
   x.fillStyle = "#fff"; x.font = "700 120px Fredoka, sans-serif"; x.fillText("Diuța", 90, 330); x.fillText("Wrapped", 90, 460);
-  x.font = "500 40px Fredoka, sans-serif"; x.globalAlpha = .85; x.fillText("Povestea ta cu Bobi, în cifre", 92, 540); x.globalAlpha = 1;
-  const items = [["Împreună","45 de luni"],["Cuvântul anului","bebeu"],["Mâncarea nr. 1","Sushi, Ryio"],["Boticuri","1.247"],["Matchaty","0 din 37"],["Personalitate","Pisicuța cu matcha"]];
-  items.forEach((it,i)=>{ const cx = 90 + (i%2)*470, cy = 720 + Math.floor(i/2)*260; x.globalAlpha = .8; x.font = "500 38px Fredoka, sans-serif"; x.fillText(it[0], cx, cy); x.globalAlpha = 1; x.font = "700 " + (it[1].length > 12 ? 52 : 66) + "px Fredoka, sans-serif"; x.fillText(it[1], cx, cy + 82); });
-  x.font = "600 44px Fredoka, sans-serif"; x.fillText("Cu dragoste, de la Bobi ♥", 90, 1620);
+  x.font = "500 40px Fredoka, sans-serif"; x.globalAlpha = .85; x.fillText("Anul tău cu Bobi, 2026", 92, 540); x.globalAlpha = 1;
+  const items = [["Locuri noi","Malta, Málaga, Madrid"],["Diplomă","Amenajări interioare"],["Maraton","Harry Potter 6/8"],["Gustul anului","Steak de țelină"],["Emoji","🐛 ❤️"],["Coșuri sparte","126"]];
+  items.forEach((it,i)=>{ const cx = 90 + (i%2)*470, cy = 720 + Math.floor(i/2)*260; x.globalAlpha = .8; x.font = "500 38px Fredoka, sans-serif"; x.fillText(it[0], cx, cy); x.globalAlpha = 1; x.font = "700 " + (it[1].length > 14 ? 44 : 60) + "px Fredoka, sans-serif"; x.fillText(it[1], cx, cy + 80); });
+  x.font = "600 44px Fredoka, sans-serif"; x.fillText("micuță, împăciuitoare, migăloasă", 90, 1560); x.globalAlpha = .9; x.fillText("Cu dragoste, Bobi ♥", 90, 1640); x.globalAlpha = 1;
   return c;
 }
 document.getElementById("wrL").addEventListener("click", e=>{ e.stopPropagation(); wrShow(wrI - 1); });
@@ -4864,7 +4995,7 @@ document.getElementById("wrR").addEventListener("click", e=>{ e.stopPropagation(
 document.getElementById("wrX").addEventListener("click", e=>{ e.stopPropagation(); closeDay15(); });
 WR.addEventListener("click", e=>{ if (e.target.id === "wrSave"){ e.stopPropagation(); wrCard().then(c=>muShareCanvas(c, "diuta-wrapped.png", "Diuța Wrapped", "Cardul s-a salvat.")); } });
 function openDay15(){ wrBuild(); WR.classList.add("show"); wrShow(0); }
-function closeDay15(){ cancelAnimationFrame(wrRaf); WR.classList.remove("show"); }
+function closeDay15(){ cancelAnimationFrame(wrRaf); clearInterval(wrEmT); WR.classList.remove("show"); }
 addEventListener("keydown", e=>{ if (!WR.classList.contains("show")) return; if (e.key==="Escape") closeDay15(); if (e.key==="ArrowRight") wrShow(wrI+1); if (e.key==="ArrowLeft") wrShow(wrI-1); });
 /* ---------- toast ---------- */
 const toastEl = document.getElementById("toast"); let toastT;
