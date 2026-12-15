@@ -1674,6 +1674,105 @@ button.claim{border:0;cursor:pointer}
 .wr-card .g b{display:block;font-size:16px;opacity:1;margin-top:2px}
 .wr-btn{align-self:center;margin-top:20px;border:0;border-radius:999px;padding:13px 26px;font:700 16px Fredoka,sans-serif;background:#fff;color:#2a1a3a;cursor:pointer;z-index:12!important}
 @media (prefers-reduced-motion:reduce){#wrap *{animation-duration:.01s!important}}
+/* ---------- ziua 16: Bobi vine acasă (match-3 + decor) ---------- */
+#home16{position:fixed;inset:0;z-index:60;display:none;overflow:hidden;font-family:Fredoka,system-ui,sans-serif;color:#3a2418;background:linear-gradient(180deg,#2a1a3a,#4a2a4a 40%,#6a3a3a);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#home16.show{display:block}
+.h6-x{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;z-index:50;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.3);color:#fff;font-size:21px;line-height:38px;cursor:pointer}
+.h6-scr{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;padding:max(12px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));box-sizing:border-box;overflow-y:auto}
+.h6-scr.on{display:flex}
+.h6-top{width:100%;max-width:420px;display:flex;align-items:center;gap:10px;padding-right:46px;box-sizing:border-box}
+.h6-title{flex:1;color:#fff;font-weight:700;font-size:21px;line-height:1.05;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+.h6-title small{display:block;font-weight:500;font-size:12.5px;opacity:.8}
+.h6-stars{background:linear-gradient(180deg,#fff6d6,#ffd25f);color:#6e4a06;font-weight:700;font-size:17px;padding:6px 12px 6px 8px;border-radius:999px;box-shadow:0 3px 0 #c2861a,0 6px 14px rgba(0,0,0,.3);display:flex;align-items:center;gap:4px}
+.h6-stars svg{width:22px;height:22px}
+.h6-stars.bump{animation:h6Bump .5s}
+@keyframes h6Bump{40%{transform:scale(1.25)}}
+/* drum */
+.h6-road{width:100%;max-width:420px;margin-top:12px;background:rgba(255,255,255,.1);border-radius:16px;padding:10px 14px 8px;box-sizing:border-box}
+.h6-line{position:relative;height:26px;margin:0 10px}
+.h6-line::before{content:"";position:absolute;left:0;right:0;top:12px;height:3px;border-radius:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 8px,transparent 8px 14px)}
+.h6-fill{position:absolute;left:0;top:12px;height:3px;border-radius:2px;background:#ffd25f;transition:width 1.4s cubic-bezier(.4,0,.2,1)}
+.h6-dot{position:absolute;top:7px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:#5a3a5a;box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+.h6-dot.ok{background:#ffd25f;box-shadow:0 0 0 2px #fff,0 0 10px #ffd25f}
+.h6-car{position:absolute;top:-6px;width:34px;margin-left:-17px;transition:left 1.4s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.h6-cities{display:flex;justify-content:space-between;font-size:10.5px;color:rgba(255,255,255,.85);margin-top:2px}
+/* camera */
+.h6-room{position:relative;width:100%;max-width:420px;margin-top:12px;border-radius:18px;overflow:hidden;box-shadow:0 18px 36px rgba(0,0,0,.4),0 0 0 3px rgba(255,255,255,.12)}
+.h6-room svg{display:block;width:100%}
+.h6-slot{position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;z-index:3}
+.h6-slot span{display:flex;align-items:center;gap:3px;background:#fff;color:#6e4a06;font-weight:700;font-size:13px;padding:5px 9px 5px 7px;border-radius:999px;box-shadow:0 3px 0 #c9b28a,0 6px 12px rgba(0,0,0,.3);animation:h6Pulse 1.8s ease-in-out infinite;white-space:nowrap}
+.h6-slot span svg{width:16px;height:16px}
+@keyframes h6Pulse{50%{transform:scale(1.08)}}
+.h6-new{animation:h6Pop .7s cubic-bezier(.2,1.5,.4,1)}
+@keyframes h6Pop{from{transform:scale(.3);opacity:0}}
+.h6-play{margin-top:14px;border:0;border-radius:18px;padding:13px 26px 14px;font:700 18px Fredoka,sans-serif;color:#fff;background:linear-gradient(180deg,#7fd15f,#3a9a3a);box-shadow:0 5px 0 #2a6a2a,0 10px 20px rgba(0,0,0,.3);cursor:pointer;width:100%;max-width:420px}
+.h6-play small{display:block;font-weight:500;font-size:13px;opacity:.9}
+.h6-play:active{transform:translateY(3px);box-shadow:0 2px 0 #2a6a2a}
+.h6-play.gold{background:linear-gradient(180deg,#ffd25f,#e0902a);box-shadow:0 5px 0 #9a5a10,0 10px 20px rgba(0,0,0,.3);color:#4a2a06}
+.h6-tip{color:rgba(255,255,255,.8);font-size:13px;text-align:center;margin-top:10px;max-width:340px;line-height:1.35}
+/* sertar opțiuni */
+.h6-sheet{position:absolute;left:0;right:0;bottom:0;z-index:30;background:#fff8ee;border-radius:24px 24px 0 0;padding:18px 16px max(18px,env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.35);transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.h6-sheet.show{transform:none}
+.h6-sheet h3{margin:0 0 2px;text-align:center;font-size:20px}
+.h6-sheet p{margin:0 0 12px;text-align:center;font-size:13px;color:#8a6a4a}
+.h6-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.h6-opt{border:0;border-radius:16px;background:#fff;box-shadow:0 3px 0 #ead9bd,0 6px 14px rgba(120,80,30,.12);padding:8px 6px 9px;cursor:pointer;font:600 12.5px/1.2 Fredoka,sans-serif;color:#3a2418;display:flex;flex-direction:column;align-items:center;gap:5px}
+.h6-opt svg.pv{width:100%;height:74px;border-radius:10px;background:linear-gradient(180deg,#f6e9d6,#ead7bb)}
+.h6-opt .c{display:flex;gap:1px}.h6-opt .c svg{width:15px;height:15px}
+.h6-opt:disabled{opacity:.45}
+.h6-shade{position:absolute;inset:0;z-index:29;background:rgba(20,10,20,.45);display:none}
+.h6-shade.show{display:block}
+/* joc */
+.h6-hud{width:100%;max-width:420px;display:flex;align-items:stretch;gap:8px;margin-top:6px;padding-right:46px;box-sizing:border-box}
+.h6-box{background:rgba(255,255,255,.14);border-radius:14px;padding:6px 10px;color:#fff;text-align:center}
+.h6-box b{display:block;font-size:24px;line-height:1.05}
+.h6-box small{font-size:11px;opacity:.85}
+.h6-goals{flex:1;display:flex;gap:8px;align-items:center;justify-content:center}
+.h6-goal{display:flex;align-items:center;gap:3px;color:#fff;font-weight:700;font-size:18px}
+.h6-goal svg{width:30px;height:30px}
+.h6-goal.done{opacity:.55}
+.h6-goal.done::after{content:"✓";color:#7dff9a;margin-left:2px}
+.h6-city{color:#fff;font-weight:600;font-size:15px;margin-top:10px;opacity:.9}
+.h6-board{position:relative;margin-top:10px;border-radius:18px;background:rgba(255,248,238,.92);box-shadow:0 14px 30px rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,255,255,.6);touch-action:none}
+.h6-cell{position:absolute;border-radius:8px}
+.h6-t{position:absolute;left:0;top:0;transition:transform .2s cubic-bezier(.3,.7,.3,1),opacity .2s;will-change:transform}
+.h6-t svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 1.5px rgba(80,40,20,.35))}
+.h6-t.sel svg{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 3px #ffd25f)}
+.h6-t.pop{opacity:0;transition:transform .22s,opacity .22s}
+.h6-t.pop svg{transform:scale(1.5)}
+.h6-t .sp{position:absolute;inset:12%;border-radius:50%;pointer-events:none}
+.h6-t .sp.h{background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(255,255,255,.85) 5px 8px);mix-blend-mode:overlay;border-radius:30%}
+.h6-t .sp.v{background:repeating-linear-gradient(90deg,transparent 0 5px,rgba(255,255,255,.85) 5px 8px);mix-blend-mode:overlay;border-radius:30%}
+.h6-flash{position:absolute;pointer-events:none;background:rgba(255,255,255,.9);border-radius:6px;animation:h6Fl .35s forwards;z-index:5}
+@keyframes h6Fl{to{opacity:0;transform:scale(1.1)}}
+.h6-float{position:absolute;z-index:6;pointer-events:none;color:#fff;font-weight:700;font-size:20px;text-shadow:0 2px 4px rgba(0,0,0,.4);animation:h6Up .9s forwards}
+@keyframes h6Up{to{transform:translateY(-36px);opacity:0}}
+.h6-quit{margin-top:14px;border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:8px 16px;font:500 13px Fredoka,sans-serif;cursor:pointer}
+/* modal */
+.h6-modal{position:absolute;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(20,10,20,.6);padding:20px}
+.h6-modal.show{display:flex}
+.h6-mb{width:min(330px,100%);background:#fff8ee;border-radius:24px;padding:22px 20px 20px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.4);animation:h6Pop .45s cubic-bezier(.2,1.4,.4,1)}
+.h6-mb h3{margin:0 0 4px;font-size:24px}
+.h6-mb p{margin:6px 0 14px;font-size:15px;line-height:1.4;color:#5a3a28}
+.h6-mb .bigs{display:flex;justify-content:center;gap:6px;margin:8px 0}
+.h6-mb .bigs svg{width:50px;height:50px}
+.h6-mb .bigs svg.off{opacity:.2;filter:grayscale(1)}
+.h6-mb .bigs svg{animation:h6Pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.h6-mb .bigs svg:nth-child(2){animation-delay:.25s}.h6-mb .bigs svg:nth-child(3){animation-delay:.5s}
+.h6-mg{display:flex;justify-content:center;gap:14px;margin:10px 0 16px}
+/* final */
+.h6-end{position:absolute;inset:0;z-index:45;display:none;flex-direction:column;align-items:center;justify-content:safe center;background:radial-gradient(80% 60% at 50% 40%,#ffd9a0,#e0804a 45%,#5a1a2a);padding:30px 20px;overflow-y:auto;color:#3a1a0a}
+.h6-end.show{display:flex}
+.h6-ding{font-size:44px;font-weight:700;color:#fff;text-shadow:0 4px 12px rgba(0,0,0,.3);animation:h6Ding .9s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes h6Ding{0%{transform:scale(.2) rotate(-12deg);opacity:0}}
+.h6-pol{background:#fff;padding:10px 10px 36px;box-shadow:0 16px 30px rgba(0,0,0,.35);transform:rotate(-3deg);margin:14px 0 6px;animation:h6Pol 1s cubic-bezier(.2,1.2,.4,1) .8s both;position:relative}
+.h6-pol img{width:180px;height:180px;object-fit:cover;display:block}
+.h6-pol span{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:Caveat,cursive;font-size:22px;color:#3a2418}
+@keyframes h6Pol{from{transform:translateY(60px) rotate(8deg);opacity:0}}
+.h6-endm{background:#fff8ee;border-radius:18px;padding:16px 18px;max-width:330px;box-shadow:0 12px 26px rgba(0,0,0,.25);margin-top:10px;animation:h6Pop .6s ease 1.4s both}
+.h6-endm .msg{font-family:Caveat,cursive;font-size:23px;line-height:1.2;color:#24316b;margin-bottom:10px}
+.h6-endm ul{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.55;text-align:left}
+.h6-endm ul b{color:#a3401a}
 /* ---------- toast ---------- */
 .toast{
   position:fixed;left:50%;bottom:28px;z-index:70;transform:translate(-50%,30px);opacity:0;
@@ -2635,6 +2734,26 @@ Te iubesc tare, tare și îți doresc un advent calendar drăguț!</p>
   <button class="wr-x" id="wrX" aria-label="Închide">×</button>
   <div id="wrSlides"></div>
   <div class="wr-tap l" id="wrL"></div><div class="wr-tap r" id="wrR"></div>
+</div>
+<div id="home16" role="dialog" aria-modal="true" aria-label="Ziua 16: Bobi vine acasă">
+  <button class="h6-x" id="h6X" aria-label="Închide">×</button>
+  <section class="h6-scr" id="h6Home">
+    <div class="h6-top"><div class="h6-title">Bobi vine acasă<small>Pregătește apartamentul pentru 21</small></div><div class="h6-stars" id="h6Stars"></div></div>
+    <div class="h6-road"><div class="h6-line" id="h6Line"><div class="h6-fill" id="h6Fill"></div></div><div class="h6-cities"><span>București</span><span>Pitești</span><span>Vâlcea</span><span>Sibiu</span><span>Deva</span><span>Timișoara</span></div></div>
+    <div class="h6-room" id="h6Room"></div>
+    <button class="h6-play" id="h6Play"></button>
+    <div class="h6-tip" id="h6Tip"></div>
+  </section>
+  <section class="h6-scr" id="h6Game">
+    <div class="h6-hud"><div class="h6-box"><b id="h6Moves">20</b><small>mutări</small></div><div class="h6-goals" id="h6Goals"></div></div>
+    <div class="h6-city" id="h6City"></div>
+    <div class="h6-board" id="h6Board"></div>
+    <button class="h6-quit" id="h6Quit">Înapoi în apartament</button>
+  </section>
+  <div class="h6-shade" id="h6Shade"></div>
+  <div class="h6-sheet" id="h6Sheet"></div>
+  <div class="h6-modal" id="h6Modal"></div>
+  <div class="h6-end" id="h6End"></div>
 </div>
 <div class="toast" id="toast"></div>
 <canvas id="fx"></canvas>
@@ -4998,6 +5117,241 @@ WR.addEventListener("click", e=>{ if (e.target.id === "wrSave"){ e.stopPropagati
 function openDay15(){ wrBuild(); WR.classList.add("show"); wrShow(0); }
 function closeDay15(){ cancelAnimationFrame(wrRaf); clearInterval(wrEmT); WR.classList.remove("show"); }
 addEventListener("keydown", e=>{ if (!WR.classList.contains("show")) return; if (e.key==="Escape") closeDay15(); if (e.key==="ArrowRight") wrShow(wrI+1); if (e.key==="ArrowLeft") wrShow(wrI-1); });
+/* ---------- ziua 16: Bobi vine acasă ---------- */
+const D16_READY = new URLSearchParams(location.search).has("preview");
+const H6 = document.getElementById("home16");
+const H6_STAR = `<svg viewBox="0 0 40 40"><defs><linearGradient id="h6sg" y1="0" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset="1" stop-color="#f0a81a"/></linearGradient></defs><path d="M20 3 L25 14 L37 15.5 L28 23.5 L30.5 35.5 L20 29.5 L9.5 35.5 L12 23.5 L3 15.5 L15 14Z" fill="url(#h6sg)" stroke="#c2861a" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 15 L18 9" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>`;
+const H6_TILES = {
+  h:`<svg viewBox="0 0 40 40"><defs><radialGradient id="tH" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff8a9a"/><stop offset=".6" stop-color="#e8274a"/><stop offset="1" stop-color="#a0102a"/></radialGradient></defs><path d="M20 34 C6 25 3 17 6 11.5 C9 6 16 6 20 12 C24 6 31 6 34 11.5 C37 17 34 25 20 34Z" fill="url(#tH)" stroke="#8a0a22" stroke-width="1.2"/><ellipse cx="12.5" cy="13" rx="3.5" ry="2.4" fill="#fff" opacity=".7" transform="rotate(-30 12.5 13)"/></svg>`,
+  m:`<svg viewBox="0 0 40 40"><defs><radialGradient id="tM" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#ffc46a"/><stop offset=".6" stop-color="#f58a12"/><stop offset="1" stop-color="#c25a06"/></radialGradient></defs><circle cx="20" cy="22" r="14" fill="url(#tM)" stroke="#a04a06" stroke-width="1.2"/><g fill="#c25a06" opacity=".35"><circle cx="15" cy="26" r=".9"/><circle cx="24" cy="28" r=".9"/><circle cx="27" cy="20" r=".9"/><circle cx="18" cy="18" r=".9"/></g><path d="M20 8 q6 -5 10 -1 q-5 4 -10 1Z" fill="#3a9a3a" stroke="#1d5a1d" stroke-width=".8"/><circle cx="20" cy="8.5" r="1.4" fill="#5a3a10"/><ellipse cx="14" cy="16" rx="3.2" ry="2" fill="#fff" opacity=".55" transform="rotate(-35 14 16)"/></svg>`,
+  s:`<svg viewBox="0 0 40 40"><defs><linearGradient id="tS" y1="0" y2="1"><stop offset="0" stop-color="#fff3a0"/><stop offset="1" stop-color="#f2b20a"/></linearGradient></defs><path d="M20 3.5 L24.8 14 L36.5 15.4 L27.8 23.3 L30.2 34.8 L20 29 L9.8 34.8 L12.2 23.3 L3.5 15.4 L15.2 14Z" fill="url(#tS)" stroke="#b87a06" stroke-width="1.4" stroke-linejoin="round"/><path d="M14 15.5 L17.5 10" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".75"/></svg>`,
+  g:`<svg viewBox="0 0 40 40"><defs><radialGradient id="tG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9fd0ff"/><stop offset=".6" stop-color="#2f6fd6"/><stop offset="1" stop-color="#143a8a"/></radialGradient></defs><rect x="16" y="4" width="8" height="6" rx="1.5" fill="#d9b44a" stroke="#8a6a1a" stroke-width=".8"/><circle cx="20" cy="23" r="13.5" fill="url(#tG)" stroke="#0e2a6a" stroke-width="1.2"/><path d="M7.5 21 Q20 27 32.5 21" stroke="#ffd25f" stroke-width="1.6" fill="none"/><ellipse cx="14" cy="17" rx="3.5" ry="2.2" fill="#fff" opacity=".7" transform="rotate(-35 14 17)"/></svg>`,
+  c:`<svg viewBox="0 0 40 40"><defs><linearGradient id="tC" y1="0" y2="1"><stop offset="0" stop-color="#fff4e2"/><stop offset="1" stop-color="#f0d6b0"/></linearGradient></defs><path d="M5 30 L35 30 L35 20 L5 12Z" fill="url(#tC)" stroke="#9a6a3a" stroke-width="1.1" stroke-linejoin="round"/><path d="M5 30 L35 30 L35 33 L5 33Z" fill="#b87a3a" stroke="#7a4a1a" stroke-width="1"/><path d="M5 12 L35 20 L35 22 C31 26 29 21 26 24 C23 27 21 19 17 22 C13 25 11 16 5 16Z" fill="#f05a8a" stroke="#b02a5a" stroke-width="1"/><circle cx="23" cy="16" r="3" fill="#d4183a" stroke="#8a0a1a" stroke-width=".7"/><circle cx="29" cy="18" r="2.2" fill="#2a3a8a"/></svg>`,
+  l:`<svg viewBox="0 0 40 40"><defs><linearGradient id="tL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8f08a"/><stop offset="1" stop-color="#2f8a3a"/></linearGradient></defs><path d="M8 32 C6 18 16 6 33 6 C34 22 24 33 8 32Z" fill="url(#tL)" stroke="#1d5a24" stroke-width="1.2"/><path d="M8 32 C14 24 20 17 29 10" stroke="#1d5a24" stroke-width="1.4" fill="none"/><path d="M15 25 l-1 -5 M19 21 l0 -5 M23 17 l1 -4 M17 24 l5 0 M21 20 l5 0" stroke="#1d5a24" stroke-width=".9"/><ellipse cx="17" cy="14" rx="3" ry="1.8" fill="#fff" opacity=".5" transform="rotate(-40 17 14)"/></svg>`,
+  x:`<svg viewBox="0 0 40 40"><defs><radialGradient id="tX" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffd6f0"/><stop offset=".7" stop-color="#9a7aff"/><stop offset="1" stop-color="#3a2a8a"/></radialGradient></defs><circle cx="20" cy="20" r="15" fill="url(#tX)" stroke="#2a1a6a" stroke-width="1.2"/>${["#ff5f8f","#ffd25f","#5fc8ff","#7dff9a","#ff9a3a","#b98cff"].map((c,i)=>`<circle cx="${20+Math.cos(i)*9}" cy="${20+Math.sin(i)*9}" r="2.2" fill="${c}"/>`).join("")}<circle cx="14" cy="14" r="3" fill="#fff" opacity=".8"/></svg>`
+};
+const H6_TYPES = ["h","m","s","g","c","l"];
+const H6_NAMES = { h:"inimioare", m:"mandarine", s:"steluțe", g:"globuri", c:"cheesecake", l:"frunze de matcha" };
+const H6_LV = [
+  { city:"Pitești", moves:20, goal:{ h:12 } },
+  { city:"Râmnicu Vâlcea", moves:22, goal:{ m:10, s:10 } },
+  { city:"Sibiu", moves:22, goal:{ g:20 } },
+  { city:"Deva", moves:24, goal:{ h:12, c:12 } },
+  { city:"Timișoara", moves:25, goal:{ h:15, l:12, s:8 } }
+];
+const H6_ITEMS = [
+  { k:"sofa", n:"Canapeaua", x:50, y:70, o:["Simplă, gri","Catifea verde","Mare, roz, cu pernuțe"] },
+  { k:"rug", n:"Covorul", x:50, y:90, o:["Simplu","Pufos, alb","Persan, roșu"] },
+  { k:"tree", n:"Bradul", x:15, y:52, o:["Brăduț în ghiveci","Clasic, globuri roșii","Mare, auriu, cu luminițe"] },
+  { k:"lights", n:"Luminile", x:50, y:9, o:["Lumânări","Instalație la fereastră","Ghirlande peste tot"] },
+  { k:"dinner", n:"Cina", x:85, y:58, o:["Pizza congelată","Shakshuka făcută împreună","Steak de țelină și crumble"] },
+  { k:"movie", n:"Seara de film", x:50, y:47, o:["O pătură","Pături și floricele","Fort din pături și Harry Potter 7"] }
+];
+function h6S(){ if (!state.d16) state.d16 = { lv:0, st:{}, bonus:0, spent:0, buy:{} }; return state.d16; }
+function h6Stars(){ const S = h6S(); return Object.values(S.st).reduce((a,b)=>a+b,0) + S.bonus - S.spent; }
+/* ---- desenul camerei ---- */
+function h6Item(k, o){
+  const P = {
+    sofa:[ ["#9aa0a8","#7a8088","#c9cdd2"], ["#2f6b4a","#1f4f36","#4f8f6a"], ["#f2a0bf","#d0708f","#ffc6da"] ][o-1],
+    rug:[ `<ellipse cx="200" cy="392" rx="120" ry="26" fill="#d9c2a0"/><ellipse cx="200" cy="392" rx="108" ry="21" fill="none" stroke="#b8a07a" stroke-width="2"/>`,
+          `<ellipse cx="200" cy="392" rx="128" ry="29" fill="#fbfaf6" stroke="#e8e2d6" stroke-width="5" stroke-dasharray="2 3"/><ellipse cx="200" cy="390" rx="100" ry="19" fill="#fff" opacity=".8"/>`,
+          `<ellipse cx="200" cy="392" rx="132" ry="30" fill="#8a1f2a"/><ellipse cx="200" cy="392" rx="120" ry="25" fill="none" stroke="#e9cf8f" stroke-width="2.5" stroke-dasharray="7 4"/><ellipse cx="200" cy="392" rx="84" ry="16" fill="#a3303a"/><path d="M168 392 l32 -11 l32 11 l-32 11Z" fill="#e9cf8f" opacity=".8"/><ellipse cx="200" cy="392" rx="50" ry="9" fill="none" stroke="#1a3a6a" stroke-width="2"/>` ][o-1]
+  };
+  if (k === "rug") return P.rug;
+  if (k === "sofa"){ const c = P.sofa, big = o === 3;
+    return `<g transform="translate(200 352) scale(${big?1.1:1})"><ellipse cx="0" cy="22" rx="${big?100:92}" ry="8" fill="#000" opacity=".2"/><rect x="-96" y="-52" width="192" height="46" rx="16" fill="${c[1]}"/><rect x="-104" y="-14" width="208" height="34" rx="12" fill="${c[0]}"/><rect x="-112" y="-38" width="26" height="58" rx="12" fill="${c[1]}"/><rect x="86" y="-38" width="26" height="58" rx="12" fill="${c[1]}"/><rect x="-86" y="-16" width="84" height="16" rx="8" fill="${c[2]}" opacity=".6"/><rect x="2" y="-16" width="84" height="16" rx="8" fill="${c[2]}" opacity=".6"/><rect x="-90" y="20" width="8" height="10" fill="#4a2a16"/><rect x="82" y="20" width="8" height="10" fill="#4a2a16"/>
+      ${o>=2?`<path d="M-96 -52 h192" stroke="${c[2]}" stroke-width="3" opacity=".6"/>`:""}${big?`<path d="M-70 -30 c-7 -9 -20 0 0 13 c20 -13 7 -22 0 -13Z" fill="#fff" opacity=".9"/><rect x="40" y="-44" width="34" height="28" rx="8" fill="#fff" transform="rotate(10 57 -30)"/><path d="M50 -32 l6 6 l10 -10" stroke="#f2a0bf" stroke-width="3" fill="none" transform="rotate(10 57 -30)"/>`:""}</g>`; }
+  if (k === "tree"){
+    if (o === 1) return `<g transform="translate(62 330)"><path d="M-14 0 h28 l-4 22 h-20Z" fill="#b85a2a"/><path d="M0 -70 L24 -30 H12 L30 0 H-30 L-12 -30 H-24Z" fill="#2f7a3a"/><circle cx="-6" cy="-28" r="3" fill="#e8274a"/><circle cx="8" cy="-12" r="3" fill="#ffd25f"/></g>`;
+    const big = o === 3, s = big ? 1.25 : 1;
+    return `<g transform="translate(64 330) scale(${s})"><rect x="-6" y="-4" width="12" height="18" fill="#5a3418"/><path d="M0 -150 L36 -100 H20 L48 -56 H28 L60 -6 H-60 L-28 -56 H-48 L-20 -100 H-36Z" fill="${big?"#2f6b3a":"#3a8a4a"}"/><path d="M0 -150 L-20 -100 H-36Z M0 -150 L-28 -56 H-48 L-20 -100Z" fill="#000" opacity=".12"/>
+      ${[[-12,-110],[14,-92],[-24,-70],[22,-60],[-4,-46],[-36,-22],[30,-20],[4,-14]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${big?4:4.5}" fill="${big?(i%2?"#ffd25f":"#f2c14a"):(i%2?"#e8274a":"#c21a3a")}"/>`).join("")}
+      ${big?[[-6,-124],[8,-104],[-18,-84],[26,-76],[-30,-40],[40,-34],[-12,-26],[16,-36]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="2" fill="#fff6c0"><animate attributeName="opacity" values="1;.2;1" dur="${1.2+i%3*.4}s" repeatCount="indefinite"/></circle>`).join(""):""}
+      <path d="M0 -162 l4 9 l10 1 l-8 6 l3 10 l-9 -6 l-9 6 l3 -10 l-8 -6 l10 -1Z" fill="#ffd25f"/></g>`; }
+  if (k === "lights"){
+    if (o === 1) return `<g>${[[176,236],[200,232],[224,236]].map((p,i)=>`<rect x="${p[0]-4}" y="${p[1]}" width="8" height="20" rx="2" fill="#fbf6e8"/><path d="M${p[0]} ${p[1]-12} q-4 6 0 10 q4 -4 0 -10Z" fill="#ffcf5a"><animate attributeName="opacity" values="1;.6;1" dur="${.8+i*.3}s" repeatCount="indefinite"/></path><circle cx="${p[0]}" cy="${p[1]-6}" r="16" fill="#ffd98a" opacity=".25"/>`).join("")}</g>`;
+    const pts = []; for (let i=0;i<=16;i++){ const t = i/16; pts.push([140 + t*120, 60 + Math.sin(t*Math.PI)*-6]); } for (let i=1;i<=10;i++) pts.push([140, 60 + i*12]); for (let i=1;i<=10;i++) pts.push([260, 60 + i*12]);
+    let g = pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="${o===3?["#ff5f8f","#ffd25f","#7fd4ff","#7dff9a"][i%4]:"#ffd98a"}"><animate attributeName="opacity" values="1;.35;1" dur="${1+(i%4)*.3}s" repeatCount="indefinite"/></circle>`).join("");
+    if (o === 3){ g += `<path d="M0 24 Q100 52 200 24 T400 24" fill="none" stroke="#3a2a1a" stroke-width="1"/>` + Array.from({length:22},(_,i)=>{ const x = i*19 + 8, y = 24 + Math.sin(i/21*Math.PI*2)*12 + 10; return `<circle cx="${x}" cy="${y}" r="3" fill="${["#ff5f8f","#ffd25f","#7fd4ff","#7dff9a"][i%4]}"><animate attributeName="opacity" values="1;.3;1" dur="${1+(i%3)*.4}s" repeatCount="indefinite"/></circle>`; }).join("") + `<circle cx="350" cy="150" r="40" fill="#ffd98a" opacity=".18"/><circle cx="50" cy="150" r="40" fill="#ffd98a" opacity=".18"/>`; }
+    return `<g>${g}</g>`; }
+  if (k === "dinner"){
+    const tbl = `<g transform="translate(342 316)"><ellipse cx="0" cy="44" rx="44" ry="6" fill="#000" opacity=".2"/><rect x="-46" y="-6" width="92" height="10" rx="3" fill="#8a5a36"/><rect x="-40" y="4" width="6" height="40" fill="#6a3e20"/><rect x="34" y="4" width="6" height="40" fill="#6a3e20"/><path d="M-46 -6 h92 v6 h-92Z" fill="#fbf6e8" opacity=".9"/>`;
+    if (o === 1) return tbl + `<rect x="-26" y="-20" width="52" height="14" rx="2" fill="#c2361a"/><rect x="-26" y="-20" width="52" height="4" fill="#e0602a"/><text x="0" y="-9.5" text-anchor="middle" font-size="7" font-weight="700" fill="#fff">PIZZA</text><text x="0" y="-26" text-anchor="middle" font-size="9">❄️</text></g>`;
+    if (o === 2) return tbl + `<ellipse cx="-4" cy="-10" rx="26" ry="7" fill="#2a2a2a"/><ellipse cx="-4" cy="-12" rx="22" ry="5.5" fill="#c2361a"/><circle cx="-12" cy="-12" r="3.6" fill="#fff"/><circle cx="-12" cy="-12" r="1.6" fill="#ffc21a"/><circle cx="4" cy="-13" r="3.6" fill="#fff"/><circle cx="4" cy="-13" r="1.6" fill="#ffc21a"/><path d="M22 -12 h20" stroke="#2a2a2a" stroke-width="3" stroke-linecap="round"/><path d="M-40 -10 q6 -8 14 0Z" fill="#d9a05a"/></g>`;
+    return tbl + `<ellipse cx="-20" cy="-10" rx="14" ry="4.5" fill="#fff" stroke="#ddd"/><rect x="-28" y="-15" width="14" height="6" rx="2" fill="#c9b08a"/><circle cx="-14" cy="-13" r="2" fill="#3a8a3a"/><ellipse cx="16" cy="-10" rx="12" ry="4" fill="#fff" stroke="#ddd"/><path d="M8 -14 q8 -6 16 0 v3 h-16Z" fill="#d9a05a"/><path d="M8 -14 q8 -4 16 0" stroke="#fff6e0" stroke-width="1.5" fill="none"/><path d="M34 -30 v12 M30 -30 h8 l-1 8 q-3 3 -6 0Z" stroke="#c9d9e8" stroke-width="1" fill="#a0102a" opacity=".85"/><rect x="-3" y="-30" width="4" height="16" fill="#fbf6e8"/><path d="M-1 -38 q-3 4 0 7 q3 -3 0 -7Z" fill="#ffcf5a"/></g>`; }
+  if (k === "movie"){
+    const bl = `<path d="M110 330 q30 -26 70 -6 q20 10 40 -4 q20 -12 60 6 l6 22 q-90 18 -182 0Z" fill="#c9a0d8" opacity=".95"/><path d="M130 332 l10 18 M170 326 l8 22 M230 326 l6 22 M262 330 l8 18" stroke="#fff" stroke-width="2" opacity=".5"/>`;
+    if (o === 1) return bl;
+    const pop = `<g transform="translate(250 392)"><path d="M-14 -16 h28 l-4 22 h-20Z" fill="#fff"/><path d="M-14 -16 h28 l-4 22 h-20Z" fill="none" stroke="#e8274a" stroke-width="2" stroke-dasharray="4 4"/>${[[-8,-19],[0,-22],[8,-19],[-4,-24],[5,-26]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#fff7dc" stroke="#e8d0a0" stroke-width=".8"/>`).join("")}</g>`;
+    if (o === 2) return bl + `<path d="M120 345 q40 -14 80 0 q40 14 80 0 l2 14 q-82 12 -164 0Z" fill="#7fb8e8" opacity=".9"/>` + pop;
+    return `<path d="M70 300 L200 222 L330 300" fill="none" stroke="#5a3a2a" stroke-width="2"/><path d="M80 300 L200 228 L320 300 L320 312 L80 312Z" fill="#fbf0e2" opacity=".9"/><path d="M80 300 Q140 340 120 380 M320 300 Q260 340 280 380" stroke="#e8d8c0" stroke-width="10" fill="none" opacity=".9"/>` + Array.from({length:10},(_,i)=>`<circle cx="${92+i*24}" cy="${300 - (i<5? i*12 : (9-i)*12)}" r="2.4" fill="#ffd98a"><animate attributeName="opacity" values="1;.3;1" dur="${1+(i%3)*.4}s" repeatCount="indefinite"/></circle>`).join("") + bl + pop + `<g transform="translate(152 392)"><rect x="-22" y="-20" width="44" height="28" rx="3" fill="#2a2a32"/><rect x="-19" y="-17" width="38" height="22" fill="#1a1a3a"/><path d="M2 -15 L-5 -4 H0 L-3 4 L6 -8 H1Z" fill="#ffd25f"/><rect x="-26" y="8" width="52" height="4" rx="2" fill="#8a8a92"/></g>`; }
+  return "";
+}
+function h6Room(newKey){
+  const S = h6S();
+  const base = `<svg viewBox="0 0 400 440"><defs><linearGradient id="h6W" y1="0" y2="1"><stop offset="0" stop-color="#e9d6c0"/><stop offset="1" stop-color="#d9bfa2"/></linearGradient><linearGradient id="h6Sky" y1="0" y2="1"><stop offset="0" stop-color="#0e1a44"/><stop offset="1" stop-color="#2a3a7a"/></linearGradient><linearGradient id="h6F" y1="0" y2="1"><stop offset="0" stop-color="#b07a4a"/><stop offset="1" stop-color="#7a4a26"/></linearGradient>
+      <pattern id="h6Wd" width="256" height="128" patternUnits="userSpaceOnUse"><image href="esc/wood.png" width="256" height="128" preserveAspectRatio="none"/></pattern><pattern id="h6N" width="128" height="128" patternUnits="userSpaceOnUse"><image href="esc/noise.png" width="128" height="128"/></pattern></defs>
+    <rect width="400" height="300" fill="url(#h6W)"/><rect width="400" height="300" fill="url(#h6N)" opacity=".35" style="mix-blend-mode:multiply"/>
+    <rect y="292" width="400" height="10" fill="#f4e8d6"/><rect y="300" width="400" height="140" fill="url(#h6F)"/><rect y="300" width="400" height="140" fill="url(#h6Wd)" opacity=".6"/><g stroke="#5a3418" stroke-width="1" opacity=".5"><path d="M0 334 H400 M0 372 H400 M0 414 H400"/></g>
+    <rect x="140" y="56" width="120" height="132" fill="#f4ece0"/><rect x="148" y="64" width="104" height="116" fill="url(#h6Sky)"/><circle cx="230" cy="88" r="9" fill="#fff6d8"/>${[[160,80],[178,120],[200,96],[222,140],[244,112],[190,150],[170,166]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.6" fill="#fff"><animate attributeName="cy" values="64;180" dur="${6+i%3}s" begin="${-i}s" repeatCount="indefinite"/></circle>`).join("")}<path d="M148 168 Q176 160 200 166 T252 162 V180 H148Z" fill="#e6eef8"/><rect x="196" y="64" width="8" height="116" fill="#f4ece0"/><rect x="148" y="118" width="104" height="7" fill="#f4ece0"/><rect x="134" y="186" width="132" height="8" rx="2" fill="#f4ece0"/>
+    ${S.buy.lights ? "" : `<rect x="300" y="90" width="64" height="80" fill="none" stroke="#c9a87a" stroke-width="4"/><rect x="306" y="96" width="52" height="68" fill="#cfe0e8" opacity=".5"/>`}
+    <rect x="0" y="0" width="400" height="440" fill="#000" opacity="${Object.keys(S.buy).length ? Math.max(0, .28 - Object.keys(S.buy).length*.045) : .3}"/>`;
+  const order = ["rug","lights","tree","sofa","movie","dinner"];
+  const items = order.filter(k=>S.buy[k]).map(k=>`<g class="${k===newKey?"h6-new":""}" style="transform-origin:200px 300px">${h6Item(k, S.buy[k])}</g>`).join("");
+  const slots = H6_ITEMS.filter(it=>!S.buy[it.k]).map(it=>`<button class="h6-slot" data-k="${it.k}" style="left:${it.x}%;top:${it.y}%"><span>+ ${it.n}</span></button>`).join("");
+  document.getElementById("h6Room").innerHTML = base + items + `</svg>` + slots;
+}
+function h6Home(newKey){
+  const S = h6S();
+  document.getElementById("h6Game").classList.remove("on"); document.getElementById("h6Home").classList.add("on");
+  document.getElementById("h6Stars").innerHTML = H6_STAR + h6Stars();
+  const line = document.getElementById("h6Line"); line.querySelectorAll(".h6-dot,.h6-car").forEach(e=>e.remove());
+  for (let i=0;i<=5;i++){ const d = document.createElement("i"); d.className = "h6-dot" + (i <= S.lv ? " ok" : ""); d.style.left = (i*20) + "%"; line.appendChild(d); }
+  const car = document.createElement("div"); car.className = "h6-car"; car.innerHTML = `<svg viewBox="0 0 40 24"><path d="M3 17 v-4 q0 -3 3 -4 l5 -5 q2 -2 5 -2 h9 q3 0 5 3 l3 4 q5 1 5 5 v3Z" fill="#e8274a"/><path d="M12 9 l3 -4 h5 v4Z M22 9 v-4 h3 q2 0 3 2 l1 2Z" fill="#cfe6ff"/><circle cx="11" cy="18" r="3.6" fill="#222"/><circle cx="31" cy="18" r="3.6" fill="#222"/></svg>`;
+  car.style.left = (S.lv*20) + "%"; line.appendChild(car); document.getElementById("h6Fill").style.width = (S.lv*20) + "%";
+  h6Room(newKey);
+  const all = H6_ITEMS.every(it=>S.buy[it.k]), play = document.getElementById("h6Play"), tip = document.getElementById("h6Tip");
+  play.classList.remove("gold");
+  if (S.lv >= 5 && all){ play.classList.add("gold"); play.innerHTML = `Ding-dong! Cineva sună la ușă…<small>apartamentul e gata</small>`; tip.textContent = "Totul e pregătit pentru 21."; }
+  else if (S.lv < 5){ const L = H6_LV[S.lv]; play.innerHTML = `Joacă nivelul ${S.lv+1}<small>Bobi ajunge în ${L.city}</small>`; tip.textContent = h6Stars() > 0 && !all ? "Ai stele! Atinge un „+” din cameră ca să decorezi." : "Câștigă nivele ca să aduni stele pentru decor."; }
+  else { play.innerHTML = `Nivel bonus<small>+1 stea pentru decor</small>`; tip.textContent = "Bobi e aproape. Mai ai de decorat câteva lucruri."; }
+}
+/* ---- opțiuni ---- */
+function h6Sheet(k){
+  const it = H6_ITEMS.find(x=>x.k===k), have = h6Stars();
+  const sh = document.getElementById("h6Sheet");
+  sh.innerHTML = `<h3>${it.n}</h3><p>Ai ${have} ${have===1?"stea":"stele"}. Alege varianta.</p><div class="h6-opts">${it.o.map((n,i)=>`<button class="h6-opt" data-o="${i+1}" ${have < i+1 ? "disabled" : ""}><svg class="pv" viewBox="${k==="lights"?"120 0 160 200":k==="tree"?"0 150 130 200":k==="dinner"?"280 270 124 90":k==="rug"?"60 350 280 80":k==="movie"?"60 210 280 200":"80 280 240 110"}" preserveAspectRatio="xMidYMid meet">${h6Item(k, i+1)}</svg>${n}<span class="c">${Array.from({length:i+1},()=>H6_STAR).join("")}</span></button>`).join("")}</div>`;
+  sh.classList.add("show"); document.getElementById("h6Shade").classList.add("show");
+  sh.querySelectorAll(".h6-opt").forEach(b=>b.onclick = e=>{ e.stopPropagation(); const o = +b.dataset.o, S = h6S(); if (h6Stars() < o) return;
+    S.spent += o; S.buy[k] = o; save(); h6SheetClose(); h6Home(k); const st = document.getElementById("h6Stars"); st.classList.remove("bump"); void st.offsetWidth; st.classList.add("bump");
+    const r = document.getElementById("h6Room").getBoundingClientRect(); confetti(r.left + r.width*it.x/100, r.top + r.height*it.y/100, 40); });
+}
+function h6SheetClose(){ document.getElementById("h6Sheet").classList.remove("show"); document.getElementById("h6Shade").classList.remove("show"); }
+/* ---- motorul match-3 ---- */
+const N6 = 7; let G = null;
+function h6Rand(){ return H6_TYPES[Math.floor(Math.random()*H6_TYPES.length)]; }
+function h6Tile(t, sp){ const el = document.createElement("div"); el.className = "h6-t"; el.innerHTML = H6_TILES[sp==="x"?"x":t] + (sp==="h"||sp==="v"?`<span class="sp ${sp}"></span>`:""); return { t: sp==="x"?"x":t, sp: sp||null, el }; }
+function h6Pos(cell, r, c){ cell.el.style.transform = `translate(${c*G.S + G.S*.06}px, ${r*G.S + G.S*.06}px)`; }
+function h6Start(idx){
+  const bonus = idx >= 5, L = bonus ? { city:"Plimbare prin Timișoara", moves:16, goal:{ [h6Rand()]:14 } } : H6_LV[idx];
+  document.getElementById("h6Home").classList.remove("on"); document.getElementById("h6Game").classList.add("on");
+  const board = document.getElementById("h6Board"), W = Math.min(392, innerWidth - 24), S = Math.floor(W / N6);
+  board.style.width = board.style.height = (S*N6) + "px"; board.innerHTML = "";
+  for (let r=0;r<N6;r++) for (let c=0;c<N6;c++){ const d = document.createElement("div"); d.className = "h6-cell"; d.style.cssText = `left:${c*S+2}px;top:${r*S+2}px;width:${S-4}px;height:${S-4}px;background:${(r+c)%2?"rgba(220,190,150,.22)":"rgba(220,190,150,.1)"}`; board.appendChild(d); }
+  G = { S, idx, bonus, L, moves:L.moves, left:{...L.goal}, busy:false, grid:[], sel:null, over:false };
+  for (let r=0;r<N6;r++){ G.grid[r] = []; for (let c=0;c<N6;c++){ let t; do { t = h6Rand(); } while ((c>=2 && G.grid[r][c-1].t===t && G.grid[r][c-2].t===t) || (r>=2 && G.grid[r-1][c].t===t && G.grid[r-2][c].t===t));
+    const cell = h6Tile(t); cell.el.style.width = cell.el.style.height = (S*.88) + "px"; board.appendChild(cell.el); G.grid[r][c] = cell; cell.el.style.transition = "none"; h6Pos(cell, r - N6, c); } }
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ for (let r=0;r<N6;r++) for (let c=0;c<N6;c++){ const cell = G.grid[r][c]; cell.el.style.transition = ""; cell.el.style.transitionDelay = (c*20 + (N6-r)*25) + "ms"; h6Pos(cell, r, c); } setTimeout(()=>{ G.grid.flat().forEach(x=>x.el.style.transitionDelay = ""); }, 700); }));
+  document.getElementById("h6City").textContent = (bonus ? "" : `Nivelul ${idx+1}: `) + L.city;
+  h6Hud(); if (!h6HasMove()) h6Shuffle();
+  h6Modal(`<h3>${bonus ? "Nivel bonus" : "Nivelul " + (idx+1)}</h3><p>${bonus ? "Câștigă încă o stea pentru decor." : "Bobi trece prin " + L.city + "."}<br>Adună în ${L.moves} de mutări:</p><div class="h6-mg">${Object.entries(L.goal).map(([t,n])=>`<div class="h6-goal" style="color:#3a2418">${H6_TILES[t]}${n}</div>`).join("")}</div><button class="h6-play" id="h6Go" style="margin:0">Hai!</button>`);
+  document.getElementById("h6Go").onclick = e=>{ e.stopPropagation(); h6ModalClose(); };
+}
+function h6Hud(){ document.getElementById("h6Moves").textContent = G.moves;
+  document.getElementById("h6Goals").innerHTML = Object.entries(G.left).map(([t,n])=>`<div class="h6-goal ${n<=0?"done":""}">${H6_TILES[t]}${Math.max(0,n)}</div>`).join(""); }
+function h6Cell(e){ const b = document.getElementById("h6Board").getBoundingClientRect(); const c = Math.floor((e.clientX - b.left)/G.S), r = Math.floor((e.clientY - b.top)/G.S); return (r>=0&&r<N6&&c>=0&&c<N6) ? [r,c] : null; }
+let h6Down = null;
+document.getElementById("h6Board").addEventListener("pointerdown", e=>{ if (!G || G.busy || G.over) return; e.preventDefault(); const p = h6Cell(e); if (!p) return; h6Down = { p, x:e.clientX, y:e.clientY, moved:false }; });
+document.getElementById("h6Board").addEventListener("pointermove", e=>{ if (!h6Down || h6Down.moved || !G || G.busy) return; const dx = e.clientX - h6Down.x, dy = e.clientY - h6Down.y;
+  if (Math.max(Math.abs(dx),Math.abs(dy)) > G.S*.35){ h6Down.moved = true; const [r,c] = h6Down.p, q = Math.abs(dx) > Math.abs(dy) ? [r, c + Math.sign(dx)] : [r + Math.sign(dy), c]; h6ClearSel(); if (q[0]>=0&&q[0]<N6&&q[1]>=0&&q[1]<N6) h6Swap(h6Down.p, q); } });
+document.getElementById("h6Board").addEventListener("pointerup", e=>{ if (!h6Down || !G) { h6Down = null; return; } if (!h6Down.moved && !G.busy){ const p = h6Down.p;
+  if (G.sel && Math.abs(G.sel[0]-p[0]) + Math.abs(G.sel[1]-p[1]) === 1){ const a = G.sel; h6ClearSel(); h6Swap(a, p); }
+  else { h6ClearSel(); G.sel = p; G.grid[p[0]][p[1]].el.classList.add("sel"); } } h6Down = null; });
+function h6ClearSel(){ if (G && G.sel){ const c = G.grid[G.sel[0]][G.sel[1]]; if (c) c.el.classList.remove("sel"); G.sel = null; } }
+const h6Wait = ms=>new Promise(r=>setTimeout(r, ms));
+async function h6Swap(a, b){
+  if (G.busy || G.over || G.moves <= 0) return; G.busy = true;
+  const A = G.grid[a[0]][a[1]], B = G.grid[b[0]][b[1]];
+  G.grid[a[0]][a[1]] = B; G.grid[b[0]][b[1]] = A; h6Pos(B, a[0], a[1]); h6Pos(A, b[0], b[1]); await h6Wait(210);
+  if (A.sp === "x" || B.sp === "x"){ G.moves--; h6Hud(); const bomb = A.sp==="x" ? A : B, other = A.sp==="x" ? B : A, set = new Set();
+    const bp = A.sp==="x" ? b : a; set.add(bp.join(","));
+    for (let r=0;r<N6;r++) for (let c=0;c<N6;c++){ const x = G.grid[r][c]; if (other.sp==="x" || x.t === other.t) set.add(r+","+c); }
+    await h6Clear(set, []); await h6Resolve(null); return h6After(); }
+  const runs = h6Runs();
+  if (!runs.length){ G.grid[a[0]][a[1]] = A; G.grid[b[0]][b[1]] = B; h6Pos(A, a[0], a[1]); h6Pos(B, b[0], b[1]); await h6Wait(210); G.busy = false; return; }
+  G.moves--; h6Hud(); await h6Resolve([a, b]); h6After();
+}
+function h6Runs(){ const runs = [];
+  for (let r=0;r<N6;r++){ let c = 0; while (c < N6){ const t = G.grid[r][c].t; let e = c; while (e+1 < N6 && G.grid[r][e+1].t === t && t !== "x") e++; if (e - c >= 2) runs.push({ cells:Array.from({length:e-c+1},(_,i)=>[r,c+i]), dir:"h", t }); c = e + 1; } }
+  for (let c=0;c<N6;c++){ let r = 0; while (r < N6){ const t = G.grid[r][c].t; let e = r; while (e+1 < N6 && G.grid[e+1][c].t === t && t !== "x") e++; if (e - r >= 2) runs.push({ cells:Array.from({length:e-r+1},(_,i)=>[r+i,c]), dir:"v", t }); r = e + 1; } }
+  return runs; }
+async function h6Resolve(swapped){
+  let first = true;
+  while (true){
+    const runs = h6Runs(); if (!runs.length) break;
+    const set = new Set(), make = [];
+    runs.forEach(run=>{ run.cells.forEach(p=>set.add(p.join(",")));
+      if (run.cells.length >= 4){ let piv = run.cells[Math.floor(run.cells.length/2)];
+        if (first && swapped) swapped.forEach(s=>{ if (run.cells.some(p=>p[0]===s[0]&&p[1]===s[1])) piv = s; });
+        make.push({ p:piv, t:run.t, sp: run.cells.length >= 5 ? "x" : (run.dir === "h" ? "h" : "v") }); } });
+    await h6Clear(set, make); first = false;
+  }
+}
+async function h6Clear(set, make){
+  const q = [...set]; const seen = new Set(q);
+  while (q.length){ const [r,c] = q.shift().split(",").map(Number); const x = G.grid[r][c]; if (!x) continue;
+    if (x.sp === "h" || x.sp === "v"){ for (let i=0;i<N6;i++){ const k = x.sp==="h" ? r+","+i : i+","+c; if (!seen.has(k)){ seen.add(k); q.push(k); } }
+      const fl = document.createElement("div"); fl.className = "h6-flash"; if (x.sp==="h"){ fl.style.cssText = `left:0;top:${r*G.S+G.S*.3}px;width:${G.S*N6}px;height:${G.S*.4}px`; } else { fl.style.cssText = `top:0;left:${c*G.S+G.S*.3}px;height:${G.S*N6}px;width:${G.S*.4}px`; }
+      document.getElementById("h6Board").appendChild(fl); setTimeout(()=>fl.remove(), 400); } }
+  make.forEach(m=>seen.delete(m.p.join(",")));
+  const board = document.getElementById("h6Board");
+  seen.forEach(k=>{ const [r,c] = k.split(",").map(Number), x = G.grid[r][c]; if (!x) return;
+    if (G.left[x.t] !== undefined && G.left[x.t] > 0){ G.left[x.t]--; }
+    x.el.classList.add("pop"); setTimeout(()=>x.el.remove(), 230); G.grid[r][c] = null; });
+  make.forEach(m=>{ const old = G.grid[m.p[0]][m.p[1]]; if (old){ if (G.left[old.t] !== undefined && G.left[old.t] > 0) G.left[old.t]--; old.el.remove(); }
+    const cell = h6Tile(m.t, m.sp); cell.el.style.width = cell.el.style.height = (G.S*.88) + "px"; board.appendChild(cell.el); h6Pos(cell, m.p[0], m.p[1]); G.grid[m.p[0]][m.p[1]] = cell; cell.el.animate([{ transform:cell.el.style.transform + " scale(.2)" },{ transform:cell.el.style.transform }], { duration:300, easing:"cubic-bezier(.2,1.6,.4,1)" }); });
+  if (seen.size >= 6){ const f = document.createElement("div"); f.className = "h6-float"; f.textContent = seen.size >= 12 ? "Super!" : "Bravo!"; f.style.left = (G.S*N6/2 - 30) + "px"; f.style.top = (G.S*N6/2 - 20) + "px"; board.appendChild(f); setTimeout(()=>f.remove(), 900); }
+  h6Hud(); await h6Wait(240);
+  for (let c=0;c<N6;c++){ let w = N6 - 1; for (let r=N6-1;r>=0;r--){ if (G.grid[r][c]){ if (w !== r){ G.grid[w][c] = G.grid[r][c]; G.grid[r][c] = null; h6Pos(G.grid[w][c], w, c); } w--; } }
+    for (let r=w, k=0; r>=0; r--, k++){ const cell = h6Tile(h6Rand()); cell.el.style.width = cell.el.style.height = (G.S*.88) + "px"; cell.el.style.transition = "none"; board.appendChild(cell.el); h6Pos(cell, -1-k, c); G.grid[r][c] = cell;
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{ cell.el.style.transition = ""; h6Pos(cell, r, c); })); } }
+  await h6Wait(300);
+}
+function h6HasMove(){ for (let r=0;r<N6;r++) for (let c=0;c<N6;c++){ if (G.grid[r][c].t === "x") return true;
+  for (const [dr,dc] of [[0,1],[1,0]]){ const r2 = r+dr, c2 = c+dc; if (r2>=N6||c2>=N6) continue; const A = G.grid[r][c], B = G.grid[r2][c2]; G.grid[r][c] = B; G.grid[r2][c2] = A; const ok = h6Runs().length > 0; G.grid[r][c] = A; G.grid[r2][c2] = B; if (ok) return true; } } return false; }
+function h6Shuffle(){ let tries = 0; do { const all = G.grid.flat(); for (let i=all.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [all[i],all[j]] = [all[j],all[i]]; } for (let r=0;r<N6;r++) for (let c=0;c<N6;c++){ G.grid[r][c] = all[r*N6+c]; h6Pos(G.grid[r][c], r, c); } } while ((h6Runs().length || !h6HasMove()) && ++tries < 50); }
+function h6After(){
+  const won = Object.values(G.left).every(n=>n<=0);
+  if (won){ G.over = true; const S = h6S(), st = G.bonus ? 1 : (G.moves >= 6 ? 3 : G.moves >= 3 ? 2 : 1);
+    if (G.bonus) S.bonus++; else { S.st[G.idx] = Math.max(S.st[G.idx]||0, st); if (S.lv === G.idx) S.lv = G.idx + 1; } save();
+    const msgs = ["Bobi a trecut de Pitești!","Bobi a trecut de Râmnicu Vâlcea!","Bobi a trecut de Sibiu!","Bobi a trecut de Deva!","Bobi a ajuns în Timișoara!"];
+    setTimeout(()=>{ confetti(innerWidth/2, innerHeight*.35, 90); h6Modal(`<h3>${G.bonus ? "Stea bonus!" : "Nivel câștigat!"}</h3><div class="bigs">${[1,2,3].slice(0, G.bonus?1:3).map(i=>H6_STAR.replace("<svg ", `<svg class="${i<=st?"":"off"}" `)).join("")}</div><p>${G.bonus ? "Încă o stea pentru decor." : msgs[G.idx]}<br>Ai acum ${h6Stars()} ${h6Stars()===1?"stea":"stele"} de cheltuit.</p><button class="h6-play" id="h6Back" style="margin:0">Înapoi în apartament</button>`);
+      document.getElementById("h6Back").onclick = e=>{ e.stopPropagation(); h6ModalClose(); h6Home(); }; }, 500); G.busy = false; return; }
+  if (G.moves <= 0){ G.over = true; setTimeout(()=>{ h6Modal(`<h3>Bobi a rămas în pană</h3><p>Nu mai sunt mutări. Mai încearcă, e aproape!</p><div style="display:flex;gap:8px"><button class="h6-play" id="h6Re" style="margin:0">Încă o dată</button></div><button class="h6-quit" id="h6Hm" style="background:#eadbc6;color:#5a3a28">Înapoi în apartament</button>`);
+    document.getElementById("h6Re").onclick = e=>{ e.stopPropagation(); h6ModalClose(); h6Start(G.idx); }; document.getElementById("h6Hm").onclick = e=>{ e.stopPropagation(); h6ModalClose(); h6Home(); }; }, 400); G.busy = false; return; }
+  if (!h6HasMove()) h6Shuffle(); G.busy = false;
+}
+function h6Modal(html){ const m = document.getElementById("h6Modal"); m.innerHTML = `<div class="h6-mb">${html}</div>`; m.classList.add("show"); }
+function h6ModalClose(){ document.getElementById("h6Modal").classList.remove("show"); }
+/* ---- final ---- */
+function h6Final(){
+  const S = h6S(), en = document.getElementById("h6End");
+  const list = H6_ITEMS.map(it=>`<li>${it.n}: <b>${it.o[S.buy[it.k]-1]}</b></li>`).join("");
+  en.innerHTML = `<div class="h6-ding">Ding-dong!</div><div class="h6-pol"><img src="ziua10-bobi.jpg" alt=""><span>Ajuns acasă. 21.12.</span></div>
+    <div class="h6-endm"><div class="msg">Ai pregătit totul perfect. Pe 21 vin acasă și facem exact seara asta, cum ai ales-o tu.<br><span style="float:right">Bobi</span></div><div style="clear:both"></div><ul>${list}</ul></div>
+    <button class="h6-play gold" id="h6Save" style="max-width:330px">Salvează planul serii</button><button class="h6-quit" id="h6EndB" style="background:rgba(0,0,0,.25)">Înapoi în apartament</button>`;
+  en.classList.add("show"); S.done = 1; save(); setTimeout(()=>confetti(innerWidth/2, innerHeight*.3, 140), 900);
+  document.getElementById("h6EndB").onclick = e=>{ e.stopPropagation(); en.classList.remove("show"); };
+  document.getElementById("h6Save").onclick = async e=>{ e.stopPropagation(); try { await document.fonts.ready; } catch(_){}
+    const c = document.createElement("canvas"); c.width = 1080; c.height = 1350; const x = c.getContext("2d");
+    const g = x.createLinearGradient(0,0,0,1350); g.addColorStop(0,"#ffd9a0"); g.addColorStop(1,"#e0804a"); x.fillStyle = g; x.fillRect(0,0,1080,1350);
+    x.fillStyle = "#fff8ee"; x.beginPath(); x.roundRect(80,120,920,1110,40); x.fill();
+    x.fillStyle = "#a3401a"; x.textAlign = "center"; x.font = "700 64px Fredoka, sans-serif"; x.fillText("Planul serii de 21", 540, 250);
+    x.fillStyle = "#8a6a4a"; x.font = "500 34px Fredoka, sans-serif"; x.fillText("ales de Diuța, pentru Bobi", 540, 305);
+    x.textAlign = "left"; H6_ITEMS.forEach((it,i)=>{ const y = 420 + i*120; x.fillStyle = "#8a6a4a"; x.font = "500 32px Fredoka, sans-serif"; x.fillText(it.n, 150, y); x.fillStyle = "#3a2418"; x.font = "700 44px Fredoka, sans-serif"; x.fillText(it.o[S.buy[it.k]-1], 150, y + 52); });
+    x.textAlign = "center"; x.fillStyle = "#24316b"; x.font = "700 60px Caveat, cursive"; x.fillText("Ne vedem pe 21. Bobi", 540, 1150);
+    muShareCanvas(c, "planul-serii.png", "Planul serii de 21", "Planul s-a salvat."); };
+}
+/* ---- evenimente ---- */
+H6.addEventListener("click", e=>{ const sl = e.target.closest(".h6-slot"); if (sl){ e.stopPropagation(); if (h6Stars() < 1){ toast("Câștigă un nivel ca să ai stele ⭐"); return; } h6Sheet(sl.dataset.k); } });
+document.getElementById("h6Shade").addEventListener("click", e=>{ e.stopPropagation(); h6SheetClose(); });
+document.getElementById("h6Play").addEventListener("click", e=>{ e.stopPropagation(); const S = h6S(); if (S.lv >= 5 && H6_ITEMS.every(it=>S.buy[it.k])) return h6Final(); h6Start(S.lv); });
+document.getElementById("h6Quit").addEventListener("click", e=>{ e.stopPropagation(); G = null; h6Home(); });
+document.getElementById("h6X").addEventListener("click", e=>{ e.stopPropagation(); closeDay16(); });
+function openDay16(){ H6.classList.add("show"); h6ModalClose(); h6SheetClose(); document.getElementById("h6End").classList.remove("show"); h6Home();
+  const S = h6S(); if (!S.seen){ S.seen = 1; save(); h6Modal(`<h3>Bobi vine acasă</h3><p>Bobi pleacă din București spre Timișoara. Până ajunge, pregătește apartamentul pentru seara de 21.</p><p style="font-size:14px">Câștigă nivele ca să aduni stele. Cu stelele cumperi decorul: canapeaua, bradul, cina și altele. Variantele mai scumpe costă mai multe stele.</p><button class="h6-play" id="h6Ok" style="margin:0">Pornim</button>`); document.getElementById("h6Ok").onclick = ev=>{ ev.stopPropagation(); h6ModalClose(); }; } }
+function closeDay16(){ H6.classList.remove("show"); G = null; }
+addEventListener("keydown", e=>{ if (e.key==="Escape" && H6.classList.contains("show")) closeDay16(); });
 /* ---------- toast ---------- */
 const toastEl = document.getElementById("toast"); let toastT;
 function toast(msg){ toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(()=>toastEl.classList.remove("show"), 2600); }
@@ -5055,7 +5409,7 @@ function burst(x, y, n, glyphs){
   }
 }
 document.addEventListener("pointerdown", e=>{
-  if (e.target.closest(".gift, .letter, .ticket, .wcard, .qcard, .fwrap, .fzoom, .nwrap, .gwrap, .vwrap, .rwrap, .ctwrap, .ct-bonus, .cert-ov, .dwrap, .interro, .twrap, #xp, #tama, #tamaFab, #mus, #esc, #wrap, h1")) return;
+  if (e.target.closest(".gift, .letter, .ticket, .wcard, .qcard, .fwrap, .fzoom, .nwrap, .gwrap, .vwrap, .rwrap, .ctwrap, .ct-bonus, .cert-ov, .dwrap, .interro, .twrap, #xp, #tama, #tamaFab, #mus, #esc, #wrap, #home16, h1")) return;
   burst(e.clientX, e.clientY, 9, ["❄","✦","❅","♥"]);
 });
 
