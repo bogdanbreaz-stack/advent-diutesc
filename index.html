@@ -1718,6 +1718,9 @@ button.claim{border:0;cursor:pointer}
 .h6-play small{display:block;font-weight:500;font-size:13px;opacity:.9}
 .h6-play:active{transform:translateY(3px);box-shadow:0 2px 0 #2a6a2a}
 .h6-play.gold{background:linear-gradient(180deg,#ffd25f,#e0902a);box-shadow:0 5px 0 #9a5a10,0 10px 20px rgba(0,0,0,.3);color:#4a2a06}
+.h6-ex{margin-top:10px;width:100%;max-width:420px;display:flex;align-items:center;gap:12px;border:0;border-radius:18px;padding:9px 14px;background:linear-gradient(180deg,#fff3dc,#f2d4a6);box-shadow:0 4px 0 #b88a4a,0 10px 18px rgba(0,0,0,.28);cursor:pointer;text-align:left;font-family:Fredoka,sans-serif;color:#5a3418}
+.h6-ex img{width:46px;height:auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.h6-ex b{display:block;font-size:15.5px}.h6-ex small{display:block;font-size:12.5px;opacity:.8;margin-top:1px}
 .h6-tip{color:rgba(255,255,255,.8);font-size:13px;text-align:center;margin-top:10px;max-width:340px;line-height:1.35}
 /* sertar opțiuni */
 .h6-sheet{position:absolute;left:0;right:0;bottom:0;z-index:30;background:#fff8ee;border-radius:24px 24px 0 0;padding:18px 16px max(18px,env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.35);transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
@@ -2756,6 +2759,7 @@ Te iubesc tare, tare și îți doresc un advent calendar drăguț!</p>
     <div class="h6-road"><div class="h6-line" id="h6Line"><div class="h6-fill" id="h6Fill"></div></div><div class="h6-cities"><span>București</span><span>Pitești</span><span>Vâlcea</span><span>Sibiu</span><span>Deva</span><span>Timișoara</span></div></div>
     <div class="h6-room" id="h6Room"></div>
     <button class="h6-play" id="h6Play"></button>
+    <button class="h6-ex" id="h6Ex"><img src="acasa/b/lid0.webp" alt=""><span><b>Joc extra: Bagajele lui Bobi</b><small id="h6ExS"></small></span></button>
     <div class="h6-tip" id="h6Tip"></div>
   </section>
   <section class="h6-scr" id="h6Game">
@@ -2763,6 +2767,10 @@ Te iubesc tare, tare și îți doresc un advent calendar drăguț!</p>
     <div class="h6-city" id="h6City"></div>
     <div class="h6-board" id="h6Board"></div><canvas class="h6-cv" id="h6Cv"></canvas>
     <button class="h6-quit" id="h6Quit">Înapoi în apartament</button>
+  </section>
+  <section class="h6-scr" id="h6Bag">
+    <div class="h6-hud" style="align-items:center"><button class="h6-box" id="bgBack" style="border:0;font:600 13px Fredoka,sans-serif;cursor:pointer">‹ Acasă</button><div class="h6-city" id="bgTitle" style="flex:1;text-align:center;margin:0"></div><button class="h6-box" id="bgHint" style="border:0;font:600 13px Fredoka,sans-serif;cursor:pointer">Indiciu</button></div>
+    <canvas id="bgCv" style="margin-top:8px;touch-action:none"></canvas>
   </section>
   <div class="h6-shade" id="h6Shade"></div>
   <div class="h6-sheet" id="h6Sheet"></div>
@@ -5161,7 +5169,7 @@ const H6_ITEMS = [
 function h6CatName(){ const n = state.m13 && state.m13.cat; return n ? n : ""; }
 function h6Opt(it, i){ return it.k === "cat" && i === 2 && h6CatName() ? h6CatName() + ", pisicuța adoptată la muzeu" : it.o[i]; }
 function h6S(){ if (!state.d16) state.d16 = { lv:0, st:{}, bonus:0, spent:0, buy:{} }; return state.d16; }
-function h6Stars(){ const S = h6S(); return Object.values(S.st).reduce((a,b)=>a+b,0) + S.bonus - S.spent; }
+function h6Stars(){ const S = h6S(); return Object.values(S.st).reduce((a,b)=>a+b,0) + S.bonus + (S.ex||0) - S.spent; }
 /* ---- desenul camerei ---- */
 const H6_META = {"sofa1":[74.4,290.4,251.2,93.2],"sofa2":[74.4,290.4,251.2,93.2],"sofa3":[66.8,285.6,266.4,98.8],"rug1":[72.4,367.6,255.2,60.0],"rug2":[64.0,364.0,272.0,67.6],"rug3":[54.0,372.0,292.0,56.0],"tree1":[33.6,234.0,60.8,108.8],"tree2":[6.8,152.4,114.4,193.2],"tree3":[0.0,114.4,135.6,233.2],"tree3g":[29.2,96.0,85.2,221.6],"lights1":[166.4,141.2,67.2,48.4],"lights1g":[146.4,118.4,107.2,71.2],"lights2":[128.4,48.4,143.2,154.0],"lights2g":[122.0,42.8,156.0,165.2],"lights3":[3.6,12.8,392.8,189.6],"lights3g":[11.2,15.6,377.6,192.4],"dinner1":[304.4,315.2,91.2,77.6],"dinner2":[303.6,330.0,92.8,62.8],"dinner3":[303.6,313.2,92.8,79.6],"dinner3g":[330.4,284.4,67.2,67.2],"movie1":[104.4,299.6,97.2,78.0],"movie2":[104.4,299.6,195.2,119.2],"movie3":[54.4,198.8,291.2,220.0],"movie3g":[60.4,224.4,279.2,195.6],"curt1":[102.0,38.8,196.0,174.8],"curt2":[102.0,38.8,196.0,174.8],"curt3":[102.0,38.8,196.0,187.6],"pic1":[296.8,83.2,74.4,97.6],"pic2":[292.8,82.4,82.4,102.4],"pic3":[286.8,62.8,94.4,126.0],"plant1":[22.4,350.4,35.2,67.2],"plant2":[0.0,283.2,86.4,139.6],"plant3":[0.0,12.8,92.8,418.8],"cat1":[262.0,366.4,60.0,59.2],"cat2":[252.0,386.8,105.6,40.8],"cat3":[246.4,364.0,111.2,63.6]};
 function h6Lay(n, cls){ const m = H6_META[n]; if (!m) return ""; return `<img class="${cls||""}" src="acasa/${n}.webp" alt="" draggable="false" style="left:${m[0]/4}%;top:${m[1]/4.4}%;width:${m[2]/4}%;height:${m[3]/4.4}%">`; }
@@ -5184,6 +5192,8 @@ function h6Home(newKey){
   const car = document.createElement("div"); car.className = "h6-car"; car.innerHTML = `<svg viewBox="0 0 40 24"><path d="M3 17 v-4 q0 -3 3 -4 l5 -5 q2 -2 5 -2 h9 q3 0 5 3 l3 4 q5 1 5 5 v3Z" fill="#e8274a"/><path d="M12 9 l3 -4 h5 v4Z M22 9 v-4 h3 q2 0 3 2 l1 2Z" fill="#cfe6ff"/><circle cx="11" cy="18" r="3.6" fill="#222"/><circle cx="31" cy="18" r="3.6" fill="#222"/></svg>`;
   car.style.left = (S.lv*20) + "%"; line.appendChild(car); document.getElementById("h6Fill").style.width = (S.lv*20) + "%";
   h6Room(newKey);
+  document.getElementById("h6Ex").style.display = BAG_READY ? "" : "none";
+  { const ex = h6S().ex || 0; document.getElementById("h6ExS").textContent = ex >= 5 ? "Toate cele 5 valize sunt gata. Poți să le refaci oricând." : `Fă valizele lui Bobi și câștigă până la 5 stele. Gata: ${ex} din 5`; }
   const all = H6_ITEMS.every(it=>S.buy[it.k]), play = document.getElementById("h6Play"), tip = document.getElementById("h6Tip");
   play.classList.remove("gold");
   if (S.lv >= 5 && all){ play.classList.add("gold"); play.innerHTML = `Ding-dong! Cineva sună la ușă…<small>apartamentul e gata</small>`; tip.textContent = "Totul e pregătit pentru 21."; }
@@ -5312,6 +5322,112 @@ function h6WinCore(st0){
 }
 function h6Modal(html){ const m = document.getElementById("h6Modal"); m.innerHTML = `<div class="h6-mb">${html}</div>`; m.classList.add("show"); }
 function h6ModalClose(){ document.getElementById("h6Modal").classList.remove("show"); }
+/* ---- joc extra: Bagajele lui Bobi ---- */
+const BAG_READY = new URLSearchParams(location.search).has("preview");
+const BG_SH = {hoodie:[[0,0],[1,0],[0,1],[1,1]],teddy:[[0,0],[0,1],[1,1]],shoes:[[0,0],[1,0]],tee:[[0,0],[1,0],[2,0],[1,1]],jeans:[[0,0],[0,1],[0,2]],jacket:[[1,0],[2,0],[0,1],[1,1]],gift:[[0,0]],laptop:[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]],umbrella:[[0,0],[1,0],[2,0],[3,0]],scarf:[[0,0],[0,1],[0,2],[1,2]]};
+const BG_NM = {hoodie:"hanoracul",teddy:"ursulețul",shoes:"adidașii",tee:"tricoul cu inimă",jeans:"blugii",jacket:"geaca",gift:"cadoul pentru Diuța",laptop:"laptopul",umbrella:"umbrela",scarf:"fularul"};
+const BG_LV = [
+  { c:3, r:3, p:["hoodie","jeans","shoes"], t:"Bagajul de mână", s:"Începem ușor: hanoracul, blugii și adidașii." },
+  { c:4, r:3, p:["tee","jeans","teddy","shoes"], t:"Valiza albastră", s:"Ursulețul vine și el acasă." },
+  { c:4, r:4, p:["hoodie","tee","jacket","teddy","gift"], t:"Valiza verde", s:"Grijă la geacă, e cam încăpățânată." },
+  { c:5, r:4, p:["laptop","umbrella","scarf","hoodie","shoes"], t:"Geanta mare", s:"Laptopul ocupă mult. Gândește înainte să pui." },
+  { c:5, r:5, p:["laptop","hoodie","jacket","tee","teddy","jeans","gift"], t:"Valiza cu cadoul pentru Diuța", s:"Ultima și cea mai plină. Cadoul trebuie să încapă neapărat." }
+];
+let BG = null;
+const BG_IMG = {}; function bgImg(n){ if (!BG_IMG[n]){ const i = new Image(); i.src = "acasa/b/" + n + ".webp"; BG_IMG[n] = i; } return BG_IMG[n]; }
+function bgRot(cells, r){ let c = cells.map(p=>p.slice()); for (let k=0;k<r;k++) c = c.map(([x,y])=>[-y,x]); const mx = Math.min(...c.map(p=>p[0])), my = Math.min(...c.map(p=>p[1])); return c.map(([x,y])=>[x-mx,y-my]); }
+function bgDim(cells){ return [Math.max(...cells.map(p=>p[0]))+1, Math.max(...cells.map(p=>p[1]))+1]; }
+function bgS(){ const S = h6S(); if (S.ex == null) S.ex = 0; return S; }
+function bgOpen(i){
+  const L = BG_LV[i]; bgImg("case"+i); bgImg("lid"+i); L.p.forEach(bgImg);
+  document.getElementById("h6Home").classList.remove("on"); document.getElementById("h6Bag").classList.add("on");
+  const cv = document.getElementById("bgCv"), box = cv.parentElement.getBoundingClientRect();
+  const W = Math.min(420, innerWidth - 20), H = Math.max(420, innerHeight - 150), dpr = Math.min(2, devicePixelRatio || 1);
+  cv.width = W*dpr; cv.height = H*dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
+  const x = cv.getContext("2d"); x.setTransform(dpr,0,0,dpr,0,0); x.imageSmoothingQuality = "high";
+  const k = Math.min((W - 30)/(L.c*40 + 36), (H*.52)/(L.r*40 + 58), 1.55), cs = 40*k;
+  const cw = (L.c*40 + 36)*k, chh = (L.r*40 + 58)*k, cx0 = (W - cw)/2, cy0 = 8;
+  BG = { i, L, x, W, H, k, cs, cx0, cy0, gx: cx0 + 18*k, gy: cy0 + 32*k, grid:{}, pcs: L.p.map((n,j)=>({ n, j, r:0, cells:BG_SH[n].map(p=>p.slice()), at:null })), drag:null, anim:0, done:false, ty0: cy0 + chh + 14 };
+  BG.pcs.forEach(p=>{ p.r = [0,1,2,3][(j=>(j*7+i*3)%4)(p.j)]; p.cells = bgRot(BG_SH[p.n], p.r); });
+  document.getElementById("bgTitle").textContent = `Valiza ${i+1} din 5`; bgLayout(); bgDraw();
+  const all = [L.p[0], ...L.p.slice(1)].map(n=>BG_NM[n]);
+  h6Modal(`<h3>${L.t}</h3><p>${L.s}<br><br>Trage lucrurile în valiză. Atinge o piesă ca s-o rotești. Valiza se închide doar când e plină.</p><button class="h6-play" id="h6Go" style="margin:0">Hai la bagaje!</button>`);
+  document.getElementById("h6Go").onclick = e=>{ e.stopPropagation(); h6ModalClose(); };
+  Promise.all([bgImg("case"+i), ...L.p.map(bgImg)].map(im=>im.complete ? 1 : new Promise(r=>{ im.onload = im.onerror = r; }))).then(bgDraw);
+}
+function bgLayout(){
+  const B = BG, ts = B.cs*.62, pad = 12; let x = pad, y = B.ty0 + 6, rowH = 0;
+  B.pcs.filter(p=>!p.at).forEach(p=>{ const [w,h] = bgDim(p.cells); if (x + w*ts > B.W - pad){ x = pad; y += rowH + 12; rowH = 0; } p.tx = x; p.ty = y; p.ts = ts; x += w*ts + 14; rowH = Math.max(rowH, h*ts); });
+  B.trayH = y + rowH - B.ty0;
+}
+function bgPieceRect(p){ const [w,h] = bgDim(p.cells); if (p.drag) return { x:p.dx, y:p.dy, s:BG.cs, w, h }; if (p.at) return { x:BG.gx + p.at[0]*BG.cs, y:BG.gy + p.at[1]*BG.cs, s:BG.cs, w, h }; return { x:p.tx, y:p.ty, s:p.ts, w, h }; }
+function bgDrawPiece(p, ghost){
+  const x = BG.x, R = bgPieceRect(p), im = BG_IMG[p.n], [bw, bh] = bgDim(BG_SH[p.n]);
+  if (!im || !im.naturalWidth) return;
+  x.save(); x.translate(R.x + R.w*R.s/2, R.y + R.h*R.s/2); x.rotate(p.r*Math.PI/2);
+  if (p.drag){ x.shadowColor = "rgba(40,20,10,.35)"; x.shadowBlur = 14; x.shadowOffsetY = 8; x.scale(1.05, 1.05); }
+  x.drawImage(im, -bw*R.s/2, -bh*R.s/2, bw*R.s, bh*R.s); x.restore();
+}
+function bgDraw(){
+  const B = BG; if (!B) return; const x = B.x;
+  x.clearRect(0, 0, B.W, B.H);
+  const cim = BG_IMG["case" + B.i]; if (cim && cim.naturalWidth) x.drawImage(cim, B.cx0, B.cy0, (B.L.c*40 + 36)*B.k, (B.L.r*40 + 58)*B.k);
+  // tray
+  x.fillStyle = "rgba(255,248,238,.10)"; h6Rr(x, 6, B.ty0, B.W - 12, Math.max(60, B.trayH + 14), 18); x.fill();
+  if (!B.pcs.some(p=>!p.at) && !B.done){ x.fillStyle = "rgba(255,255,255,.7)"; x.font = "500 14px Fredoka,sans-serif"; x.textAlign = "center"; x.fillText("Valiza e plină!", B.W/2, B.ty0 + 36); }
+  // ghost
+  const d = B.drag && B.drag.p; if (d && B.snap){ x.fillStyle = B.snap.ok ? "rgba(120,220,140,.45)" : "rgba(255,90,90,.35)"; d.cells.forEach(([a,b])=>{ const cx = B.snap.gx + a, cy = B.snap.gy + b; if (cx>=0&&cy>=0&&cx<B.L.c&&cy<B.L.r){ h6Rr(x, B.gx + cx*B.cs + 2, B.gy + cy*B.cs + 2, B.cs - 4, B.cs - 4, 8); x.fill(); } }); }
+  B.pcs.filter(p=>p.at && !p.drag).forEach(p=>bgDrawPiece(p));
+  B.pcs.filter(p=>!p.at && !p.drag).forEach(p=>bgDrawPiece(p));
+  if (B.anim){ const t = Math.min(1, (performance.now() - B.anim)/700), e = 1 - Math.pow(1 - t, 3), lim = BG_IMG["lid" + B.i];
+    if (lim && lim.naturalWidth){ const w = (B.L.c*40 + 36)*B.k, h = (B.L.r*40 + 58)*B.k; x.save(); x.beginPath(); x.rect(B.cx0 - 4, B.cy0, w + 8, h); x.clip(); x.drawImage(lim, B.cx0, B.cy0 - h*(1 - e), w, h); x.restore(); }
+    if (t < 1) requestAnimationFrame(bgDraw); }
+  if (d) bgDrawPiece(d);
+}
+function bgFits(p, gx, gy, ignore){ return p.cells.every(([a,b])=>{ const cx = gx + a, cy = gy + b; return cx>=0 && cy>=0 && cx<BG.L.c && cy<BG.L.r && (!BG.grid[cx+","+cy] || BG.grid[cx+","+cy] === ignore); }); }
+function bgPlace(p, gx, gy){ p.at = [gx, gy]; p.cells.forEach(([a,b])=>BG.grid[(gx+a)+","+(gy+b)] = p); }
+function bgLift(p){ if (!p.at) return; p.cells.forEach(([a,b])=>delete BG.grid[(p.at[0]+a)+","+(p.at[1]+b)]); p.at = null; }
+function bgHit(px, py){ for (let k = BG.pcs.length - 1; k >= 0; k--){ const p = BG.pcs[k], R = bgPieceRect(p); for (const [a,b] of p.cells){ const x0 = R.x + a*R.s, y0 = R.y + b*R.s; if (px >= x0 - 4 && px <= x0 + R.s + 4 && py >= y0 - 4 && py <= y0 + R.s + 4) return p; } } return null; }
+function bgSnap(p){ const gx = Math.round((p.dx - BG.gx)/BG.cs), gy = Math.round((p.dy - BG.gy)/BG.cs); const near = Math.abs(p.dx - (BG.gx + gx*BG.cs)) < BG.cs*.6 && Math.abs(p.dy - (BG.gy + gy*BG.cs)) < BG.cs*.6 && p.cells.some(([a,b])=>gx+a>=0&&gy+b>=0&&gx+a<BG.L.c&&gy+b<BG.L.r); return near ? { gx, gy, ok: bgFits(p, gx, gy) } : null; }
+function bgCheck(){
+  if (Object.keys(BG.grid).length < BG.L.c*BG.L.r || BG.done) return;
+  BG.done = true; if (navigator.vibrate) navigator.vibrate([30,40,60]);
+  setTimeout(()=>{ BG.anim = performance.now(); requestAnimationFrame(bgDraw); }, 250);
+  const S = bgS(), first = S.ex < BG.i + 1; if (first) S.ex = BG.i + 1; save();
+  setTimeout(()=>{ const r = document.getElementById("bgCv").getBoundingClientRect(); confetti(r.left + r.width/2, r.top + 120, 100);
+    const nx = BG.i < 4;
+    h6Modal(`<h3>${nx ? "Valiza e gata!" : "Toate bagajele sunt gata!"}</h3><div class="bigs">${H6_STAR}</div><p>${first ? "+1 stea pentru decor." : "Ai mai făcut valiza asta, stelele rămân cum erau."}${!nx ? "<br>Bobi are tot ce-i trebuie să vină acasă." : ""}<br>Stele extra: ${bgS().ex} din 5.</p>${nx ? `<button class="h6-play" id="bgNext" style="margin:0">Următoarea valiză</button>` : ""}<button class="h6-quit" id="bgHm" style="background:#eadbc6;color:#5a3a28">Înapoi în apartament</button>`);
+    const n = document.getElementById("bgNext"); if (n) n.onclick = e=>{ e.stopPropagation(); h6ModalClose(); bgOpen(BG.i + 1); };
+    document.getElementById("bgHm").onclick = e=>{ e.stopPropagation(); h6ModalClose(); bgClose(); }; }, 1200);
+}
+function bgClose(){ BG = null; document.getElementById("h6Bag").classList.remove("on"); h6Home(); }
+function bgSolve(){ const L = BG.L, ord = BG.pcs.slice().sort((a,b)=>b.cells.length - a.cells.length), g = {}, sol = new Map();
+  const go = i=>{ if (i === ord.length) return true; const p = ord[i];
+    for (let r=0;r<4;r++){ const cells = bgRot(BG_SH[p.n], r), [w,h] = bgDim(cells);
+      for (let y=0;y+h<=L.r;y++) for (let x=0;x+w<=L.c;x++){ if (cells.every(([a,b])=>!g[(x+a)+","+(y+b)])){ cells.forEach(([a,b])=>g[(x+a)+","+(y+b)] = 1); sol.set(p, { r, cells, x, y }); if (go(i+1)) return true; cells.forEach(([a,b])=>delete g[(x+a)+","+(y+b)]); } } } return false; };
+  go(0); return sol; }
+function bgHint(){ if (!BG || BG.done) return; const sol = bgSolve(); const p = BG.pcs.find(q=>{ const s = sol.get(q); return !(q.at && q.r % 4 === s.r % 4 && q.at[0] === s.x && q.at[1] === s.y); }); if (!p) return;
+  const s = sol.get(p); bgLift(p); s.cells.forEach(([a,b])=>{ const o = BG.grid[(s.x+a)+","+(s.y+b)]; if (o) bgLift(o); }); p.r = s.r; p.cells = s.cells; bgPlace(p, s.x, s.y); bgLayout(); bgDraw(); bgCheck(); }
+(function(){
+  const cv = document.getElementById("bgCv");
+  const pos = e=>{ const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.addEventListener("pointerdown", e=>{ if (!BG || BG.done) return; e.preventDefault(); const [px, py] = pos(e), p = bgHit(px, py); if (!p) return;
+    const R = bgPieceRect(p); BG.drag = { p, sx:px, sy:py, t:performance.now(), moved:false, ox:(px - R.x)/R.s, oy:(py - R.y)/R.s, wasAt:p.at ? p.at.slice() : null }; try { cv.setPointerCapture(e.pointerId); } catch(_){} });
+  cv.addEventListener("pointermove", e=>{ const D = BG && BG.drag; if (!D) return; const [px, py] = pos(e);
+    if (!D.moved && Math.hypot(px - D.sx, py - D.sy) > 7){ D.moved = true; bgLift(D.p); D.p.drag = true; }
+    if (D.moved){ D.p.dx = px - D.ox*BG.cs; D.p.dy = py - D.oy*BG.cs - 18; BG.snap = bgSnap(D.p); requestAnimationFrame(bgDraw); } });
+  const up = e=>{ const D = BG && BG.drag; if (!D) return; BG.drag = null; const p = D.p;
+    if (!D.moved){ // tap = rotate
+      const at = p.at; bgLift(p); p.r = (p.r + 1) % 4; p.cells = bgRot(BG_SH[p.n], p.r);
+      if (at){ if (bgFits(p, at[0], at[1])) bgPlace(p, at[0], at[1]); else { const [w,h] = bgDim(p.cells); let ok = false; for (let dy=0;dy>-h && !ok;dy--) for (let dx=0;dx>-w && !ok;dx--) if (bgFits(p, at[0]+dx, at[1]+dy)){ bgPlace(p, at[0]+dx, at[1]+dy); ok = true; } } }
+    } else { p.drag = false; const s = BG.snap; if (s && s.ok){ bgPlace(p, s.gx, s.gy); if (navigator.vibrate) navigator.vibrate(12); } }
+    BG.snap = null; bgLayout(); bgDraw(); bgCheck(); };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  document.getElementById("bgBack").addEventListener("click", e=>{ e.stopPropagation(); bgClose(); });
+  document.getElementById("bgHint").addEventListener("click", e=>{ e.stopPropagation(); bgHint(); });
+  document.getElementById("h6Ex").addEventListener("click", e=>{ e.stopPropagation(); const S = bgS(); bgOpen(Math.min(S.ex, 4)); });
+})();
+
 /* ---- final ---- */
 function h6Final(){
   const S = h6S(), en = document.getElementById("h6End");
