@@ -5949,7 +5949,11 @@ const B8_ROOM = "diuta-bobi-brad-2026-k7q3";
 const B8_ME = localStorage.getItem("b8me") || "d", B8_OT = B8_ME === "b" ? "d" : "b";
 let B8_OTHER = (()=>{ try { return JSON.parse(localStorage.getItem("b8other") || "null") || { o:[], l:[], t:[] }; } catch(_){ return { o:[], l:[], t:[] }; } })();
 let B8_ALL = null, B8_PRES = 0;
-function b8D(){ const D = state.d18 || (state.d18 = { o:[], l:[], t:[], top:null }); D.o = D.o || []; D.l = D.l || []; D.t = D.t || []; return D; }
+(function(){ if (new URLSearchParams(location.search).has("bradreset")){ ["b8mine","b8other"].forEach(k=>localStorage.removeItem(k)); delete state.d18; save(); const q = new URLSearchParams(location.search); q.delete("bradreset"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "")); } })();
+let B8_MINE = (()=>{ try { const m = JSON.parse(localStorage.getItem("b8mine") || "null"); if (m) return m; } catch(_){} return state.d18 || null; })();
+let B8_READY = false;
+function b8D(){ const D = B8_MINE || (B8_MINE = { o:[], l:[], t:[], top:null, ts:0 }); D.o = D.o || []; D.l = D.l || []; D.t = D.t || []; return D; }
+function b8SaveMine(){ const D = b8D(); D.ts = Date.now(); try { localStorage.setItem("b8mine", JSON.stringify(b8Clean())); } catch(_){} }
 function b8All(){ if (B8_ALL) return B8_ALL; const M = b8D(), O = B8_OTHER; const top = (M.top && (!O.top || (M.tt||0) >= (O.tt||0))) ? M.top : (O.top || null);
   return B8_ALL = { o: [...(O.o||[]), ...M.o], l: [...(O.l||[]), ...M.l], t: [...(O.t||[]), ...M.t], top }; }
 /* ---------- helpers ---------- */
@@ -6171,7 +6175,7 @@ function b8Frame(S, t){
   x.restore();
   if (S.drag){ x.fillStyle = S.drag.trash ? "rgba(200,40,60,.85)" : "rgba(0,0,0,.45)"; const tw = 150, tx = (S.W - tw)/2, ty = S.H - 46; x.beginPath(); x.roundRect ? x.roundRect(tx, ty, tw, 36, 18) : x.rect(tx, ty, tw, 36); x.fill(); x.fillStyle = "#fff"; x.font = "500 14px Fraunces, Georgia, serif"; x.textAlign = "center"; x.fillText("Trage aici ca s-o scoți", S.W/2, ty + 23); }
 }
-function b8Changed(local){ B8_ALL = null; if (B8S) B8S.dirty = true; if (!local){ save(); b8Push(); } }
+function b8Changed(local){ B8_ALL = null; if (B8S) B8S.dirty = true; if (!local){ b8SaveMine(); b8Push(); } }
 /* ---------- editor ---------- */
 function b8Start(mode){
   const S = B8S = { mode, lit:false, unlit:false, litT:0 };
@@ -6239,9 +6243,9 @@ function b8Tab(tab){ const S = B8S; S.tab = tab; S.drawMode = null; B8.querySele
 B8.querySelectorAll(".b8-tab").forEach(b=>b.onclick = e=>{ e.stopPropagation(); b8Tab(b.dataset.t); });
 document.getElementById("b8Lit").onclick = e=>{ e.stopPropagation(); const S = B8S; if (!S) return; const t = performance.now()/1000; if (S.lit){ S.lit = false; S.unlit = true; } else { S.lit = true; S.unlit = false; } S.litT = t; e.currentTarget.textContent = S.lit ? "Stinge" : "Aprinde"; };
 /* ---------- sharing ---------- */
-function b8Clean(){ const D = b8D(), strip = a=>(a||[]).map(o=>{ const c = {}; for (const k in o) if (k[0] !== "_" && o[k] !== "" && o[k] != null) c[k] = o[k]; return c; }); return { o:strip(D.o), l:strip(D.l), t:strip(D.t), top:D.top || null, tt:D.tt || 0 }; }
+function b8Clean(){ const D = b8D(), strip = a=>(a||[]).map(o=>{ const c = {}; for (const k in o) if (k[0] !== "_" && o[k] !== "" && o[k] != null) c[k] = o[k]; return c; }); return { o:strip(D.o), l:strip(D.l), t:strip(D.t), top:D.top || null, tt:D.tt || 0, ts:D.ts || 0, fin:D.fin || 0 }; }
 let b8PT = 0, b8PTimer = null, b8Busy = false, b8Again = false;
-async function b8Push(){ if (!B8_DB) return; if (b8Busy){ b8Again = true; return; } b8Busy = true;
+async function b8Push(){ if (!B8_DB || !B8_READY) return; if (b8Busy){ b8Again = true; return; } b8Busy = true;
   try { await fetch(`${B8_DB}/brad/${B8_ROOM}/${B8_ME}.json`, { method:"PUT", body: JSON.stringify(b8Clean()) }); b8Net(true); } catch(_){ b8Net(false); }
   b8Busy = false; b8PT = Date.now(); if (b8Again){ b8Again = false; b8Push(); } }
 function b8PushSoon(ms){ if (b8PTimer) return; b8PTimer = setTimeout(()=>{ b8PTimer = null; b8Push(); }, ms); }
@@ -6265,13 +6269,17 @@ function b8Connect(){ if (!B8_DB || b8ES) return;
   b8PES.addEventListener("put", e=>{ try { const m = JSON.parse(e.data); B8_PRES = typeof m.data === "number" && m.data > 1 ? m.data : 0; b8Pres(); } catch(_){} });
   const beat = ()=>fetch(`${B8_DB}/brad/${B8_ROOM}/on/${B8_ME}.json`, { method:"PUT", body: JSON.stringify({ ".sv":"timestamp" }) }).catch(()=>{});
   beat(); b8Beat = setInterval(()=>{ beat(); b8Pres(); }, 15000);
-  b8Push(); }
-function b8Disconnect(){ if (b8ES){ b8ES.close(); b8ES = null; } if (b8PES){ b8PES.close(); b8PES = null; } clearInterval(b8Beat); if (B8_DB) fetch(`${B8_DB}/brad/${B8_ROOM}/on/${B8_ME}.json`, { method:"PUT", body:"0" }).catch(()=>{}); }
+  fetch(`${B8_DB}/brad/${B8_ROOM}/${B8_ME}.json`).then(r=>r.json()).then(R=>{
+    const L = b8D();
+    if (R && (R.ts || 0) > (L.ts || 0)){ const N = b8Norm(R); B8_MINE = Object.assign(N, { ts:R.ts, fin:R.fin || L.fin || 0 }); try { localStorage.setItem("b8mine", JSON.stringify(b8Clean())); } catch(_){} b8Changed(true); }
+    B8_READY = true; if (!R || (L.ts || 0) > (R.ts || 0)) b8Push(); b8Net(true);
+  }).catch(()=>{ b8Net(false); setTimeout(()=>{ if (b8ES){ const es = b8ES; b8ES = null; es.close(); if (b8PES){ b8PES.close(); b8PES = null; } clearInterval(b8Beat); b8Connect(); } }, 3000); }); }
+function b8Disconnect(){ B8_READY = false; if (b8ES){ b8ES.close(); b8ES = null; } if (b8PES){ b8PES.close(); b8PES = null; } clearInterval(b8Beat); if (B8_DB) fetch(`${B8_DB}/brad/${B8_ROOM}/on/${B8_ME}.json`, { method:"PUT", body:"0" }).catch(()=>{}); }
 document.getElementById("b8Done").onclick = e=>{ e.stopPropagation(); const S = B8S; if (!S) return; const D = b8D();
   if (D.o.length + D.l.length + D.t.length < 3){ toast("Mai pune câteva lucruri în brad întâi."); return; }
   S.lit = true; S.unlit = false; S.litT = performance.now()/1000; document.getElementById("b8Lit").textContent = "Stinge";
   setTimeout(()=>{ const m = document.getElementById("b8Send"); m.querySelector("p").innerHTML = "Ați terminat? Bradul rămâne în calendar până după Crăciun, iar fiecare dintre voi îl poate deschide oricând."; m.classList.add("show"); }, 1400); };
-document.getElementById("b8SendGo").onclick = e=>{ e.stopPropagation(); document.getElementById("b8Send").classList.remove("show"); b8D().fin = 1; save(); b8Final(); };
+document.getElementById("b8SendGo").onclick = e=>{ e.stopPropagation(); document.getElementById("b8Send").classList.remove("show"); b8D().fin = 1; b8Changed(); b8Final(); };
 document.getElementById("b8SendX").onclick = e=>{ e.stopPropagation(); document.getElementById("b8Send").classList.remove("show"); };
 /* ---------- final view ---------- */
 function b8Final(){ const S = B8S = { mode:"v", view:true, lit:true, litT:performance.now()/1000 - .2 };
@@ -6289,7 +6297,7 @@ document.getElementById("b8FSave").onclick = e=>{ e.stopPropagation(); muShareCa
 document.getElementById("b8FEdit").onclick = e=>{ e.stopPropagation(); b8Start(B8_ME); };
 /* ---------- open / close / links ---------- */
 function openDay18(){ B8.classList.add("show"); b8Connect(); const D = b8D(); if (D.fin){ b8Final(); return; } if (D.o.length + D.l.length + D.t.length + (B8_OTHER.o||[]).length){ b8Start(B8_ME); return; } B8.querySelectorAll(".b8-scr").forEach(e=>e.classList.toggle("on", e.id === "b8Intro")); }
-function b8Fab(){ const D = state.d18, on = D && (D.o||[]).length + (B8_OTHER.o||[]).length > 0 && new Date() < new Date(2026, 11, 27); document.getElementById("bradFab").classList.toggle("show", !!on); }
+function b8Fab(){ const D = b8D(), on = D && (D.o||[]).length + (B8_OTHER.o||[]).length > 0 && new Date() < new Date(2026, 11, 27); document.getElementById("bradFab").classList.toggle("show", !!on); }
 document.getElementById("bradFab").onclick = e=>{ e.stopPropagation(); openDay18(); };
 setTimeout(b8Fab, 400);
 function closeDay18(){ b8Disconnect(); b8Fab(); B8.classList.remove("show"); B8S = null; document.getElementById("b8Send").classList.remove("show"); }
