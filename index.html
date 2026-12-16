@@ -5915,7 +5915,7 @@ addEventListener("keydown", e=>{ if (e.key === "Escape" && F7.classList.contains
   const o = new MutationObserver(()=>{ if (F7.classList.contains("show") && document.getElementById("f7Intro").classList.contains("on")) requestAnimationFrame(loop); });
   o.observe(F7, { attributes:true, subtree:true, attributeFilter:["class"] }); })();
 /* ================= ZIUA 18: Bradul nostru ================= */
-const D18_READY = new URLSearchParams(location.search).has("preview");
+const D18_READY = true;
 const B8 = document.getElementById("d18");
 const B8_AX = 200, B8_AY = 96, B8_BY = 600;
 const b8Half = y=>14 + (y - B8_AY)/(B8_BY - B8_AY)*150;
