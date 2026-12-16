@@ -6066,7 +6066,7 @@ function b8FlakeData(o){ if (o.cc) return { p: o.pp || 0, c: o.cc }; return { p:
 const B8SPR = new Map();
 function b8Sprite(o){
   if (o._spr) return o._spr; const key = JSON.stringify([o.k, o.s, o.c, o.p, o.pc, o.f, o.l, o.v, o.sd, o.pp, o.cc ? o.cc.length + "" + o.cc[0] : 0]); if (B8SPR.has(key)) return (o._spr = B8SPR.get(key));
-  const sc = 4, w = 48, h = 72, cv = document.createElement("canvas"); cv.width = w*sc; cv.height = h*sc; const x = cv.getContext("2d"); x.scale(sc, sc); x.translate(w/2, 26);
+  const sc = 3, w = 48, h = 72, cv = document.createElement("canvas"); cv.width = w*sc; cv.height = h*sc; const x = cv.getContext("2d"); x.scale(sc, sc); x.translate(w/2, 26);
   x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 3; x.shadowOffsetY = 1.5;
   if (o.k === "g") b8DrawGlobe(x, o);
   else if (o.k === "f"){ const d = b8FlakeData(o); x.shadowColor = "transparent"; x.strokeStyle = "rgba(255,255,255,.7)"; x.lineWidth = .6; x.beginPath(); x.moveTo(0, -24); x.lineTo(0, -15); x.stroke(); const F = f7Flake(15, F7_PAPERS[d.p] || F7_PAPERS[0], d.c); x.shadowColor = "rgba(0,0,0,.3)"; x.shadowBlur = 3; f7DrawFlake(x, F, 0, 0, 0, 1); }
@@ -6130,8 +6130,8 @@ function b8DrawTinsel(x, T){
 const B8IMG = { room: new Image(), tree: new Image() }; B8IMG.room.src = "brad/room.webp"; B8IMG.tree.src = "brad/tree.webp";
 function b8Fit(cv, W, H){ const d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W*d); cv.height = Math.round(H*d); cv.style.width = W + "px"; cv.style.height = H + "px"; const x = cv.getContext("2d"); x.setTransform(d,0,0,d,0,0); x.imageSmoothingQuality = "high"; return { x, d }; }
 function b8View(W, H){ const k = Math.min(W/400, H/590), ox = (W - 400*k)/2, oy = (H - 590*k)/2 - 70*k; return { k, ox, oy }; }
-function b8BuildStatic(V, W, H, d){
-  const D = b8All(), c = document.createElement("canvas"); c.width = W*d; c.height = H*d; const x = c.getContext("2d"); x.scale(d, d); x.imageSmoothingQuality = "high";
+function b8BuildStatic(V, W, H, d, c){
+  const D = b8All(); if (!c){ c = document.createElement("canvas"); c.width = W*d; c.height = H*d; } const x = c.getContext("2d"); if (!x) return c; x.setTransform(d,0,0,d,0,0); x.clearRect(0, 0, W, H); x.imageSmoothingQuality = "high";
   x.save(); x.translate(V.ox, V.oy); x.scale(V.k, V.k);
   if (B8IMG.room.complete) x.drawImage(B8IMG.room, 0, 0, 400, 720); if (B8IMG.tree.complete) x.drawImage(B8IMG.tree, 0, 0, 400, 720);
   D.t.forEach(T=>b8DrawTinsel(x, T));
@@ -6143,7 +6143,8 @@ function b8Int(B, t){ const i = B.i; switch (B.fx){ case "tw": return .45 + .55*
 function b8Frame(S, t){
   const x = S.x, D = b8All(), V = S.V;
   x.setTransform(S.d,0,0,S.d,0,0); x.clearRect(0, 0, S.W, S.H);
-  if (!S.st) S.st = b8BuildStatic(V, S.W, S.H, S.d);
+  if (S.dirty || !S.stc){ S.dirty = false; const A = b8All(), key = JSON.stringify([A.t, A.l]) + (S.imgOk ? 1 : 0); if (key !== S.stKey || !S.stc){ S.stKey = key; S.stc = b8BuildStatic(V, S.W, S.H, S.d, S.stc); S.bulbs = null; } }
+  S.st = S.stc;
   x.drawImage(S.st, 0, 0, S.W, S.H);
   x.save(); x.translate(V.ox, V.oy); x.scale(V.k, V.k);
   const lit = S.lit ? Math.min(1, (t - S.litT)/1.2) : S.unlit ? 1 - Math.min(1, (t - S.litT)/.6) : 0;
@@ -6170,7 +6171,7 @@ function b8Frame(S, t){
   x.restore();
   if (S.drag){ x.fillStyle = S.drag.trash ? "rgba(200,40,60,.85)" : "rgba(0,0,0,.45)"; const tw = 150, tx = (S.W - tw)/2, ty = S.H - 46; x.beginPath(); x.roundRect ? x.roundRect(tx, ty, tw, 36, 18) : x.rect(tx, ty, tw, 36); x.fill(); x.fillStyle = "#fff"; x.font = "500 14px Fraunces, Georgia, serif"; x.textAlign = "center"; x.fillText("Trage aici ca s-o scoți", S.W/2, ty + 23); }
 }
-function b8Changed(local){ B8_ALL = null; if (B8S){ B8S.st = null; B8S.bulbs = null; } if (!local){ save(); b8Push(); } }
+function b8Changed(local){ B8_ALL = null; if (B8S) B8S.dirty = true; if (!local){ save(); b8Push(); } }
 /* ---------- editor ---------- */
 function b8Start(mode){
   const S = B8S = { mode, lit:false, unlit:false, litT:0 };
@@ -6179,8 +6180,8 @@ function b8Start(mode){
   const cv = document.getElementById("b8Cv"), wrap = cv.parentElement, W = wrap.clientWidth, H = wrap.clientHeight;
   const f = b8Fit(cv, W, H); Object.assign(S, { x:f.x, d:f.d, W, H, V:b8View(W, H), cv });
   b8Tab(S.tab || "glob");
-  const loop = ()=>{ if (B8S !== S || !B8.classList.contains("show")) return; b8Frame(S, performance.now()/1000); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
-  Promise.all(Object.values(B8IMG).map(im=>im.complete ? 1 : new Promise(r=>{ im.onload = im.onerror = r; }))).then(()=>{ S.st = null; });
+  const loop = ()=>{ if (B8S !== S || !B8.classList.contains("show")) return; try { b8Frame(S, performance.now()/1000); } catch(err){ console.warn(err); } requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+  Promise.all(Object.values(B8IMG).map(im=>im.complete ? 1 : new Promise(r=>{ im.onload = im.onerror = r; }))).then(()=>{ S.imgOk = 1; S.dirty = true; });
 }
 function b8Loc(e){ const S = B8S, r = S.cv.getBoundingClientRect(); return [(e.clientX - r.left - S.V.ox)/S.V.k, (e.clientY - r.top - S.V.oy)/S.V.k, e.clientY - r.top]; }
 (function(){
@@ -6199,12 +6200,12 @@ function b8Loc(e){ const S = B8S, r = S.cv.getBoundingClientRect(); return [(e.c
 function b8Add(o){ const D = b8D(), A = b8All(), S = B8S; for (let k=0;k<60;k++){ const y = B8_AY + 60 + Math.random()*(B8_BY - B8_AY - 90), h = b8Half(y)*.8, x = B8_AX + (Math.random()*2 - 1)*h; if (A.o.every(q=>Math.hypot(q.x - x, q.y - y) > 26) || k === 59){ o.x = Math.round(x); o.y = Math.round(y); break; } }
   if (B8_ME === "b") o.b = 1; D.o.push(o); S.flash = { x:o.x, y:o.y + 4, t:performance.now()/1000 }; b8Changed(); if (navigator.vibrate) navigator.vibrate(12); }
 /* ---------- panel ---------- */
-function b8Thumb(draw, w, h, sc){ const c = document.createElement("canvas"), d = Math.min(2, devicePixelRatio || 1)*1.5; c.width = w*d; c.height = h*d; c.style.width = w + "px"; c.style.height = h + "px"; const x = c.getContext("2d"); x.scale(d, d); x.translate(w/2, h/2); if (sc) x.scale(sc, sc); draw(x); return c; }
+function b8Thumb(draw, w, h, sc){ const c = document.createElement("canvas"), d = Math.min(2, devicePixelRatio || 1)*1.25; c.width = w*d; c.height = h*d; c.style.width = w + "px"; c.style.height = h + "px"; const x = c.getContext("2d"); x.scale(d, d); x.translate(w/2, h/2); if (sc) x.scale(sc, sc); draw(x); return c; }
 function b8Row(title, items){ const r = document.createElement("div"); r.className = "b8-row"; r.innerHTML = `<div class="b8-rt">${title}</div><div class="b8-rs"></div>`; const s = r.lastChild; items.forEach(it=>s.appendChild(it)); return r; }
 function b8Chip(label, on, fn, el){ const b = document.createElement("button"); b.className = "b8-chip" + (on ? " on" : ""); if (el) b.appendChild(el); if (label){ const sp = document.createElement("span"); sp.textContent = label; b.appendChild(sp); } b.onclick = e=>{ e.stopPropagation(); fn(); }; return b; }
 function b8Sw(col, on, fn){ const b = document.createElement("button"); b.className = "b8-sw" + (on ? " on" : ""); b.style.background = col; b.onclick = e=>{ e.stopPropagation(); fn(); }; return b; }
 const B8G = { s:"round", c:0, p:"none", pc:0, f:"gloss", l:"" };
-function b8Tab(tab){ const S = B8S; S.tab = tab; S.drawMode = null; B8.querySelectorAll(".b8-tab").forEach(b=>b.classList.toggle("on", b.dataset.t === tab)); const P = document.getElementById("b8Pan"); P.innerHTML = ""; P.scrollTop = 0;
+function b8Tab(tab){ const S = B8S; S.tab = tab; S.drawMode = null; B8.querySelectorAll(".b8-tab").forEach(b=>b.classList.toggle("on", b.dataset.t === tab)); const P = document.getElementById("b8Pan"); P.querySelectorAll("canvas").forEach(c=>{ c.width = c.height = 0; }); P.innerHTML = ""; P.scrollTop = 0;
   if (tab === "glob"){
     const prev = document.createElement("div"); prev.className = "b8-prev"; const pc = b8Thumb(x=>{ x.translate(0, -4); x.scale(1.9, 1.9); b8DrawGlobe(x, { ...B8G, k:"g" }); }, 92, 104); prev.appendChild(pc);
     const add = document.createElement("button"); add.className = "b8-add"; add.textContent = "Agață în brad"; add.onclick = e=>{ e.stopPropagation(); b8Add({ k:"g", ...B8G }); }; prev.appendChild(add); P.appendChild(prev);
@@ -6277,8 +6278,8 @@ function b8Final(){ const S = B8S = { mode:"v", view:true, lit:true, litT:perfor
   B8.querySelectorAll(".b8-scr").forEach(e=>e.classList.toggle("on", e.id === "b8Fin"));
   const cv = document.getElementById("b8FCv"), W = cv.parentElement.clientWidth, H = cv.parentElement.clientHeight, f = b8Fit(cv, W, H);
   Object.assign(S, { x:f.x, d:f.d, W, H, V:b8View(W, H), cv });
-  const loop = ()=>{ if (B8S !== S || !B8.classList.contains("show")) return; b8Frame(S, performance.now()/1000); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
-  Promise.all(Object.values(B8IMG).map(im=>im.complete ? 1 : new Promise(r=>{ im.onload = im.onerror = r; }))).then(()=>{ S.st = null; });
+  const loop = ()=>{ if (B8S !== S || !B8.classList.contains("show")) return; try { b8Frame(S, performance.now()/1000); } catch(err){ console.warn(err); } requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+  Promise.all(Object.values(B8IMG).map(im=>im.complete ? 1 : new Promise(r=>{ im.onload = im.onerror = r; }))).then(()=>{ S.imgOk = 1; S.dirty = true; });
   const D = b8All(), nb = D.o.filter(o=>o.b).length + D.l.filter(o=>o.b).length + D.t.filter(o=>o.b).length, nd = D.o.length + D.l.length + D.t.length - nb;
   document.getElementById("b8FSub").textContent = `${nd} lucruri puse de Diuța, ${nb} de Bobi. Decembrie 2026.`;
 }
