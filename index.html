@@ -1839,7 +1839,8 @@ button.claim{border:0;cursor:pointer}
 .b8-btn{border:0;border-radius:999px;padding:13px 28px;font:600 16px Fraunces,Georgia,serif;background:#fbf7ef;color:#1d2a40;box-shadow:0 4px 0 #b9b2a4,0 12px 24px rgba(0,0,0,.35);cursor:pointer}
 .b8-lnk{display:block;margin:12px auto 0;border:0;background:none;color:#6a5a48;font:500 14px Fraunces,Georgia,serif;text-decoration:underline;cursor:pointer}
 .b8-top{display:flex;align-items:center;gap:8px;padding:10px 54px 8px 14px;background:#1c2238;color:#f4efe6}
-.b8-top b{flex:1;font-size:17px;font-weight:600}
+.b8-top b{font-size:17px;font-weight:600}
+.b8-pr{flex:1;font-size:12px;color:#aab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.b8-pr::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#778;margin:0 5px 1px 2px}.b8-pr.on{color:#9fe0a8}.b8-pr.on::before{background:#4ad36a;box-shadow:0 0 6px #4ad36a}.b8-pr.off{color:#f0a0a0}.b8-pr:empty::before{display:none}
 .b8-tb{border:0;border-radius:999px;padding:8px 14px;font:600 13.5px Fraunces,Georgia,serif;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.3)}
 .b8-tb.pri{background:#fbf7ef;color:#1d2a40;box-shadow:0 3px 0 #b9b2a4}
 .b8-stage{flex:1;min-height:0;position:relative}
@@ -2894,11 +2895,11 @@ Te iubesc tare, tare și îți doresc un advent calendar drăguț!</p>
   <section class="b8-scr" id="b8Intro">
     <div class="b8-ico">🎄</div>
     <h2 id="b8IT">Bradul nostru</h2>
-    <p id="b8IP">Azi împodobești un brad. Fiecare glob îl faci tu: formă, culoare, model, finisaj. Alegi beculețele, beteala și vârful.<br><br>Când e gata, i-l trimiți lui Bobi. El îl completează și ți-l trimite înapoi, iar atunci devine bradul vostru.</p>
+    <p id="b8IP">Azi împodobim bradul împreună, tu și Bobi, în același timp, fiecare de pe telefonul lui. Ce pune unul apare imediat la celălalt.<br><br>Fiecare glob îl faci tu: formă, culoare, model, finisaj. Alegi beculețele, beteala și vârful.</p>
     <button class="b8-btn" id="b8Go">Începe</button>
   </section>
   <section class="b8-scr" id="b8Ed">
-    <div class="b8-top"><b id="b8Who">Bradul tău</b><button class="b8-tb" id="b8Lit">Aprinde</button><button class="b8-tb pri" id="b8Done">Gata</button></div>
+    <div class="b8-top"><b id="b8Who">Bradul nostru</b><span class="b8-pr" id="b8Pr"></span><button class="b8-tb" id="b8Lit">Aprinde</button><button class="b8-tb pri" id="b8Done">Gata</button></div>
     <div class="b8-stage"><canvas id="b8Cv"></canvas></div>
     <div class="b8-tabs"><button class="b8-tab" data-t="glob">Globuri</button><button class="b8-tab" data-t="deco">Decorațiuni</button><button class="b8-tab" data-t="flake">Fulgi</button><button class="b8-tab" data-t="light">Beculețe</button><button class="b8-tab" data-t="tin">Beteală</button><button class="b8-tab" data-t="top">Vârf</button></div>
     <div class="b8-pan" id="b8Pan"></div>
@@ -2908,7 +2909,7 @@ Te iubesc tare, tare și îți doresc un advent calendar drăguț!</p>
     <div class="b8-fh"><h2>Bradul nostru</h2><div id="b8FSub"></div></div>
     <div class="b8-fb"><button class="b8-tb" id="b8FEdit">Mai adaugă ceva</button><button class="b8-tb pri" id="b8FSave">Salvează poza</button></div>
   </section>
-  <div class="b8-modal" id="b8Send"><div class="card"><h3>Gata bradul</h3><p></p><button class="b8-btn" id="b8SendGo">Trimite</button><button class="b8-lnk" id="b8SendX">Mai lucrez la el</button></div></div>
+  <div class="b8-modal" id="b8Send"><div class="card"><h3>Gata bradul</h3><p></p><button class="b8-btn" id="b8SendGo">Vezi bradul nostru</button><button class="b8-lnk" id="b8SendX">Mai lucrăm la el</button></div></div>
 </div>
 <div class="toast" id="toast"></div>
 <canvas id="fx"></canvas>
@@ -3091,8 +3092,8 @@ function openLetter(d, type){
   if (d === 8){ if (WHEEL_READY) openWheel(); else document.getElementById("soonModal").classList.add("show"); return; }
   if (d === 9){ openCase(); return; }
   if (d === 16){ if (typeof D16_READY!=="undefined" && D16_READY) openDay16(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 16"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea. 🤍"; m.classList.add("show"); } return; }
-  if (d === 17){ if (typeof D17_READY!=="undefined" && D17_READY) openDay17(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 17"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea. 🤍"; m.classList.add("show"); } return; }
-  if (d === 18){ if (typeof D18_READY!=="undefined" && D18_READY) openDay18(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 18"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea. 🤍"; m.classList.add("show"); } return; }
+  if (d === 17){ if (typeof D18_READY!=="undefined" && D18_READY) openDay18(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 17"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea. 🤍"; m.classList.add("show"); } return; }
+  if (d === 18){ if (typeof D19_READY!=="undefined" && D19_READY) void 0; else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 18"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea. 🤍"; m.classList.add("show"); } return; }
   if (d === 15){ if (typeof D15_READY!=="undefined" && D15_READY) openDay15(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 15"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea. 🤍"; m.classList.add("show"); } return; }
   if (d === 14){ if (typeof D14_READY!=="undefined" && D14_READY) openDay14(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 14"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea. 🤍"; m.classList.add("show"); } return; }
   if (d === 13){ if (typeof MUSEUM_READY!=="undefined" && MUSEUM_READY) openMuseum(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Muzeul se deschide curând 🏛️"; m.querySelector(".w-eyebrow").textContent = "ziua 13 · ediție aniversară"; m.querySelector(".w-sub").innerHTML = "Curatorii aranjează ultimele exponate. E o expoziție specială, pentru o zi specială.<br><br><b>Biletul tău e valabil de mâine, după ora 12:00.</b> 🎟️"; m.classList.add("show"); } return; }
@@ -5942,7 +5943,15 @@ const B8_TIN = [["foil","Beteală"],["beads","Mărgele"],["ribbon","Panglică"],
 const B8_TC = ["#e8c060","#d8dde4","#c8102e","#1f7a4a","#1f4fa6","#f28cb1","#f7f5f0","#6a3aa0","#7a0e2a","#a8d8f0"];
 const B8_TOP = [["star","Stea aurie"],["silver","Stea argintie"],["herrn","Stea cu raze"],["bow","Fundă"],["flake","Fulg"],["heart","Inimă"],["angel","Îngeraș"]];
 let B8S = null;
-function b8D(){ return state.d18 || (state.d18 = { o:[], l:[], t:[], top:null, fl:[] }); }
+const B8_DB = localStorage.getItem("b8db") || "";  /* Firebase Realtime Database URL */
+const B8_ROOM = "diuta-bobi-brad-2026-k7q3";
+(function(){ const q = new URLSearchParams(location.search); if (q.get("eu") === "bobi") localStorage.setItem("b8me", "b"); if (q.get("eu") === "diuta") localStorage.setItem("b8me", "d"); })();
+const B8_ME = localStorage.getItem("b8me") || "d", B8_OT = B8_ME === "b" ? "d" : "b";
+let B8_OTHER = (()=>{ try { return JSON.parse(localStorage.getItem("b8other") || "null") || { o:[], l:[], t:[] }; } catch(_){ return { o:[], l:[], t:[] }; } })();
+let B8_ALL = null, B8_PRES = 0;
+function b8D(){ const D = state.d18 || (state.d18 = { o:[], l:[], t:[], top:null }); D.o = D.o || []; D.l = D.l || []; D.t = D.t || []; return D; }
+function b8All(){ if (B8_ALL) return B8_ALL; const M = b8D(), O = B8_OTHER; const top = (M.top && (!O.top || (M.tt||0) >= (O.tt||0))) ? M.top : (O.top || null);
+  return B8_ALL = { o: [...(O.o||[]), ...M.o], l: [...(O.l||[]), ...M.l], t: [...(O.t||[]), ...M.t], top }; }
 /* ---------- helpers ---------- */
 function b8Shade(hex, k){ const n = parseInt(hex.slice(1), 16); let r = n>>16, g = n>>8&255, b = n&255; if (k > 0){ r += (255-r)*k; g += (255-g)*k; b += (255-b)*k; } else { r *= 1+k; g *= 1+k; b *= 1+k; } return `rgb(${r|0},${g|0},${b|0})`; }
 function b8Rnd(seed){ let s = seed % 2147483647; if (s <= 0) s += 2147483646; return ()=>(s = s*16807 % 2147483647)/2147483647; }
@@ -6053,16 +6062,16 @@ function b8GenCuts(seed){ const R = b8Rnd(seed*97 + 13), cuts = [];
     for (let k=0;k<n;k++){ const a = k/n*Math.PI*2 + R(); pts.push(+(u + Math.cos(a)*r*1.3).toFixed(3), +(v + Math.sin(a)*r).toFixed(3)); } cuts.push(pts); }
   const s = Math.sin(Math.PI/12); for (let i=0;i<4;i++){ const v = .3 + i*.18 + R()*.05; cuts.push([+(s*v + .02).toFixed(3), +v.toFixed(3), +(s*v*.2).toFixed(3), +(v + .05).toFixed(3), +(s*v + .02).toFixed(3), +(v + .1).toFixed(3)]); cuts.push([-(s*v + .02).toFixed(3)*1, +(v + .05).toFixed(3), -(s*v*.3).toFixed(3)*1, +(v + .1).toFixed(3), -(s*v + .02).toFixed(3)*1, +(v + .14).toFixed(3)]); }
   cuts.push([-.4, 1.1, -.06, .9 + R()*.05, 0, .96, .06, .9 + R()*.05, .4, 1.1]); return cuts; }
-function b8FlakeData(o){ if (o.fi != null){ const f = b8D().fl[o.fi]; return f ? { p: f.p, c: f.c } : { p:0, c:b8GenCuts(1) }; } return { p: o.pp || 0, c: b8GenCuts(o.sd || 1) }; }
+function b8FlakeData(o){ if (o.cc) return { p: o.pp || 0, c: o.cc }; return { p: o.pp || 0, c: b8GenCuts(o.sd || 1) }; }
 const B8SPR = new Map();
 function b8Sprite(o){
-  const key = JSON.stringify([o.k, o.s, o.c, o.p, o.pc, o.f, o.l, o.v, o.fi, o.sd, o.pp]); if (B8SPR.has(key)) return B8SPR.get(key);
+  if (o._spr) return o._spr; const key = JSON.stringify([o.k, o.s, o.c, o.p, o.pc, o.f, o.l, o.v, o.sd, o.pp, o.cc ? o.cc.length + "" + o.cc[0] : 0]); if (B8SPR.has(key)) return (o._spr = B8SPR.get(key));
   const sc = 4, w = 48, h = 72, cv = document.createElement("canvas"); cv.width = w*sc; cv.height = h*sc; const x = cv.getContext("2d"); x.scale(sc, sc); x.translate(w/2, 26);
   x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 3; x.shadowOffsetY = 1.5;
   if (o.k === "g") b8DrawGlobe(x, o);
   else if (o.k === "f"){ const d = b8FlakeData(o); x.shadowColor = "transparent"; x.strokeStyle = "rgba(255,255,255,.7)"; x.lineWidth = .6; x.beginPath(); x.moveTo(0, -24); x.lineTo(0, -15); x.stroke(); const F = f7Flake(15, F7_PAPERS[d.p] || F7_PAPERS[0], d.c); x.shadowColor = "rgba(0,0,0,.3)"; x.shadowBlur = 3; f7DrawFlake(x, F, 0, 0, 0, 1); }
   else b8DrawDeco(x, o);
-  cv.w = w; cv.h = h; cv.oy = 26; B8SPR.set(key, cv); return cv;
+  cv.w = w; cv.h = h; cv.oy = 26; B8SPR.set(key, cv); o._spr = cv; return cv;
 }
 /* ---------- toppers ---------- */
 function b8DrawTop(x, t){
@@ -6122,17 +6131,17 @@ const B8IMG = { room: new Image(), tree: new Image() }; B8IMG.room.src = "brad/r
 function b8Fit(cv, W, H){ const d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W*d); cv.height = Math.round(H*d); cv.style.width = W + "px"; cv.style.height = H + "px"; const x = cv.getContext("2d"); x.setTransform(d,0,0,d,0,0); x.imageSmoothingQuality = "high"; return { x, d }; }
 function b8View(W, H){ const k = Math.min(W/400, H/590), ox = (W - 400*k)/2, oy = (H - 590*k)/2 - 70*k; return { k, ox, oy }; }
 function b8BuildStatic(V, W, H, d){
-  const D = b8D(), c = document.createElement("canvas"); c.width = W*d; c.height = H*d; const x = c.getContext("2d"); x.scale(d, d); x.imageSmoothingQuality = "high";
+  const D = b8All(), c = document.createElement("canvas"); c.width = W*d; c.height = H*d; const x = c.getContext("2d"); x.scale(d, d); x.imageSmoothingQuality = "high";
   x.save(); x.translate(V.ox, V.oy); x.scale(V.k, V.k);
   if (B8IMG.room.complete) x.drawImage(B8IMG.room, 0, 0, 400, 720); if (B8IMG.tree.complete) x.drawImage(B8IMG.tree, 0, 0, 400, 720);
   D.t.forEach(T=>b8DrawTinsel(x, T));
   D.l.forEach(Lt=>{ const pts = b8Smooth(b8Smooth(Lt.p)); x.strokeStyle = Lt.b === "fairy" ? "rgba(200,170,90,.7)" : "rgba(20,50,25,.9)"; x.lineWidth = Lt.b === "fairy" ? .5 : 1; x.beginPath(); pts.forEach(([a,b],i)=>i ? x.lineTo(a,b) : x.moveTo(a,b)); x.stroke(); });
   x.restore(); return c;
 }
-function b8Bulbs(){ const out = []; b8D().l.forEach((Lt, si)=>{ const pal = B8_PAL[Lt.c][1], step = Lt.b === "fairy" ? 5 : Lt.b === "c9" || Lt.b === "lantern" ? 13 : 9.5; const pts = b8Along(b8Smooth(b8Smooth(Lt.p)), step); pts.forEach(([a,b],i)=>out.push({ x:a, y:b + (Lt.b === "fairy" ? 0 : 2.5), col:pal[i % pal.length], t:Lt.b, fx:Lt.e, i, n:pts.length, si })); }); return out; }
+function b8Bulbs(){ const out = []; b8All().l.forEach((Lt, si)=>{ const pal = B8_PAL[Lt.c][1], step = Lt.b === "fairy" ? 5 : Lt.b === "c9" || Lt.b === "lantern" ? 13 : 9.5; const pts = b8Along(b8Smooth(b8Smooth(Lt.p)), step); pts.forEach(([a,b],i)=>out.push({ x:a, y:b + (Lt.b === "fairy" ? 0 : 2.5), col:pal[i % pal.length], t:Lt.b, fx:Lt.e, i, n:pts.length, si })); }); return out; }
 function b8Int(B, t){ const i = B.i; switch (B.fx){ case "tw": return .45 + .55*Math.max(0, Math.sin(t*2.3 + i*12.9898 + B.si)*Math.sin(t*1.3 + i*78.233)); case "wave": return .5 + .5*Math.sin(t*2.4 - i*.45); case "run": return ((i - Math.floor(t*5)) % 3 + 3) % 3 === 0 ? 1 : .3; case "br": return .6 + .4*Math.sin(t*1.4); default: return 1; } }
 function b8Frame(S, t){
-  const x = S.x, D = b8D(), V = S.V;
+  const x = S.x, D = b8All(), V = S.V;
   x.setTransform(S.d,0,0,S.d,0,0); x.clearRect(0, 0, S.W, S.H);
   if (!S.st) S.st = b8BuildStatic(V, S.W, S.H, S.d);
   x.drawImage(S.st, 0, 0, S.W, S.H);
@@ -6161,13 +6170,12 @@ function b8Frame(S, t){
   x.restore();
   if (S.drag){ x.fillStyle = S.drag.trash ? "rgba(200,40,60,.85)" : "rgba(0,0,0,.45)"; const tw = 150, tx = (S.W - tw)/2, ty = S.H - 46; x.beginPath(); x.roundRect ? x.roundRect(tx, ty, tw, 36, 18) : x.rect(tx, ty, tw, 36); x.fill(); x.fillStyle = "#fff"; x.font = "500 14px Fraunces, Georgia, serif"; x.textAlign = "center"; x.fillText("Trage aici ca s-o scoți", S.W/2, ty + 23); }
 }
-function b8Changed(){ if (B8S){ B8S.st = null; B8S.bulbs = null; } save(); }
+function b8Changed(local){ B8_ALL = null; if (B8S){ B8S.st = null; B8S.bulbs = null; } if (!local){ save(); b8Push(); } }
 /* ---------- editor ---------- */
 function b8Start(mode){
   const S = B8S = { mode, lit:false, unlit:false, litT:0 };
   B8.querySelectorAll(".b8-scr").forEach(e=>e.classList.toggle("on", e.id === "b8Ed"));
-  document.getElementById("b8Who").textContent = mode === "b" ? "Rândul tău, Bobi" : "Bradul tău";
-  document.getElementById("b8Done").textContent = mode === "b" ? "Trimite-i-l înapoi" : "Gata";
+  document.getElementById("b8Who").textContent = "Bradul nostru"; b8Pres();
   const cv = document.getElementById("b8Cv"), wrap = cv.parentElement, W = wrap.clientWidth, H = wrap.clientHeight;
   const f = b8Fit(cv, W, H); Object.assign(S, { x:f.x, d:f.d, W, H, V:b8View(W, H), cv });
   b8Tab(S.tab || "glob");
@@ -6179,17 +6187,17 @@ function b8Loc(e){ const S = B8S, r = S.cv.getBoundingClientRect(); return [(e.c
   const cv = document.getElementById("b8Cv");
   cv.addEventListener("pointerdown", e=>{ const S = B8S; if (!S || S.view) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch(_){} const [px, py] = b8Loc(e);
     if (S.drawMode){ S.draw = { p:[[px, py]] }; return; }
-    const D = b8D(); for (let i=D.o.length-1;i>=0;i--){ const o = D.o[i]; if (Math.hypot(px - o.x, py - (o.y + 4)) < 15){ if (S.mode === "b" && !o.b){ toast("Asta e de la Diuța. Pune-le pe ale tale lângă."); return; } S.drag = { o, dx:px - o.x, dy:py - o.y }; D.o.splice(i, 1); D.o.push(o); return; } } });
+    const A = b8All(), D = b8D(); for (let i=A.o.length-1;i>=0;i--){ const o = A.o[i]; if (Math.hypot(px - o.x, py - (o.y + 4)) < 15){ const k = D.o.indexOf(o); if (k < 0){ toast(B8_ME === "b" ? "Asta e pusă de Diuța." : "Asta e pusă de Bobi."); return; } S.drag = { o, dx:px - o.x, dy:py - o.y }; D.o.splice(k, 1); D.o.push(o); B8_ALL = null; return; } } });
   cv.addEventListener("pointermove", e=>{ const S = B8S; if (!S) return; const [px, py, sy] = b8Loc(e);
     if (S.draw){ const l = S.draw.p[S.draw.p.length - 1]; if (Math.hypot(px - l[0], py - l[1]) > 4) S.draw.p.push([+px.toFixed(1), +py.toFixed(1)]); return; }
-    if (S.drag){ S.drag.o.x = px - S.drag.dx; S.drag.o.y = py - S.drag.dy; S.drag.trash = sy > S.H - 52; } });
+    if (S.drag){ S.drag.o.x = px - S.drag.dx; S.drag.o.y = py - S.drag.dy; S.drag.trash = sy > S.H - 52; b8PushSoon(220); } });
   const up = e=>{ const S = B8S; if (!S) return; const D = b8D();
-    if (S.draw){ const p = S.draw.p.filter(([a,b])=>b > B8_AY - 10 && b < B8_BY + 10); S.draw = null; if (p.length > 2){ const it = { ...S.drawMode.cfg, p: p.map(([a,b])=>[Math.round(a), Math.round(b)]) }; if (S.mode === "b") it.b = 1; (S.drawMode.kind === "l" ? D.l : D.t).push(it); b8Changed(); } return; }
-    if (S.drag){ const o = S.drag.o, tr = S.drag.trash; S.drag = null; if (tr){ D.o.splice(D.o.indexOf(o), 1); } else if (!b8On(o.x, o.y)){ const y = Math.min(B8_BY - 4, Math.max(B8_AY + 24, o.y)); o.y = y; const h = b8Half(y)*.9; o.x = Math.max(B8_AX - h, Math.min(B8_AX + h, o.x)); } o.x = Math.round(o.x); o.y = Math.round(o.y); save(); } };
+    if (S.draw){ const p = S.draw.p.filter(([a,b])=>b > B8_AY - 10 && b < B8_BY + 10); S.draw = null; if (p.length > 2){ const it = { ...S.drawMode.cfg, p: p.map(([a,b])=>[Math.round(a), Math.round(b)]) }; if (B8_ME === "b") it.b = 1; (S.drawMode.kind === "l" ? D.l : D.t).push(it); b8Changed(); } return; }
+    if (S.drag){ const o = S.drag.o, tr = S.drag.trash; S.drag = null; if (tr){ D.o.splice(D.o.indexOf(o), 1); } else if (!b8On(o.x, o.y)){ const y = Math.min(B8_BY - 4, Math.max(B8_AY + 24, o.y)); o.y = y; const h = b8Half(y)*.9; o.x = Math.max(B8_AX - h, Math.min(B8_AX + h, o.x)); } o.x = Math.round(o.x); o.y = Math.round(o.y); b8Changed(); } };
   cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
 })();
-function b8Add(o){ const D = b8D(), S = B8S; for (let k=0;k<60;k++){ const y = B8_AY + 60 + Math.random()*(B8_BY - B8_AY - 90), h = b8Half(y)*.8, x = B8_AX + (Math.random()*2 - 1)*h; if (D.o.every(q=>Math.hypot(q.x - x, q.y - y) > 26) || k === 59){ o.x = Math.round(x); o.y = Math.round(y); break; } }
-  if (S.mode === "b") o.b = 1; D.o.push(o); S.flash = { x:o.x, y:o.y + 4, t:performance.now()/1000 }; save(); if (navigator.vibrate) navigator.vibrate(12); }
+function b8Add(o){ const D = b8D(), A = b8All(), S = B8S; for (let k=0;k<60;k++){ const y = B8_AY + 60 + Math.random()*(B8_BY - B8_AY - 90), h = b8Half(y)*.8, x = B8_AX + (Math.random()*2 - 1)*h; if (A.o.every(q=>Math.hypot(q.x - x, q.y - y) > 26) || k === 59){ o.x = Math.round(x); o.y = Math.round(y); break; } }
+  if (B8_ME === "b") o.b = 1; D.o.push(o); S.flash = { x:o.x, y:o.y + 4, t:performance.now()/1000 }; b8Changed(); if (navigator.vibrate) navigator.vibrate(12); }
 /* ---------- panel ---------- */
 function b8Thumb(draw, w, h, sc){ const c = document.createElement("canvas"), d = Math.min(2, devicePixelRatio || 1)*1.5; c.width = w*d; c.height = h*d; c.style.width = w + "px"; c.style.height = h + "px"; const x = c.getContext("2d"); x.scale(d, d); x.translate(w/2, h/2); if (sc) x.scale(sc, sc); draw(x); return c; }
 function b8Row(title, items){ const r = document.createElement("div"); r.className = "b8-row"; r.innerHTML = `<div class="b8-rt">${title}</div><div class="b8-rs"></div>`; const s = r.lastChild; items.forEach(it=>s.appendChild(it)); return r; }
@@ -6210,9 +6218,9 @@ function b8Tab(tab){ const S = B8S; S.tab = tab; S.drawMode = null; B8.querySele
   }
   if (tab === "deco"){ const g = document.createElement("div"); g.className = "b8-grid"; B8_DECO.forEach(([k,n,vs])=>vs.forEach((v,i)=>{ const o = { k, v:i }; g.appendChild(b8Chip("", false, ()=>b8Add({ ...o }), b8Thumb(x=>{ x.translate(0, 4); x.scale(1.5, 1.5); b8DrawDeco(x, o); }, 58, 64))); })); P.appendChild(g); P.insertAdjacentHTML("beforeend", `<div class="b8-hint">Atinge una ca s-o agăți. În brad o poți muta cu degetul.</div>`); }
   if (tab === "flake"){ const g = document.createElement("div"); g.className = "b8-grid"; const mine = (state.d17 && state.d17.f) || [];
-    mine.forEach((f, i)=>g.appendChild(b8Chip("", false, ()=>{ const D = b8D(); let fi = D.fl.findIndex(q=>q.src === i); if (fi < 0){ D.fl.push({ src:i, p:f.p, c:f.c }); fi = D.fl.length - 1; } b8Add({ k:"f", fi }); }, b8Thumb(x=>{ const F = f7Flake(24, F7_PAPERS[f.p] || F7_PAPERS[0], f.c); f7DrawFlake(x, F, 0, 0, 0, 1); }, 58, 58))));
+    mine.forEach((f, i)=>g.appendChild(b8Chip("", false, ()=>b8Add({ k:"f", pp:f.p, cc:f.c }), b8Thumb(x=>{ const F = f7Flake(24, F7_PAPERS[f.p] || F7_PAPERS[0], f.c); f7DrawFlake(x, F, 0, 0, 0, 1); }, 58, 58))));
     for (let sd=1; sd<=8; sd++){ const pp = (sd - 1) % 4; g.appendChild(b8Chip("", false, ()=>b8Add({ k:"f", sd, pp }), b8Thumb(x=>{ const F = f7Flake(24, F7_PAPERS[pp], b8GenCuts(sd)); f7DrawFlake(x, F, 0, 0, 0, 1); }, 58, 58))); }
-    P.appendChild(g); P.insertAdjacentHTML("afterbegin", `<div class="b8-hint">${mine.length ? "Primii sunt fulgii tăiați de tine ieri." : "Fulgii tăiați în ziua 17 apar aici."}</div>`); }
+    P.appendChild(g); P.insertAdjacentHTML("afterbegin", `<div class="b8-hint">Fulgi de hârtie, tăiați de mână. Atinge unul ca să-l agăți.</div>`); }
   if (tab === "light" || tab === "tin"){ const L = tab === "light"; const C = S["cfg" + tab] || (S["cfg" + tab] = L ? { b:"mini", c:0, e:"tw" } : { s:"foil", c:0 }); const re = ()=>b8Tab(tab);
     if (L){ P.appendChild(b8Row("Beculețe", B8_BULB.map(([k,n])=>b8Chip(n, C.b === k, ()=>{ C.b = k; re(); }, b8Thumb(x=>{ const bb = b8Bulb(k, B8_PAL[C.c][1][0]); x.drawImage(bb.glow, -14, -14, 28, 28); x.drawImage(bb.body, -12, -12, 24, 24); }, 34, 34)))));
       P.appendChild(b8Row("Culori", B8_PAL.map(([n,cs],i)=>{ const el = document.createElement("i"); el.className = "b8-pal"; el.innerHTML = cs.map(c=>`<b style="background:${c}"></b>`).join(""); return b8Chip(n, C.c === i, ()=>{ C.c = i; re(); }, el); })));
@@ -6223,28 +6231,46 @@ function b8Tab(tab){ const S = B8S; S.tab = tab; S.drawMode = null; B8.querySele
     const go = document.createElement("button"); go.className = "b8-add"; go.textContent = "Trage un fir peste brad";
     const und = document.createElement("button"); und.className = "b8-chip"; und.textContent = "Scoate ultimul fir";
     go.onclick = e=>{ e.stopPropagation(); S.drawMode = { kind: L ? "l" : "t", cfg: { ...C } }; go.classList.add("live"); go.textContent = "Trage cu degetul peste brad…"; };
-    und.onclick = e=>{ e.stopPropagation(); const arr = b8D()[L ? "l" : "t"]; for (let i=arr.length-1;i>=0;i--){ if (S.mode !== "b" || arr[i].b){ arr.splice(i, 1); break; } } b8Changed(); };
+    und.onclick = e=>{ e.stopPropagation(); const arr = b8D()[L ? "l" : "t"]; arr.pop(); b8Changed(); };
     bar.appendChild(go); bar.appendChild(und); P.insertBefore(bar, P.firstChild); }
-  if (tab === "top"){ const g = document.createElement("div"); g.className = "b8-grid"; B8_TOP.forEach(([k,n])=>g.appendChild(b8Chip(n, b8D().top === k, ()=>{ b8D().top = k; save(); b8Tab("top"); }, b8Thumb(x=>{ x.scale(1.1, 1.1); b8DrawTop(x, k); }, 58, 58)))); P.appendChild(g); }
+  if (tab === "top"){ const g = document.createElement("div"); g.className = "b8-grid"; B8_TOP.forEach(([k,n])=>g.appendChild(b8Chip(n, b8All().top === k, ()=>{ const D = b8D(); D.top = k; D.tt = Date.now(); b8Changed(); b8Tab("top"); }, b8Thumb(x=>{ x.scale(1.1, 1.1); b8DrawTop(x, k); }, 58, 58)))); P.appendChild(g); }
 }
 B8.querySelectorAll(".b8-tab").forEach(b=>b.onclick = e=>{ e.stopPropagation(); b8Tab(b.dataset.t); });
 document.getElementById("b8Lit").onclick = e=>{ e.stopPropagation(); const S = B8S; if (!S) return; const t = performance.now()/1000; if (S.lit){ S.lit = false; S.unlit = true; } else { S.lit = true; S.unlit = false; } S.litT = t; e.currentTarget.textContent = S.lit ? "Stinge" : "Aprinde"; };
 /* ---------- sharing ---------- */
-async function b8Pack(obj){ const s = JSON.stringify(obj); let bytes = new TextEncoder().encode(s), pre = "j";
-  if (window.CompressionStream){ try { const cs = new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw")); bytes = new Uint8Array(await new Response(cs).arrayBuffer()); pre = "z"; } catch(_){} }
-  let bin = ""; bytes.forEach(b=>bin += String.fromCharCode(b)); return pre + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
-async function b8Unpack(str){ const pre = str[0], b64 = str.slice(1).replace(/-/g, "+").replace(/_/g, "/"); const bin = atob(b64), bytes = Uint8Array.from(bin, c=>c.charCodeAt(0));
-  let out = bytes; if (pre === "z"){ const ds = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw")); out = new Uint8Array(await new Response(ds).arrayBuffer()); } return JSON.parse(new TextDecoder().decode(out)); }
-function b8Clean(){ const D = b8D(); return { o:D.o.map(o=>{ const c = {}; for (const k in o) if (o[k] !== "" && o[k] != null) c[k] = o[k]; return c; }), l:D.l, t:D.t, top:D.top, fl:D.fl.map(f=>({ p:f.p, c:f.c })) }; }
-async function b8Send(){ const S = B8S, to = S.mode === "b" ? "d" : "b"; const url = location.origin + location.pathname + "?brad=" + (await b8Pack(b8Clean())) + "&de=" + (S.mode === "b" ? "b" : "d");
-  const txt = S.mode === "b" ? "Am pus și eu ce lipsea. Deschide bradul nostru 🎄" : "Ți-am împodobit bradul. E rândul tău 🎄";
-  try { if (navigator.share){ await navigator.share({ title: "Bradul nostru", text: txt, url }); toast("Trimis!"); } else { await navigator.clipboard.writeText(url); toast("Linkul e copiat. Trimite-i-l."); } } catch(_){ try { await navigator.clipboard.writeText(url); toast("Linkul e copiat. Trimite-i-l."); } catch(__){ prompt("Copiază linkul:", url); } }
-  const D = b8D(); D.sent = 1; save(); }
+function b8Clean(){ const D = b8D(), strip = a=>(a||[]).map(o=>{ const c = {}; for (const k in o) if (k[0] !== "_" && o[k] !== "" && o[k] != null) c[k] = o[k]; return c; }); return { o:strip(D.o), l:strip(D.l), t:strip(D.t), top:D.top || null, tt:D.tt || 0 }; }
+let b8PT = 0, b8PTimer = null, b8Busy = false, b8Again = false;
+async function b8Push(){ if (!B8_DB) return; if (b8Busy){ b8Again = true; return; } b8Busy = true;
+  try { await fetch(`${B8_DB}/brad/${B8_ROOM}/${B8_ME}.json`, { method:"PUT", body: JSON.stringify(b8Clean()) }); b8Net(true); } catch(_){ b8Net(false); }
+  b8Busy = false; b8PT = Date.now(); if (b8Again){ b8Again = false; b8Push(); } }
+function b8PushSoon(ms){ if (b8PTimer) return; b8PTimer = setTimeout(()=>{ b8PTimer = null; b8Push(); }, ms); }
+let b8ES = null, b8PES = null, b8Beat = null;
+function b8Set(obj, path, val){ const parts = path.split("/").filter(Boolean); if (!parts.length) return val; let o = obj || {}; const root = o; for (let i=0;i<parts.length-1;i++){ const k = parts[i]; if (o[k] == null || typeof o[k] !== "object") o[k] = /^\d+$/.test(parts[i+1]) ? [] : {}; o = o[k]; } const last = parts[parts.length-1]; if (val === null){ if (Array.isArray(o)) o[last] = undefined; else delete o[last]; } else o[last] = val; return root; }
+function b8Norm(O){ O = O || {}; const arr = a=>Array.isArray(a) ? a.filter(Boolean) : a ? Object.values(a).filter(Boolean) : []; return { o:arr(O.o), l:arr(O.l), t:arr(O.t), top:O.top || null, tt:O.tt || 0 }; }
+function b8Net(ok){ const el = document.getElementById("b8Pr"); if (!el) return; el.dataset.net = ok ? "1" : "0"; b8Pres(); }
+function b8Pres(){ const el = document.getElementById("b8Pr"); if (!el) return; const on = B8_PRES && Date.now() - B8_PRES < 45000, nm = B8_OT === "b" ? "Bobi" : "Diuța";
+  if (!B8_DB){ el.textContent = ""; return; } if (el.dataset.net === "0"){ el.textContent = "fără conexiune"; el.className = "b8-pr off"; return; }
+  el.textContent = on ? `${nm} e aici` : `${nm} nu e conectat${B8_OT === "d" ? "ă" : ""}`; el.className = "b8-pr" + (on ? " on" : ""); }
+function b8Connect(){ if (!B8_DB || b8ES) return;
+  let raw = {};
+  b8ES = new EventSource(`${B8_DB}/brad/${B8_ROOM}/${B8_OT}.json`);
+  const onEv = e=>{ try { const m = JSON.parse(e.data), base = m.path === "/" ? "" : m.path;
+      if (e.type === "put"){ raw = base ? b8Set(raw, base, m.data) : (m.data || {}); }
+      else { for (const k in m.data) raw = b8Set(raw, base + "/" + k, m.data[k]); }
+      B8_OTHER = b8Norm(raw); try { localStorage.setItem("b8other", JSON.stringify(B8_OTHER)); } catch(_){} b8Changed(true); b8Net(true); } catch(_){} };
+  b8ES.addEventListener("put", onEv); b8ES.addEventListener("patch", onEv);
+  b8ES.onerror = ()=>b8Net(false);
+  b8PES = new EventSource(`${B8_DB}/brad/${B8_ROOM}/on/${B8_OT}.json`);
+  b8PES.addEventListener("put", e=>{ try { const m = JSON.parse(e.data); B8_PRES = typeof m.data === "number" && m.data > 1 ? m.data : 0; b8Pres(); } catch(_){} });
+  const beat = ()=>fetch(`${B8_DB}/brad/${B8_ROOM}/on/${B8_ME}.json`, { method:"PUT", body: JSON.stringify({ ".sv":"timestamp" }) }).catch(()=>{});
+  beat(); b8Beat = setInterval(()=>{ beat(); b8Pres(); }, 15000);
+  b8Push(); }
+function b8Disconnect(){ if (b8ES){ b8ES.close(); b8ES = null; } if (b8PES){ b8PES.close(); b8PES = null; } clearInterval(b8Beat); if (B8_DB) fetch(`${B8_DB}/brad/${B8_ROOM}/on/${B8_ME}.json`, { method:"PUT", body:"0" }).catch(()=>{}); }
 document.getElementById("b8Done").onclick = e=>{ e.stopPropagation(); const S = B8S; if (!S) return; const D = b8D();
   if (D.o.length + D.l.length + D.t.length < 3){ toast("Mai pune câteva lucruri în brad întâi."); return; }
   S.lit = true; S.unlit = false; S.litT = performance.now()/1000; document.getElementById("b8Lit").textContent = "Stinge";
-  setTimeout(()=>{ const m = document.getElementById("b8Send"); m.querySelector("p").innerHTML = S.mode === "b" ? "Diuța l-a început, tu l-ai terminat. Trimite-i-l înapoi, iar când îl deschide devine bradul vostru." : "Arată superb. Acum trimite-i-l lui Bobi: el adaugă ce mai vrea și ți-l trimite înapoi.<br>Când îl primești, e bradul vostru."; m.classList.add("show"); }, 1400); };
-document.getElementById("b8SendGo").onclick = e=>{ e.stopPropagation(); document.getElementById("b8Send").classList.remove("show"); b8Send(); };
+  setTimeout(()=>{ const m = document.getElementById("b8Send"); m.querySelector("p").innerHTML = "Ați terminat? Bradul rămâne în calendar până după Crăciun, iar fiecare dintre voi îl poate deschide oricând."; m.classList.add("show"); }, 1400); };
+document.getElementById("b8SendGo").onclick = e=>{ e.stopPropagation(); document.getElementById("b8Send").classList.remove("show"); b8D().fin = 1; save(); b8Final(); };
 document.getElementById("b8SendX").onclick = e=>{ e.stopPropagation(); document.getElementById("b8Send").classList.remove("show"); };
 /* ---------- final view ---------- */
 function b8Final(){ const S = B8S = { mode:"v", view:true, lit:true, litT:performance.now()/1000 - .2 };
@@ -6253,30 +6279,22 @@ function b8Final(){ const S = B8S = { mode:"v", view:true, lit:true, litT:perfor
   Object.assign(S, { x:f.x, d:f.d, W, H, V:b8View(W, H), cv });
   const loop = ()=>{ if (B8S !== S || !B8.classList.contains("show")) return; b8Frame(S, performance.now()/1000); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
   Promise.all(Object.values(B8IMG).map(im=>im.complete ? 1 : new Promise(r=>{ im.onload = im.onerror = r; }))).then(()=>{ S.st = null; });
-  const D = b8D(), nb = D.o.filter(o=>o.b).length + D.l.filter(o=>o.b).length + D.t.filter(o=>o.b).length, nd = D.o.length + D.l.length + D.t.length - nb;
+  const D = b8All(), nb = D.o.filter(o=>o.b).length + D.l.filter(o=>o.b).length + D.t.filter(o=>o.b).length, nd = D.o.length + D.l.length + D.t.length - nb;
   document.getElementById("b8FSub").textContent = `${nd} lucruri puse de Diuța, ${nb} de Bobi. Decembrie 2026.`;
 }
 document.getElementById("b8FCv").addEventListener("pointerdown", e=>{ const S = B8S; if (!S || !S.view) return; const r = e.currentTarget.getBoundingClientRect(), px = (e.clientX - r.left - S.V.ox)/S.V.k, py = (e.clientY - r.top - S.V.oy)/S.V.k;
-  const o = b8D().o.find(o=>Math.hypot(px - o.x, py - (o.y + 4)) < 15); if (o) toast(o.b ? "Pus de Bobi" : "Pus de Diuța"); else { S.lit = !S.lit; S.unlit = !S.lit; S.litT = performance.now()/1000; } });
+  const o = b8All().o.find(o=>Math.hypot(px - o.x, py - (o.y + 4)) < 15); if (o) toast(o.b ? "Pus de Bobi" : "Pus de Diuța"); else { S.lit = !S.lit; S.unlit = !S.lit; S.litT = performance.now()/1000; } });
 document.getElementById("b8FSave").onclick = e=>{ e.stopPropagation(); muShareCanvas(document.getElementById("b8FCv"), "bradul-nostru.png", "Bradul nostru", "Bradul nostru 🎄"); };
-document.getElementById("b8FEdit").onclick = e=>{ e.stopPropagation(); b8Start(b8D().fin ? "d" : "d"); };
+document.getElementById("b8FEdit").onclick = e=>{ e.stopPropagation(); b8Start(B8_ME); };
 /* ---------- open / close / links ---------- */
-function openDay18(){ B8.classList.add("show"); const D = b8D(); if (D.fin){ b8Final(); return; } B8.querySelectorAll(".b8-scr").forEach(e=>e.classList.toggle("on", e.id === "b8Intro")); }
-function b8Fab(){ const D = state.d18, on = D && D.fin && new Date() < new Date(2026, 11, 27); document.getElementById("bradFab").classList.toggle("show", !!on); }
+function openDay18(){ B8.classList.add("show"); b8Connect(); const D = b8D(); if (D.fin){ b8Final(); return; } if (D.o.length + D.l.length + D.t.length + (B8_OTHER.o||[]).length){ b8Start(B8_ME); return; } B8.querySelectorAll(".b8-scr").forEach(e=>e.classList.toggle("on", e.id === "b8Intro")); }
+function b8Fab(){ const D = state.d18, on = D && (D.o||[]).length + (B8_OTHER.o||[]).length > 0 && new Date() < new Date(2026, 11, 27); document.getElementById("bradFab").classList.toggle("show", !!on); }
 document.getElementById("bradFab").onclick = e=>{ e.stopPropagation(); openDay18(); };
 setTimeout(b8Fab, 400);
-function closeDay18(){ b8Fab(); B8.classList.remove("show"); B8S = null; document.getElementById("b8Send").classList.remove("show"); }
-document.getElementById("b8Go").onclick = e=>{ e.stopPropagation(); b8Start(B8.dataset.mode || "d"); };
+function closeDay18(){ b8Disconnect(); b8Fab(); B8.classList.remove("show"); B8S = null; document.getElementById("b8Send").classList.remove("show"); }
+document.getElementById("b8Go").onclick = e=>{ e.stopPropagation(); b8Start(B8_ME); };
 document.getElementById("b8X").onclick = e=>{ e.stopPropagation(); closeDay18(); };
 addEventListener("keydown", e=>{ if (e.key === "Escape" && B8.classList.contains("show")) closeDay18(); });
-(async function(){ const q = new URLSearchParams(location.search), raw = q.get("brad"); if (!raw) return;
-  try { const data = await b8Unpack(raw), de = q.get("de");
-    if (de === "d"){ state.d18 = Object.assign({ o:[], l:[], t:[], top:null, fl:[] }, data); save(); B8.dataset.mode = "b"; B8.classList.add("show");
-      B8.querySelectorAll(".b8-scr").forEach(e=>e.classList.toggle("on", e.id === "b8Intro")); document.getElementById("b8IT").textContent = "Diuța ți-a trimis bradul ei";
-      document.getElementById("b8IP").innerHTML = "L-a împodobit ea. Acum e rândul tău: pune globurile, beculețele sau beteala ta.<br>Ce pune ea nu poți muta. Când termini, i-l trimiți înapoi."; document.getElementById("b8Go").textContent = "Deschide bradul"; }
-    else { state.d18 = Object.assign({ o:[], l:[], t:[], top:null, fl:[] }, data, { fin:1 }); save(); B8.classList.add("show"); b8Final(); b8Fab(); }
-    history.replaceState(null, "", location.pathname + (q.has("preview") ? "?preview=" + q.get("preview") : ""));
-  } catch(err){ toast("Linkul bradului nu a putut fi deschis."); } })();
 /* ---------- toast ---------- */
 const toastEl = document.getElementById("toast"); let toastT;
 function toast(msg){ toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(()=>toastEl.classList.remove("show"), 2600); }
