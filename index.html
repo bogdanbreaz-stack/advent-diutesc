@@ -5943,7 +5943,7 @@ const B8_TIN = [["foil","Beteală"],["beads","Mărgele"],["ribbon","Panglică"],
 const B8_TC = ["#e8c060","#d8dde4","#c8102e","#1f7a4a","#1f4fa6","#f28cb1","#f7f5f0","#6a3aa0","#7a0e2a","#a8d8f0"];
 const B8_TOP = [["star","Stea aurie"],["silver","Stea argintie"],["herrn","Stea cu raze"],["bow","Fundă"],["flake","Fulg"],["heart","Inimă"],["angel","Îngeraș"]];
 let B8S = null;
-const B8_DB = localStorage.getItem("b8db") || "https://advent-diuta-default-rtdb.firebaseio.com";  /* Firebase Realtime Database URL */
+const B8_DB = localStorage.getItem("b8db") || "https://advent-diuta-default-rtdb.europe-west1.firebasedatabase.app";  /* Firebase Realtime Database URL */
 const B8_ROOM = "diuta-bobi-brad-2026-k7q3";
 (function(){ const q = new URLSearchParams(location.search); if (q.get("eu") === "bobi") localStorage.setItem("b8me", "b"); if (q.get("eu") === "diuta") localStorage.setItem("b8me", "d"); })();
 const B8_ME = localStorage.getItem("b8me") || "d", B8_OT = B8_ME === "b" ? "d" : "b";
