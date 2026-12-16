@@ -1790,6 +1790,39 @@ button.claim{border:0;cursor:pointer}
 .h6-endm .msg{font-family:Caveat,cursive;font-size:23px;line-height:1.2;color:#24316b;margin-bottom:10px}
 .h6-endm ul{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.55;text-align:left}
 .h6-endm ul b{color:#a3401a}
+/* ---------- ziua 17 ---------- */
+.f7{position:fixed;inset:0;z-index:60;display:none;background:radial-gradient(120% 80% at 50% 20%,#2a3570,#141a3e 60%,#0b0f26);color:#f4efe6;font-family:Fraunces,Georgia,serif;overflow:hidden}
+.f7.show{display:block}
+.f7-x{position:absolute;top:12px;right:12px;z-index:5;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer}
+.f7-scr{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px 16px;box-sizing:border-box;text-align:center}
+.f7-scr.on{display:flex;animation:f7In .5s ease both}
+@keyframes f7In{from{opacity:0}to{opacity:1}}
+.f7 h2{font-weight:600;font-size:34px;margin:6px 0 10px;letter-spacing:-.01em}
+.f7 h3{font-weight:600;font-size:24px;margin:0 0 22px}
+.f7 p{font-size:15.5px;line-height:1.55;max-width:330px;margin:0 0 22px;color:#dcd6ea}
+#f7InCv{width:min(240px,62vw);height:min(240px,62vw)}
+.f7-btn{border:0;border-radius:999px;padding:13px 26px;font:600 16px Fraunces,Georgia,serif;background:#fbf7ef;color:#1d2450;box-shadow:0 4px 0 #b9b2a4,0 12px 24px rgba(0,0,0,.35);cursor:pointer}
+.f7-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b9b2a4,0 6px 12px rgba(0,0,0,.3)}
+.f7-btn.sec{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);padding:11px 18px;font-size:14.5px}
+.f7-lnk{margin-top:14px;border:0;background:none;color:#cfc8e4;font:500 14.5px Fraunces,Georgia,serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.f7-papers{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(340px,100%)}
+.f7-pp{border:0;background:rgba(255,255,255,.07);border-radius:18px;padding:16px 10px 12px;color:#fff;font:500 15px Fraunces,Georgia,serif;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.f7-pp i{display:block;width:74px;height:74px;margin:0 auto 10px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:2px 4px 10px rgba(0,0,0,.4);transform:rotate(-4deg);clip-path:polygon(0 0,100% 0,100% 82%,82% 100%,0 100%)}
+.f7-pp i.gold{background:linear-gradient(120deg,#fff6c8,#e8b84a 30%,#fff0b0 50%,#c8902a 75%,#f6d878)}
+.f7-desk{background:url(fulgi/desk.webp) center/cover;justify-content:flex-start;padding-top:56px}
+.f7-tip{position:absolute;top:58px;left:0;right:0;z-index:2;font-size:13.5px;line-height:1.45;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);transition:opacity .6s;pointer-events:none}
+#f7Cv{touch-action:none;margin-top:18px}
+.f7-bar{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:14px;transition:opacity .6s}
+.f7-bar.col{flex-direction:column;gap:0}
+#f7Win{padding:0;justify-content:flex-start}
+#f7Win .f7-bar{position:absolute;bottom:18px;left:0;right:0}
+.f7-note{position:absolute;inset:0;z-index:6;display:none;align-items:center;justify-content:center;background:rgba(8,10,30,.6);padding:20px}
+.f7-note.show{display:flex;animation:f7In .5s both}
+.f7-note .card{background:#fbf6ea url(esc/noise.png);color:#2a2440;border-radius:6px;padding:26px 26px 22px;max-width:320px;transform:rotate(-1.5deg);box-shadow:0 20px 50px rgba(0,0,0,.5);text-align:left;animation:f7Card .7s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes f7Card{from{transform:translateY(40px) rotate(4deg);opacity:0}}
+.f7-note p{font-family:Caveat,cursive;font-size:23px;line-height:1.25;color:#2a2440;margin:0 0 10px;max-width:none}
+.f7-note .sig{text-align:right;font-size:27px;margin:4px 0 16px}
+.f7-note .f7-btn{display:block;margin:0 auto}
 /* ---------- toast ---------- */
 .toast{
   position:fixed;left:50%;bottom:28px;z-index:70;transform:translate(-50%,30px);opacity:0;
@@ -2776,6 +2809,34 @@ Te iubesc tare, tare și îți doresc un advent calendar drăguț!</p>
   <div class="h6-sheet" id="h6Sheet"></div>
   <div class="h6-modal" id="h6Modal"></div>
   <div class="h6-end" id="h6End"></div>
+</div>
+<div class="f7" id="d17">
+  <button class="f7-x" id="f7X" aria-label="Închide">×</button>
+  <section class="f7-scr" id="f7Intro">
+    <canvas id="f7InCv"></canvas>
+    <h2>Atelierul de fulgi</h2>
+    <p>Azi nu primești nimic gata făcut. Primești hârtie și o foarfecă.<br>Împăturești, tai, desfaci. Fiecare fulg iese altfel, și nici tu nu știi cum până nu-l deschizi.</p>
+    <button class="f7-btn" id="f7Start">Hai să tăiem</button>
+    <button class="f7-lnk" id="f7GoWin">Fulgii mei de la geam</button>
+  </section>
+  <section class="f7-scr" id="f7Pick">
+    <h3>Alege hârtia</h3>
+    <div class="f7-papers" id="f7Papers"></div>
+  </section>
+  <section class="f7-scr f7-desk" id="f7Cut">
+    <div class="f7-tip" id="f7Hint">Trage cu degetul o formă peste hârtie. Ce încercuiești se decupează.<br>Taie și pe margini, de acolo ies vârfurile fulgului.</div>
+    <canvas id="f7Cv"></canvas>
+    <div class="f7-bar"><button class="f7-btn sec" id="f7Undo">Anulează</button><button class="f7-btn" id="f7Open">Desfă fulgul</button></div>
+  </section>
+  <section class="f7-scr" id="f7Rev">
+    <canvas id="f7RvCv"></canvas>
+    <div class="f7-bar col" id="f7RvBtns"><button class="f7-btn" id="f7Hang">Atârnă-l la geam</button><button class="f7-lnk" id="f7Again">Taie altul</button></div>
+  </section>
+  <section class="f7-scr" id="f7Win">
+    <canvas id="f7WinCv"></canvas>
+    <div class="f7-bar"><button class="f7-btn sec" id="f7More">Încă un fulg</button><button class="f7-btn sec" id="f7NoteBtn">Biletul</button><button class="f7-btn sec" id="f7Save">Salvează</button></div>
+  </section>
+  <div class="f7-note" id="f7Note"><div class="card"><p>Diuța,</p><p>Știi ce e frumos la fulgii de hârtie? Nu poți face doi la fel, nici dacă încerci.</p><p>Ăștia sunt ai tăi, tăiați cu mâna ta, și stau la geam până vin eu acasă.</p><p>Pe 21 îmi arăți și mie cum se fac.</p><p class="sig">Bobi</p><button class="f7-btn" id="f7NoteX">Gata</button></div></div>
 </div>
 <div class="toast" id="toast"></div>
 <canvas id="fx"></canvas>
@@ -5606,6 +5667,179 @@ function openDay16(){ H6.classList.add("show"); h6ModalClose(); h6SheetClose(); 
   const S = h6S(); if (!S.seen){ S.seen = 1; save(); h6Modal(`<h3>Bobi vine acasă</h3><p>Bobi pleacă din București spre Timișoara. Până ajunge, pregătește apartamentul pentru seara de 21.</p><p style="font-size:14px">Câștigă nivele ca să aduni stele. Cu stelele cumperi decorul: canapeaua, bradul, cina și altele. Variantele mai scumpe costă mai multe stele.</p><button class="h6-play" id="h6Ok" style="margin:0">Pornim</button>`); document.getElementById("h6Ok").onclick = ev=>{ ev.stopPropagation(); h6ModalClose(); }; } }
 function closeDay16(){ H6.classList.remove("show"); G = null; }
 addEventListener("keydown", e=>{ if (e.key==="Escape" && H6.classList.contains("show")) closeDay16(); });
+/* ================= ZIUA 17: Atelierul de fulgi ================= */
+const D17_READY = new URLSearchParams(location.search).has("preview");
+const F7 = document.getElementById("d17");
+const F7_PAPERS = [
+  { k:"alb", n:"Alb", a:"#ffffff", b:"#e9e4dc", e:"#cfc8bc" },
+  { k:"roz", n:"Roz pudrat", a:"#fde2ea", b:"#f2b8c8", e:"#d8899f" },
+  { k:"bleu", n:"Bleu", a:"#e2f0fc", b:"#a9cdee", e:"#7aa6d2" },
+  { k:"aur", n:"Auriu", a:"#fff2b8", b:"#e0b04a", e:"#a8781a", gold:1 }
+];
+const F7_TAN = Math.tan(Math.PI/12);
+let F7S = null;
+const F7NOISE = new Image(); F7NOISE.src = "esc/noise.png";
+function f7S(){ if (!state.d17) state.d17 = { f:[] }; return state.d17; }
+function f7Scr(id){ F7.querySelectorAll(".f7-scr").forEach(s=>s.classList.toggle("on", s.id === id)); }
+function f7Cv(cv, w, h){ const d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(w*d); cv.height = Math.round(h*d); cv.style.width = w + "px"; cv.style.height = h + "px"; const x = cv.getContext("2d"); x.setTransform(d,0,0,d,0,0); x.imageSmoothingQuality = "high"; return x; }
+/* wedge in local coords: apex (0,0), pointing up (v>0), half-angle 15deg, radius 1 */
+function f7WedgePath(x, R){ x.beginPath(); x.moveTo(0, 0); x.lineTo(-Math.sin(Math.PI/12)*R, -Math.cos(Math.PI/12)*R); x.arc(0, 0, R, -Math.PI/2 - Math.PI/12, -Math.PI/2 + Math.PI/12); x.closePath(); }
+function f7Paper(x, R, P, shade){
+  const g = x.createLinearGradient(-R*.3, -R, R*.3, 0);
+  if (P.gold){ [[0,"#fff6c8"],[.25,"#e8b84a"],[.45,"#fff0b0"],[.7,"#c8902a"],[1,"#f6d878"]].forEach(([o,c])=>g.addColorStop(o,c)); }
+  else { g.addColorStop(0, P.a); g.addColorStop(1, P.b); }
+  f7WedgePath(x, R); x.fillStyle = g; x.fill();
+  if (F7NOISE.complete && F7NOISE.naturalWidth){ x.save(); x.globalCompositeOperation = "source-atop"; x.globalAlpha = .22; x.fillStyle = x.createPattern(F7NOISE, "repeat"); x.fillRect(-R, -R, 2*R, R); x.restore(); }
+  x.save(); x.globalCompositeOperation = "source-atop";
+  const s = Math.sin(Math.PI/12), c = Math.cos(Math.PI/12);
+  x.lineWidth = Math.max(1, R*.006); x.strokeStyle = "rgba(255,255,255,.55)"; x.beginPath(); x.moveTo(0,0); x.lineTo(-s*R, -c*R); x.stroke();
+  x.strokeStyle = "rgba(0,0,0,.07)"; x.beginPath(); x.moveTo(0,0); x.lineTo(s*R, -c*R); x.stroke();
+  if (shade){ x.fillStyle = "rgba(60,40,30,.055)"; x.fillRect(-R, -R, 2*R, R); }
+  x.restore();
+}
+function f7Cut(x, R, cuts){ x.save(); x.globalCompositeOperation = "destination-out"; x.fillStyle = "#000";
+  cuts.forEach(pts=>{ x.beginPath(); for (let i=0;i<pts.length;i+=2) (i ? x.lineTo : x.moveTo).call(x, pts[i]*R, -pts[i+1]*R); x.closePath(); x.fill(); }); x.restore(); }
+function f7WedgeCanvas(R, P, cuts, shade){
+  const w = Math.ceil(2*Math.sin(Math.PI/12)*R) + 6, h = Math.ceil(R) + 4, d = Math.min(2, devicePixelRatio || 1);
+  const cv = document.createElement("canvas"); cv.width = w*d; cv.height = h*d; const x = cv.getContext("2d"); x.scale(d, d); x.translate(w/2, h - 2);
+  f7Paper(x, R, P, shade); f7Cut(x, R, cuts); cv.lw = w; cv.lh = h; return cv;
+}
+function f7Flake(R, P, cuts){ return { a: f7WedgeCanvas(R, P, cuts, 0), b: f7WedgeCanvas(R, P, cuts, 1), R }; }
+function f7DrawFlake(x, F, cx, cy, rot, prog){
+  x.save(); x.translate(cx, cy); x.rotate(rot || 0);
+  const p = prog == null ? 1 : prog;
+  for (let k=0;k<12;k++){
+    const mir = k % 2, ang = k*Math.PI/6, st = Math.max(0, Math.min(1, p*1.25 - k*.025)), e = st === 1 ? 1 : 1 - Math.pow(1 - st, 3);
+    if (k && p < 1 && st <= 0) continue;
+    x.save(); x.rotate(ang*(k ? e : 1)); if (mir) x.scale(1 - 2*e, 1);
+    const c = mir ? F.b : F.a; x.drawImage(c, -c.lw/2, -c.lh + 2, c.lw, c.lh); x.restore();
+  }
+  x.restore();
+}
+/* ---------- cutting screen ---------- */
+function f7StartCut(pi){
+  const P = F7_PAPERS[pi]; f7Scr("f7Cut");
+  const cv = document.getElementById("f7Cv"), W = Math.min(innerWidth - 24, 420), H = Math.max(360, innerHeight - 214);
+  const x = f7Cv(cv, W, H), R = Math.min(H - 60, (W - 40)/(2*Math.sin(Math.PI/12)));
+  F7S = { P, pi, x, W, H, R, ax: W/2, ay: H - 22, cuts: [], path: null, scraps: [], fold: performance.now(), wedge: null };
+  f7Render(); f7Loop();
+}
+function f7Render(){ F7S.wedge = f7WedgeCanvas(F7S.R, F7S.P, F7S.cuts, 0); }
+function f7Loop(){
+  if (!F7S || !document.getElementById("f7Cut").classList.contains("on")) return;
+  const S = F7S, x = S.x; x.clearRect(0, 0, S.W, S.H);
+  const ft = Math.min(1, (performance.now() - S.fold)/1100);
+  x.save(); x.translate(S.ax, S.ay);
+  if (ft < 1){ // folding: a fan closing onto the wedge
+    const F = S.fz || (S.fz = f7Flake(S.R, S.P, []));
+    f7DrawFlake(x, F, 0, 0, 0, 1 - ft);
+    x.restore(); requestAnimationFrame(f7Loop); return;
+  }
+  x.shadowColor = "rgba(20,40,30,.45)"; x.shadowBlur = 16; x.shadowOffsetY = 6;
+  const w = S.wedge; x.drawImage(w, -w.lw/2, -w.lh + 2, w.lw, w.lh); x.shadowColor = "transparent";
+  x.restore();
+  if (S.path && S.path.length > 1){
+    x.save(); x.beginPath(); S.path.forEach(([a,b],i)=>i ? x.lineTo(a,b) : x.moveTo(a,b));
+    x.fillStyle = "rgba(255,255,255,.18)"; x.closePath(); x.fill();
+    x.beginPath(); S.path.forEach(([a,b],i)=>i ? x.lineTo(a,b) : x.moveTo(a,b));
+    x.setLineDash([7, 5]); x.lineDashOffset = -performance.now()/30; x.lineWidth = 2; x.strokeStyle = "#fff"; x.stroke();
+    x.setLineDash([]); const [lx, ly] = S.path[S.path.length - 1]; x.fillStyle = "#e8274a"; x.beginPath(); x.arc(lx, ly, 5, 0, 7); x.fill(); x.restore();
+  }
+  S.scraps = S.scraps.filter(s=>s.l > 0);
+  S.scraps.forEach(s=>{ s.l -= 1/60; s.y += s.vy; s.vy += .35; s.x += s.vx; s.r += s.vr;
+    x.save(); x.globalAlpha = Math.min(1, s.l*2); x.translate(s.x, s.y); x.rotate(s.r); x.fillStyle = s.c; x.beginPath(); x.moveTo(-s.s, -s.s*.6); x.lineTo(s.s*.8, -s.s*.8); x.lineTo(s.s, s.s*.5); x.lineTo(-s.s*.4, s.s*.7); x.closePath(); x.fill(); x.restore(); });
+  requestAnimationFrame(f7Loop);
+}
+(function(){
+  const cv = document.getElementById("f7Cv");
+  const pt = e=>{ const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.addEventListener("pointerdown", e=>{ if (!F7S || performance.now() - F7S.fold < 1100) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch(_){} F7S.path = [pt(e)]; });
+  cv.addEventListener("pointermove", e=>{ if (!F7S || !F7S.path) return; const p = pt(e), l = F7S.path[F7S.path.length - 1]; if (Math.hypot(p[0]-l[0], p[1]-l[1]) > 3) F7S.path.push(p); });
+  const up = ()=>{ const S = F7S; if (!S || !S.path) return; const P = S.path; S.path = null;
+    let A = 0; for (let i=0;i<P.length;i++){ const [a,b] = P[i], [c,d] = P[(i+1)%P.length]; A += a*d - c*b; }
+    if (P.length < 4 || Math.abs(A)/2 < 60) return;
+    const pts = []; P.forEach(([a,b])=>{ pts.push(+((a - S.ax)/S.R).toFixed(4), +((S.ay - b)/S.R).toFixed(4)); });
+    S.cuts.push(pts); f7Render(); if (navigator.vibrate) navigator.vibrate(15);
+    const cx = P.reduce((s,p)=>s+p[0],0)/P.length, cy = P.reduce((s,p)=>s+p[1],0)/P.length;
+    for (let i=0;i<9;i++) S.scraps.push({ x:cx + (Math.random()-.5)*20, y:cy + (Math.random()-.5)*20, vx:(Math.random()-.5)*3, vy:-1 - Math.random()*2, r:Math.random()*6, vr:(Math.random()-.5)*.3, s:3 + Math.random()*5, l:1.1, c: S.P.gold ? "#e8c060" : S.P.b });
+    document.getElementById("f7Hint").style.opacity = 0; };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  document.getElementById("f7Undo").onclick = e=>{ e.stopPropagation(); if (F7S && F7S.cuts.length){ F7S.cuts.pop(); f7Render(); } };
+  document.getElementById("f7Open").onclick = e=>{ e.stopPropagation(); if (!F7S) return; if (F7S.cuts.length < 2){ toast("Mai fă câteva tăieturi, merită."); return; } f7Reveal(); };
+})();
+/* ---------- reveal ---------- */
+function f7Reveal(){
+  f7Scr("f7Rev"); const cv = document.getElementById("f7RvCv"), W = Math.min(innerWidth - 16, 440), H = Math.min(W + 40, innerHeight - 220);
+  const x = f7Cv(cv, W, H), r = Math.min(W, H)/2 - 14, F = f7Flake(r, F7S.P, F7S.cuts);
+  const t0 = performance.now(), spark = Array.from({length:26}, ()=>({ a:Math.random()*7, d:r*(.4 + Math.random()*.75), p:Math.random()*7, s:1 + Math.random()*2 }));
+  document.getElementById("f7RvBtns").style.opacity = 0;
+  const loop = ()=>{ if (!document.getElementById("f7Rev").classList.contains("on")) return;
+    const t = (performance.now() - t0)/1000, p = Math.min(1, t/1.9);
+    x.clearRect(0, 0, W, H);
+    const g = x.createRadialGradient(W/2, H/2, 0, W/2, H/2, r*1.2); g.addColorStop(0, "rgba(255,240,210," + (.35*p) + ")"); g.addColorStop(1, "rgba(255,240,210,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.save(); x.shadowColor = "rgba(0,0,0,.4)"; x.shadowBlur = 18; x.shadowOffsetY = 8;
+    f7DrawFlake(x, F, W/2, H/2, t > 1.9 ? (t - 1.9)*.12 : 0, p); x.restore();
+    if (p >= 1){ spark.forEach(s=>{ const al = Math.max(0, Math.sin(t*2.2 + s.p)); x.globalAlpha = al; x.fillStyle = "#fff"; const sx = W/2 + Math.cos(s.a + t*.05)*s.d, sy = H/2 + Math.sin(s.a + t*.05)*s.d; x.beginPath(); x.moveTo(sx, sy - s.s*2.4); x.lineTo(sx + s.s*.6, sy); x.lineTo(sx, sy + s.s*2.4); x.lineTo(sx - s.s*.6, sy); x.closePath(); x.fill(); x.beginPath(); x.moveTo(sx - s.s*2.4, sy); x.lineTo(sx, sy + s.s*.6); x.lineTo(sx + s.s*2.4, sy); x.lineTo(sx, sy - s.s*.6); x.closePath(); x.fill(); }); x.globalAlpha = 1;
+      document.getElementById("f7RvBtns").style.opacity = 1; }
+    requestAnimationFrame(loop); };
+  loop(); if (navigator.vibrate) setTimeout(()=>navigator.vibrate([20,30,20]), 400);
+}
+document.getElementById("f7Hang").onclick = e=>{ e.stopPropagation(); const st = f7S(); st.f.push({ p:F7S.pi, c:F7S.cuts }); if (st.f.length > 8) st.f.shift(); save(); f7Window(true); };
+document.getElementById("f7Again").onclick = e=>{ e.stopPropagation(); f7Scr("f7Pick"); };
+/* ---------- window ---------- */
+const F7BG = new Image(); F7BG.src = "fulgi/window.webp"; const F7GL = new Image(); F7GL.src = "fulgi/windowg.webp";
+const F7SLOTS = [[.5,.30],[.27,.42],[.73,.40],[.38,.58],[.62,.62],[.2,.66],[.8,.64],[.5,.47]];
+function f7Window(fresh){
+  f7Scr("f7Win"); const st = f7S(), cv = document.getElementById("f7WinCv"), W = Math.min(innerWidth, 460), H = Math.min(innerHeight - 96, W*1.8);
+  const x = f7Cv(cv, W, H);
+  const k = Math.max(W/400, H/720), bw = 400*k, bh = 720*k, ox = (W - bw)/2, oy = (H - bh)/2;
+  const items = st.f.map((f, i)=>{ const s = F7SLOTS[i % 8], r = (48 + (i*7 % 12))*k; return { F: f7Flake(r, F7_PAPERS[f.p] || F7_PAPERS[0], f.c), x: ox + (40 + s[0]*320)*k, y: oy + (70 + s[1]*470)*k, r, ph: i*1.7, spin: 0, nw: fresh && i === st.f.length - 1 }; });
+  const snow = Array.from({length:70}, ()=>[Math.random()*W, Math.random()*H, .5 + Math.random()*1.3]);
+  const rodY = oy + 47.5*k, t0 = performance.now();
+  F7S = Object.assign(F7S || {}, { win: { items, x, W, H } });
+  const clip = ()=>{ const X = ox + 40*k, Y = oy + 70*k, w = 320*k, h = 470*k, r = 150*k; x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
+  const loop = ()=>{ if (!document.getElementById("f7Win").classList.contains("on")) return;
+    const t = (performance.now() - t0)/1000; x.clearRect(0, 0, W, H);
+    if (F7BG.complete && F7BG.naturalWidth) x.drawImage(F7BG, ox, oy, bw, bh);
+    x.save(); clip(); x.clip(); x.fillStyle = "rgba(255,255,255,.8)"; snow.forEach(s=>{ s[1] += s[2]*.6; s[0] += Math.sin(t + s[2]*7)*.3; if (s[1] > H) { s[1] = -4; s[0] = Math.random()*W; } x.globalAlpha = .4 + s[2]*.3; x.beginPath(); x.arc(s[0], s[1], s[2], 0, 7); x.fill(); }); x.restore(); x.globalAlpha = 1;
+    if (F7GL.complete && F7GL.naturalWidth){ x.globalAlpha = .75 + .25*Math.sin(t*7)*Math.sin(t*3.1); x.drawImage(F7GL, ox, oy, bw, bh); x.globalAlpha = 1; }
+    items.forEach(it=>{ const drop = it.nw ? Math.min(1, t/1.2) : 1, e = 1 - Math.pow(1 - drop, 3);
+      const sway = Math.sin(t*.9 + it.ph)*.05*(1 + (it.y - rodY)/(H*.6)), L = (it.y - rodY)*e;
+      const fx = it.x + Math.sin(sway)*L, fy = rodY + Math.cos(sway)*L;
+      x.strokeStyle = "rgba(255,255,255,.55)"; x.lineWidth = 1; x.beginPath(); x.moveTo(it.x, rodY); x.lineTo(fx, fy - it.r); x.stroke();
+      it.spin *= .985; const rot = Math.sin(t*.5 + it.ph)*.25 + (it.ang = (it.ang || 0) + it.spin);
+      x.save(); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 10; x.shadowOffsetY = 5; f7DrawFlake(x, it.F, fx, fy, rot, 1); x.restore();
+      it.cx = fx; it.cy = fy; });
+    requestAnimationFrame(loop); };
+  loop();
+  if (fresh && st.f.length === 3 && !st.note){ st.note = 1; save(); setTimeout(()=>f7Note(), 1900); }
+  document.getElementById("f7NoteBtn").style.display = st.note ? "" : "none";
+}
+document.getElementById("f7WinCv").addEventListener("pointerdown", e=>{ const w = F7S && F7S.win; if (!w) return; const r = e.currentTarget.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+  w.items.forEach(it=>{ if (Math.hypot(px - it.cx, py - it.cy) < it.r) it.spin += .12; }); });
+function f7Note(){ document.getElementById("f7Note").classList.add("show"); }
+document.getElementById("f7NoteX").onclick = e=>{ e.stopPropagation(); document.getElementById("f7Note").classList.remove("show"); document.getElementById("f7NoteBtn").style.display = ""; };
+document.getElementById("f7NoteBtn").onclick = e=>{ e.stopPropagation(); f7Note(); };
+document.getElementById("f7More").onclick = e=>{ e.stopPropagation(); f7Scr("f7Pick"); };
+document.getElementById("f7Save").onclick = e=>{ e.stopPropagation(); const cv = document.getElementById("f7WinCv"); muShareCanvas(cv, "fulgii-mei.png", "Fulgii mei", "Fulgii mei de hârtie ❄"); };
+/* ---------- pick / open / close ---------- */
+(function(){ const box = document.getElementById("f7Papers");
+  box.innerHTML = F7_PAPERS.map((P,i)=>`<button class="f7-pp" data-i="${i}" style="--a:${P.a};--b:${P.b}"><i class="${P.gold?"gold":""}"></i><span>${P.n}</span></button>`).join("");
+  box.addEventListener("click", e=>{ const b = e.target.closest(".f7-pp"); if (!b) return; e.stopPropagation(); f7StartCut(+b.dataset.i); }); })();
+document.getElementById("f7Start").onclick = e=>{ e.stopPropagation(); f7Scr("f7Pick"); };
+document.getElementById("f7GoWin").onclick = e=>{ e.stopPropagation(); f7Window(false); };
+document.getElementById("f7X").onclick = e=>{ e.stopPropagation(); closeDay17(); };
+function openDay17(){ F7.classList.add("show"); const st = f7S(); document.getElementById("f7GoWin").style.display = st.f.length ? "" : "none"; f7Scr("f7Intro"); }
+function closeDay17(){ F7.classList.remove("show"); F7S = null; }
+addEventListener("keydown", e=>{ if (e.key === "Escape" && F7.classList.contains("show")) closeDay17(); });
+
+(function(){ const cv = document.getElementById("f7InCv"); let F = null, x = null;
+  const cuts = [[ -.06,.18, .07,.22, .0,.32 ], [ .02,.42, .12,.50, .03,.58, -.08,.50 ], [ -.13,.66, .0,.70, -.06,.80 ], [ .10,.74, .2,.86, .12,.92 ], [ -.3,1.1, -.05,.93, .05,1.1, .35,1.1 ], [ .26,.98, .12,.94, .2,.85 ], [ -.2,.9, -.1,.86, -.24,.80 ]];
+  const loop = ()=>{ if (!F7.classList.contains("show") || !document.getElementById("f7Intro").classList.contains("on")) { F = null; return; }
+    if (!F){ const s = cv.getBoundingClientRect().width || 220; x = f7Cv(cv, s, s); F = { f: f7Flake(s/2 - 8, F7_PAPERS[0], cuts), s }; }
+    x.clearRect(0, 0, F.s, F.s); x.save(); x.shadowColor = "rgba(0,0,0,.45)"; x.shadowBlur = 16; x.shadowOffsetY = 8; f7DrawFlake(x, F.f, F.s/2, F.s/2, performance.now()/9000, 1); x.restore(); requestAnimationFrame(loop); };
+  const o = new MutationObserver(()=>{ if (F7.classList.contains("show") && document.getElementById("f7Intro").classList.contains("on")) requestAnimationFrame(loop); });
+  o.observe(F7, { attributes:true, subtree:true, attributeFilter:["class"] }); })();
 /* ---------- toast ---------- */
 const toastEl = document.getElementById("toast"); let toastT;
 function toast(msg){ toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(()=>toastEl.classList.remove("show"), 2600); }
@@ -5663,7 +5897,7 @@ function burst(x, y, n, glyphs){
   }
 }
 document.addEventListener("pointerdown", e=>{
-  if (e.target.closest(".gift, .letter, .ticket, .wcard, .qcard, .fwrap, .fzoom, .nwrap, .gwrap, .vwrap, .rwrap, .ctwrap, .ct-bonus, .cert-ov, .dwrap, .interro, .twrap, #xp, #tama, #tamaFab, #mus, #esc, #wrap, #home16, h1")) return;
+  if (e.target.closest(".gift, .letter, .ticket, .wcard, .qcard, .fwrap, .fzoom, .nwrap, .gwrap, .vwrap, .rwrap, .ctwrap, .ct-bonus, .cert-ov, .dwrap, .interro, .twrap, #xp, #tama, #tamaFab, #mus, #esc, #wrap, #home16, #d17, h1")) return;
   burst(e.clientX, e.clientY, 9, ["❄","✦","❅","♥"]);
 });
 
@@ -5700,7 +5934,7 @@ initSnow(); addEventListener("resize", initSnow);
 let fxDirty = true;
 function loop(){
   requestAnimationFrame(loop);
-  const cover = document.querySelector("#home16.show");
+  const cover = document.querySelector("#home16.show, #d17.show");
   if (cover){ if (!loop.hid){ sx.clearRect(0,0,W,H); loop.hid = 1; } } else {
   loop.hid = 0;
   sx.clearRect(0,0,W,H);
