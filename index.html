@@ -1874,6 +1874,43 @@ button.claim{border:0;cursor:pointer}
 .b8-modal.show{display:flex;animation:f7In .4s both}
 .b8-modal .card{background:#fbf6ea;border-radius:20px;padding:22px;max-width:330px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .b8-modal h3{margin:0 0 8px;font-size:22px}.b8-modal p{font-size:15px;line-height:1.5;color:#4a3a2a;margin:0 0 16px}
+/* ---------- ziua 18: globul ---------- */
+.g8{position:fixed;inset:0;z-index:60;display:none;background:radial-gradient(110% 70% at 50% 35%,#3a2a4a,#1a1226 55%,#0c0814);color:#f6eee4;font-family:Fraunces,Georgia,serif;overflow:hidden}
+.g8.show{display:block}
+.g8-x{position:absolute;top:10px;right:10px;z-index:7;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:21px;cursor:pointer}
+.g8-scr{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;padding:14px 10px;box-sizing:border-box;overflow-y:auto}
+.g8-scr.on{display:flex;animation:f7In .45s both}
+#g8Intro{justify-content:center;text-align:center}
+#g8Intro h2{font-size:32px;font-weight:600;margin:14px 0 10px}
+#g8Intro p{font-size:15.5px;line-height:1.55;max-width:330px;color:#e2d8e8;margin:0 0 24px}
+.g8-orb{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7),rgba(255,255,255,0) 30%),radial-gradient(circle at 50% 80%,#fff 0 22%,transparent 23%),linear-gradient(#24306e,#3a4a8a);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 18px 40px rgba(0,0,0,.5);animation:g8Bob 4s ease-in-out infinite}
+@keyframes g8Bob{50%{transform:translateY(-8px) rotate(3deg)}}
+.g8-btn{border:0;border-radius:999px;padding:13px 28px;font:600 16px Fraunces,Georgia,serif;background:#fbf4ea;color:#3a1a2e;box-shadow:0 4px 0 #b9a898,0 12px 24px rgba(0,0,0,.35);cursor:pointer;flex:0 0 auto}
+#g8BCv,#g8PCv{touch-action:none;flex:0 0 auto}
+#g8Build{padding-top:6px}
+.g8-tabs{display:flex;gap:4px;margin:2px 0 8px;flex-wrap:wrap;justify-content:center}
+.g8-tab{border:0;background:rgba(255,255,255,.08);color:#e2d8e8;border-radius:999px;padding:7px 12px;font:600 13.5px Fraunces,Georgia,serif;cursor:pointer}
+.g8-tab.on{background:#fbf4ea;color:#3a1a2e}
+.g8-pan{display:flex;gap:8px;overflow-x:auto;width:100%;max-width:440px;padding:2px 4px 10px;min-height:104px;scrollbar-width:none;flex:0 0 auto}
+.g8-op{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:5px;width:86px;border:0;border-radius:16px;padding:8px 4px;background:rgba(255,255,255,.07);color:#f0e6ee;font:500 12px Fraunces,Georgia,serif;cursor:pointer;text-align:center}
+.g8-op.on{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 2px #fbf4ea}
+.g8-op span{line-height:1.2}
+#g8Pan .g8-op:not(:has(canvas)){width:auto;padding:10px 14px;align-self:flex-start;font-size:14px}
+.g8-in{display:flex;flex-direction:column;gap:6px;flex:0 0 200px}
+.g8-in input{border:0;border-radius:12px;padding:10px 12px;font:500 15px Fraunces,Georgia,serif;background:#fbf4ea;color:#3a1a2e}
+.g8-in button{border:0;background:none;color:#cfc0d8;font:500 13px Fraunces,Georgia,serif;text-decoration:underline;cursor:pointer}
+.g8-hint{font-size:13.5px;line-height:1.45;text-align:center;color:#d8cce0;margin:4px 0 6px;max-width:330px}
+.g8-bar{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.g8-bar.sm{margin-top:4px}
+.g8-sb{border:0;border-radius:999px;padding:11px 18px;font:600 14.5px Fraunces,Georgia,serif;background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);cursor:pointer}
+.g8-sb:first-child{background:#fbf4ea;color:#3a1a2e;box-shadow:0 3px 0 #b9a898}
+.g8-lnk{border:0;background:none;color:#cfc0d8;font:500 13.5px Fraunces,Georgia,serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
+.g8-note{position:absolute;inset:0;z-index:6;display:none;align-items:center;justify-content:center;background:rgba(10,6,20,.6);padding:20px}
+.g8-note.show{display:flex;animation:f7In .5s both}
+.g8-note .card{background:#fbf6ea url(esc/noise.png);border-radius:6px;padding:26px 26px 22px;max-width:320px;transform:rotate(-1.5deg);box-shadow:0 20px 50px rgba(0,0,0,.5);animation:f7Card .7s cubic-bezier(.2,1.3,.4,1) both}
+.g8-note p{font-family:Caveat,cursive;font-size:23px;line-height:1.25;color:#2a2440;margin:0 0 10px}
+.g8-note .sig{text-align:right;font-size:27px;margin:4px 0 16px}
+.g8-note .g8-btn{display:block;margin:0 auto}
 /* ---------- toast ---------- */
 .toast{
   position:fixed;left:50%;bottom:28px;z-index:70;transform:translate(-50%,30px);opacity:0;
@@ -2911,6 +2948,28 @@ Te iubesc tare, tare și îți doresc un advent calendar drăguț!</p>
   </section>
   <div class="b8-modal" id="b8Send"><div class="card"><h3>Gata bradul</h3><p></p><button class="b8-btn" id="b8SendGo">Vezi bradul nostru</button><button class="b8-lnk" id="b8SendX">Mai lucrăm la el</button></div></div>
 </div>
+<div class="g8" id="d18g">
+  <button class="g8-x" id="g8X" aria-label="Închide">×</button>
+  <section class="g8-scr" id="g8Intro">
+    <div class="g8-orb"></div>
+    <h2>Globul de zăpadă</h2>
+    <p>Azi îți faci un glob de zăpadă al tău: alegi ce e înăuntru, cerul, soclul, ce ninge și ce scrie pe plăcuță.<br><br>Apoi îl scuturi. Cu telefonul în mână, de-adevăratelea.</p>
+    <button class="g8-btn" id="g8Start">Hai să-l facem</button>
+  </section>
+  <section class="g8-scr" id="g8Build">
+    <canvas id="g8BCv"></canvas>
+    <div class="g8-tabs"><button class="g8-tab" data-t="sc">Scena</button><button class="g8-tab" data-t="bg">Cerul</button><button class="g8-tab" data-t="sn">Ce ninge</button><button class="g8-tab" data-t="bs">Soclul</button><button class="g8-tab" data-t="tx">Plăcuța</button></div>
+    <div class="g8-pan" id="g8Pan"></div>
+    <button class="g8-btn" id="g8Done">E globul meu</button>
+  </section>
+  <section class="g8-scr" id="g8Play">
+    <div class="g8-hint">Scutură telefonul sau trage cu degetul peste glob.<br>Cheița din dreapta soclului pornește muzica.</div>
+    <canvas id="g8PCv"></canvas>
+    <div class="g8-bar"><button class="g8-sb" id="g8Shk">Scutură</button><button class="g8-sb" id="g8Mus">♪ Cheița</button><button class="g8-sb" id="g8Save">Salvează</button></div>
+    <div class="g8-bar sm"><button class="g8-lnk" id="g8Mot">Activează scuturatul telefonului</button><button class="g8-lnk" id="g8NoteBtn">Biletul</button><button class="g8-lnk" id="g8Edit">Schimbă globul</button></div>
+  </section>
+  <div class="g8-note" id="g8Note"><div class="card"><p>Diuța,</p><p>Am vrut să-ți dau ceva care ninge doar când vrei tu.</p><p>Scutură-l de câte ori ți-e dor de mine, și cântă-i melodia când nu poți să adormi.</p><p class="sig">Bobi</p><button class="g8-btn" id="g8NoteX">Gata</button></div></div>
+</div>
 <div class="toast" id="toast"></div>
 <canvas id="fx"></canvas>
 
@@ -3093,7 +3152,7 @@ function openLetter(d, type){
   if (d === 9){ openCase(); return; }
   if (d === 16){ if (typeof D16_READY!=="undefined" && D16_READY) openDay16(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 16"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea. 🤍"; m.classList.add("show"); } return; }
   if (d === 17){ if (typeof D18_READY!=="undefined" && D18_READY) openDay18(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 17"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea. 🤍"; m.classList.add("show"); } return; }
-  if (d === 18){ if (typeof D19_READY!=="undefined" && D19_READY) void 0; else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 18"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea. 🤍"; m.classList.add("show"); } return; }
+  if (d === 18){ if (typeof G8_READY!=="undefined" && G8_READY) openGlob(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 18"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea. 🤍"; m.classList.add("show"); } return; }
   if (d === 15){ if (typeof D15_READY!=="undefined" && D15_READY) openDay15(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 15"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea. 🤍"; m.classList.add("show"); } return; }
   if (d === 14){ if (typeof D14_READY!=="undefined" && D14_READY) openDay14(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 14"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea. 🤍"; m.classList.add("show"); } return; }
   if (d === 13){ if (typeof MUSEUM_READY!=="undefined" && MUSEUM_READY) openMuseum(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Muzeul se deschide curând 🏛️"; m.querySelector(".w-eyebrow").textContent = "ziua 13 · ediție aniversară"; m.querySelector(".w-sub").innerHTML = "Curatorii aranjează ultimele exponate. E o expoziție specială, pentru o zi specială.<br><br><b>Biletul tău e valabil de mâine, după ora 12:00.</b> 🎟️"; m.classList.add("show"); } return; }
@@ -6304,6 +6363,145 @@ function closeDay18(){ b8Disconnect(); b8Fab(); B8.classList.remove("show"); B8S
 document.getElementById("b8Go").onclick = e=>{ e.stopPropagation(); b8Start(B8_ME); };
 document.getElementById("b8X").onclick = e=>{ e.stopPropagation(); closeDay18(); };
 addEventListener("keydown", e=>{ if (e.key === "Escape" && B8.classList.contains("show")) closeDay18(); });
+/* ================= ZIUA 18: Globul de zăpadă ================= */
+const G8_READY = new URLSearchParams(location.search).has("preview");
+const G8 = document.getElementById("d18g");
+const G8_SC = [["cabin","Căsuța din pădure"],["town","Orășelul"],["rink","Patinoarul"],["bench","Banca de sub felinar"],["snowman","Oamenii de zăpadă"]];
+const G8_BG = [["night","Noapte cu lună"],["aurora","Aurora boreală"],["dusk","Apus roz"],["day","Zi senină"]];
+const G8_BS = [["wood","Lemn de nuc"],["gold","Auriu"],["porc","Porțelan"],["velvet","Catifea roșie"]];
+const G8_SN = [["snow","Ninsoare"],["gold","Sclipici auriu"],["silver","Paiete argintii"],["stars","Steluțe"],["hearts","Inimioare"]];
+const G8_TXT = ["Diuța", "D & B", "Iarna 2026", "Puric mic", ""];
+const G8I = {}; const g8Img = n=>{ if (!G8I[n]){ const i = new Image(); i.src = "glob/" + n + ".webp"; G8I[n] = i; } return G8I[n]; };
+["glass","key","skater0","skater1"].forEach(g8Img);
+const G8_CX = 180, G8_CY = 190, G8_R = 150, G8_BASEY = 318;
+const g8Gy = x=>40 + 206 + ((x - 30 - 150)/150)**2*40;
+let G8S = null;
+function g8St(){ return state.d18g || (state.d18g = { sc:"cabin", bg:"night", bs:"wood", sn:"snow", tx:"Diuța" }); }
+/* particle sprites */
+const G8SP = {};
+function g8Sprite(type, v){ const key = type + v; if (G8SP[key]) return G8SP[key]; const c = document.createElement("canvas"), s = 24; c.width = c.height = s; const x = c.getContext("2d"); x.translate(s/2, s/2);
+  if (type === "snow"){ const g = x.createRadialGradient(0, 0, 0, 0, 0, 10); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(.5, "rgba(255,255,255,.85)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.beginPath(); x.arc(0, 0, 10, 0, 7); x.fill(); }
+  else if (type === "gold" || type === "silver"){ const a = type === "gold" ? ["#fff6c0","#e8b030","#8a6010"] : ["#ffffff","#c8d0dc","#7a8494"]; const g = x.createLinearGradient(-8, -8, 8, 8); g.addColorStop(0, a[v ? 0 : 1]); g.addColorStop(.5, a[v ? 1 : 0]); g.addColorStop(1, a[2]);
+    x.fillStyle = g; if (type === "gold"){ x.rotate(.5); x.fillRect(-7, -4, 14, 8); } else { x.beginPath(); x.arc(0, 0, 8, 0, 7); x.fill(); x.fillStyle = "rgba(255,255,255,.8)"; x.beginPath(); x.arc(-2.5, -2.5, 2.4, 0, 7); x.fill(); } }
+  else if (type === "stars"){ x.fillStyle = v ? "#fff6c0" : "#ffd25f"; x.beginPath(); for (let i=0;i<10;i++){ const a = -Math.PI/2 + i*Math.PI/5, r = i%2 ? 4 : 10; x.lineTo(Math.cos(a)*r, Math.sin(a)*r); } x.closePath(); x.fill(); }
+  else if (type === "hearts"){ x.fillStyle = v ? "#ffb0c8" : "#ff5a86"; x.beginPath(); x.moveTo(0, 8); x.bezierCurveTo(-11, 1, -9, -8, 0, -3); x.bezierCurveTo(9, -8, 11, 1, 0, 8); x.fill(); }
+  return (G8SP[key] = c); }
+function g8Parts(type, n){ const P = [], heavy = type === "snow" ? 1 : type === "gold" || type === "silver" ? 1.6 : 1.3;
+  for (let i=0;i<n;i++){ let x, y; do { x = G8_CX + (Math.random()*2 - 1)*G8_R; y = G8_CY + (Math.random()*2 - 1)*G8_R; } while (Math.hypot(x - G8_CX, y - G8_CY) > G8_R - 6);
+    const gy = g8Gy(x); if (y > gy) y = gy - 1 - Math.random()*4;
+    P.push({ x, y, vx:0, vy:0, rest: Math.random() < .7, s: type === "snow" ? .7 + Math.random()*1.8 : type === "stars" || type === "hearts" ? 1.6 + Math.random()*1.4 : .9 + Math.random()*.9, w: heavy*(.7 + Math.random()*.6), ph: Math.random()*7, r: Math.random()*7, vr: (Math.random() - .5)*4, v: Math.random() < .5 ? 1 : 0 }); }
+  P.forEach(p=>{ if (p.rest){ p.y = g8Gy(p.x) - Math.random()*1.5; } }); return P; }
+/* inner cache */
+function g8Inner(S){ const C = g8St(), key = C.bg + C.sc; if (S.innerKey === key && S.inner) return S.inner; const bg = g8Img("bg_" + C.bg), sc = g8Img("sc_" + C.sc); if (!bg.complete || !sc.complete || !bg.naturalWidth || !sc.naturalWidth) return null;
+  const d = S.d, c = S.inner || document.createElement("canvas"); c.width = 300*S.k*d; c.height = 300*S.k*d; const x = c.getContext("2d"); x.setTransform(S.k*d, 0, 0, S.k*d, 0, 0); x.imageSmoothingQuality = "high"; x.clearRect(0, 0, 300, 300); x.drawImage(bg, 0, 0, 300, 300); x.drawImage(sc, 0, 0, 300, 300);
+  S.inner = c; S.innerKey = key; return c; }
+function g8Setup(cv, mode){ const W = Math.min(innerWidth - 16, 420), k = W/360, H = 488*k, d = Math.min(2, devicePixelRatio || 1);
+  cv.width = W*d; cv.height = H*d; cv.style.width = W + "px"; cv.style.height = H + "px"; const x = cv.getContext("2d"); x.imageSmoothingQuality = "high";
+  const S = { cv, x, W, H, k, d, mode, E:0, G:[0,1], t0:performance.now(), last:performance.now(), P: g8Parts(g8St().sn, g8St().sn === "snow" ? 420 : 340), sn:g8St().sn, music:0, keyA:0, smoke:[] };
+  return S; }
+function g8Step(S, dt, t){
+  S.E *= Math.exp(-dt*.8); if (S.music) S.E = Math.max(S.E, .35);
+  const E = S.E, [gx, gy] = S.G, g = 26;
+  const vort = [[G8_CX + Math.cos(t*.7)*60, G8_CY + Math.sin(t*.9)*40, 1], [G8_CX + Math.cos(t*.5 + 2)*70, G8_CY + 40 + Math.sin(t*.6 + 1)*30, -1], [G8_CX + Math.sin(t*.8 + 4)*50, G8_CY - 60, 1]];
+  for (const p of S.P){
+    if (p.rest){ if (E > 1.1 + Math.random()*1.5 || Math.abs(gx) > .45 && Math.random() < .02){ p.rest = false; p.vy = -(20 + Math.random()*60)*Math.min(E, 4)/4 - 10; p.vx = (Math.random() - .5)*60; } else continue; }
+    let ux = S.ix*E*.6, uy = S.iy*E*.6;
+    if (E > .05) for (const [cx, cy, s] of vort){ const dx = p.x - cx, dy = p.y - cy, r2 = dx*dx + dy*dy + 900, f = s*E*2600/r2; ux += -dy*f; uy += dx*f; }
+    const k = 1.6/p.w;
+    p.vx += ((ux - p.vx)*k + gx*g*p.w)*dt; p.vy += ((uy - p.vy)*k + gy*g*p.w)*dt;
+    p.x += (p.vx + Math.sin(t*1.3 + p.ph)*3)*dt; p.y += p.vy*dt; p.r += p.vr*dt*(1 + E);
+    const dx = p.x - G8_CX, dy = p.y - G8_CY, D = Math.hypot(dx, dy), lim = G8_R - 4;
+    if (D > lim){ const nx = dx/D, ny = dy/D; p.x = G8_CX + nx*lim; p.y = G8_CY + ny*lim; const vn = p.vx*nx + p.vy*ny; if (vn > 0){ p.vx -= 1.6*vn*nx; p.vy -= 1.6*vn*ny; } p.vx *= .8; p.vy *= .8;
+      if (E < .25 && ny > .6 && Math.abs(gx) < .2){ p.rest = true; } }
+    const gyy = g8Gy(p.x); if (p.y > gyy){ p.y = gyy - Math.random()*1.2; if (E < .5 && Math.abs(gx) < .35){ p.rest = true; p.vx = p.vy = 0; } else { p.vy = -Math.abs(p.vy)*.3; } }
+  }
+  S.ix *= Math.exp(-dt*2); S.iy *= Math.exp(-dt*2);
+}
+function g8Draw(S, t){
+  const x = S.x, C = g8St(); x.setTransform(S.d*S.k, 0, 0, S.d*S.k, 0, 0); x.clearRect(0, 0, 360, 488);
+  const sh = S.shake > 0 ? S.shake : 0, ox = Math.sin(t*38)*sh*5, oy = Math.cos(t*31)*sh*3;
+  x.save(); x.translate(ox, oy);
+  x.save(); x.beginPath(); x.arc(G8_CX, G8_CY, G8_R, 0, 7); x.clip();
+  const inner = g8Inner(S); if (inner){ x.save(); x.setTransform(S.d, 0, 0, S.d, (30*S.k + ox*S.k)*S.d, (40*S.k + oy*S.k)*S.d); x.drawImage(inner, 0, 0, 300*S.k, 300*S.k); x.restore(); } else { x.fillStyle = "#1a2450"; x.fillRect(30, 40, 300, 300); }
+  g8Anim(S, x, t, C.sc);
+  const type = S.sn;
+  for (const p of S.P){ const spr = g8Sprite(type, p.v), sz = p.s*(type === "snow" ? 2.2 : 3.2);
+    if (type === "snow"){ x.globalAlpha = .85; x.drawImage(spr, p.x - sz, p.y - sz, sz*2, sz*2); }
+    else { const fl = type === "gold" || type === "silver" ? .45 + .55*Math.abs(Math.sin(p.r)) : 1; x.globalAlpha = fl; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.scale(type === "gold" ? Math.max(.15, Math.abs(Math.cos(p.r*1.3))) : 1, 1); x.drawImage(spr, -sz, -sz, sz*2, sz*2); x.restore(); } }
+  x.globalAlpha = 1; x.restore();
+  const gl = g8Img("glass"); if (gl.complete && gl.naturalWidth) x.drawImage(gl, 0, 0, 360, 340);
+  const bs = g8Img("base_" + C.bs); if (bs.complete && bs.naturalWidth) x.drawImage(bs, 0, G8_BASEY, 360, 170);
+  if (C.tx){ x.save(); x.font = `600 ${C.tx.length > 11 ? 11 : 13.5}px Fraunces, Georgia, serif`; x.textAlign = "center"; x.textBaseline = "middle";
+    const ty = G8_BASEY + 95; x.fillStyle = "rgba(255,255,255,.55)"; x.fillText(C.tx, 180, ty + .7); x.fillStyle = C.bs === "porc" ? "#3a4a7a" : "#5a3a10"; x.fillText(C.tx, 180, ty); x.restore(); }
+  const key = g8Img("key"); if (key.complete && key.naturalWidth){ x.save(); x.translate(337, G8_BASEY + 92); x.rotate(S.keyA); x.scale(Math.max(.25, Math.abs(Math.cos(S.keyA))), 1); x.drawImage(key, -17, -17, 34, 34); x.restore(); }
+  x.restore();
+}
+function g8Anim(S, x, t, sc){
+  if (sc === "cabin"){ // chimney smoke + window glow
+    if (Math.random() < .08) S.smoke.push({ x:30 + 176, y:40 + 140, a:1, r:3 });
+    S.smoke.forEach(s=>{ s.y -= .35; s.x += Math.sin(t + s.y*.05)*.2; s.r += .05; s.a -= .006; x.fillStyle = `rgba(230,235,245,${Math.max(0, s.a)*.5})`; x.beginPath(); x.arc(s.x, s.y, s.r, 0, 7); x.fill(); }); S.smoke = S.smoke.filter(s=>s.a > 0);
+    x.globalAlpha = .25 + .1*Math.sin(t*6); x.fillStyle = "#ffc860"; [[30+124,40+199],[30+174,40+199]].forEach(([a,b])=>{ x.beginPath(); x.arc(a, b, 16, 0, 7); x.fill(); }); x.globalAlpha = 1; }
+  else if (sc === "town" || sc === "bench"){ const L = sc === "town" ? [30+118, 40+gy0(118)-44] : [30+180, 40+gy0(196)-79]; const g = x.createRadialGradient(L[0], L[1], 0, L[0], L[1], 40); g.addColorStop(0, `rgba(255,220,140,${.45 + .08*Math.sin(t*5)})`); g.addColorStop(1, "rgba(255,220,140,0)"); x.fillStyle = g; x.fillRect(L[0] - 40, L[1] - 40, 80, 80); }
+  else if (sc === "rink"){ const sp = S.music ? 1 : .55; [[0, 0], [1, Math.PI]].forEach(([i, ph])=>{ const a = t*sp + ph, px = 30 + 150 + Math.cos(a)*70, py = 40 + 248 + Math.sin(a)*11, im = g8Img("skater" + i); if (im.complete && im.naturalWidth){ x.save(); x.translate(px, py); x.scale(Math.cos(a + Math.PI/2) < 0 ? -1 : 1, 1); x.drawImage(im, -8, -24, 16, 24); x.restore(); } }); }
+}
+function gy0(xb){ return 206 + ((xb - 150)/150)**2*40; }
+function g8Loop(S){ const f = now=>{ if (G8S !== S || !G8.classList.contains("show")) return; const dt = Math.min(.04, (now - S.last)/1000), t = (now - S.t0)/1000; S.last = now; if (S.shake > 0) S.shake = Math.max(0, S.shake - dt*1.6); S.keyA += S.music ? dt*2.2 : 0; g8Step(S, dt, t); g8Draw(S, t); requestAnimationFrame(f); }; requestAnimationFrame(f); }
+function g8Shake(power, dx, dy){ const S = G8S; if (!S) return; S.E = Math.min(9, S.E + power); S.ix = (S.ix || 0) + (dx || (Math.random() - .5))*40; S.iy = (S.iy || 0) + (dy || -1)*40; }
+/* ---------- motion ---------- */
+let g8Acc = null, g8MotionOn = false;
+function g8Motion(e){ const a = e.accelerationIncludingGravity; if (!a || !G8S) return; if (g8Acc){ const j = Math.hypot(a.x - g8Acc.x, a.y - g8Acc.y, (a.z || 0) - (g8Acc.z || 0)); if (j > 9) g8Shake(Math.min(3, j*.06), -(a.x - g8Acc.x)*.1, (a.y - g8Acc.y)*.1); } g8Acc = { x:a.x, y:a.y, z:a.z }; }
+function g8Orient(e){ if (!G8S || e.gamma == null) return; const gx = Math.max(-.9, Math.min(.9, Math.sin(e.gamma*Math.PI/180))); G8S.G = [gx, Math.sqrt(1 - gx*gx)]; }
+async function g8EnableMotion(){ if (g8MotionOn) return true; try { if (typeof DeviceMotionEvent !== "undefined" && DeviceMotionEvent.requestPermission){ const r = await DeviceMotionEvent.requestPermission(); if (r !== "granted") return false; if (DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission().catch(()=>{}); }
+  addEventListener("devicemotion", g8Motion); addEventListener("deviceorientation", g8Orient); g8MotionOn = true; return true; } catch(_){ return false; } }
+/* ---------- music box: Stille Nacht ---------- */
+let g8AC = null;
+const G8_MEL = [["G4",3],["A4",1],["G4",2],["E4",6],["G4",3],["A4",1],["G4",2],["E4",6],["D5",4],["D5",2],["B4",6],["C5",4],["C5",2],["G4",6],["A4",4],["A4",2],["C5",3],["B4",1],["A4",2],["G4",3],["A4",1],["G4",2],["E4",6],["A4",4],["A4",2],["C5",3],["B4",1],["A4",2],["G4",3],["A4",1],["G4",2],["E4",6],["D5",4],["D5",2],["F5",3],["D5",1],["B4",2],["C5",6],["E5",6],["C5",3],["G4",1],["E4",2],["G4",3],["F4",1],["D4",2],["C4",12]];
+const g8F = n=>{ const m = { C:0, D:2, E:4, F:5, G:7, A:9, B:11 }[n[0]] + (+n[1] + 1)*12; return 440*Math.pow(2, (m - 69)/12); };
+function g8Tine(ac, f, t, v){ [[1, 1], [3.97, .18], [7.1, .05]].forEach(([m, a])=>{ const o = ac.createOscillator(), g = ac.createGain(); o.type = "sine"; o.frequency.value = f*m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v*a, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + (m === 1 ? 2.2 : .5)); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 2.4); }); }
+function g8Play(){ const S = G8S; if (!S || S.music) return; try { g8AC = g8AC || new (window.AudioContext || window.webkitAudioContext)(); g8AC.resume(); } catch(_){ return; }
+  const ac = g8AC, e8 = .3; let t = ac.currentTime + .1, beat = 0; const bass = ["C3","G2","C3","G2"];
+  G8_MEL.forEach(([n, d], i)=>{ g8Tine(ac, g8F(n), t, .22); if (beat % 6 === 0) g8Tine(ac, g8F(n[1] === "5" ? "C4" : "C3") * (beat % 12 ? 1.498 : 1)/2, t, .07); t += d*e8*(i > G8_MEL.length - 3 ? 1.25 : 1); beat += d; });
+  S.music = 1; const total = (t - ac.currentTime)*1000; clearTimeout(S.mt); S.mt = setTimeout(()=>{ if (G8S === S){ S.music = 0; if (!g8St().note){ g8St().note = 1; save(); setTimeout(()=>document.getElementById("g8Note").classList.add("show"), 600); } } }, total); }
+/* ---------- panel ---------- */
+function g8Thumb(draw){ const c = document.createElement("canvas"), d = Math.min(2, devicePixelRatio || 1); c.width = c.height = 64*d; c.style.width = c.style.height = "64px"; const x = c.getContext("2d"); x.scale(d, d); draw(x); return c; }
+function g8Circle(x, bg, sc){ x.save(); x.beginPath(); x.arc(32, 32, 30, 0, 7); x.clip(); const b = g8Img("bg_" + bg), s = g8Img("sc_" + sc); const dr = ()=>{ if (b.complete) x.drawImage(b, 2, 2, 60, 60); if (s.complete) x.drawImage(s, 2, 2, 60, 60); }; dr(); x.restore(); x.strokeStyle = "rgba(255,255,255,.7)"; x.lineWidth = 1.2; x.beginPath(); x.arc(32, 32, 30, 0, 7); x.stroke(); }
+function g8Tab(tab){ const P = document.getElementById("g8Pan"), C = g8St(); G8.querySelectorAll(".g8-tab").forEach(b=>b.classList.toggle("on", b.dataset.t === tab)); P.querySelectorAll("canvas").forEach(c=>{ c.width = c.height = 0; }); P.innerHTML = ""; G8S && (G8S.tab = tab);
+  const opt = (label, on, fn, el)=>{ const b = document.createElement("button"); b.className = "g8-op" + (on ? " on" : ""); if (el) b.appendChild(el); const s = document.createElement("span"); s.textContent = label; b.appendChild(s); b.onclick = e=>{ e.stopPropagation(); fn(); g8Tab(tab); }; P.appendChild(b); };
+  const ready = imgs=>Promise.all(imgs.map(n=>{ const i = g8Img(n); return i.complete ? 1 : new Promise(r=>{ i.onload = i.onerror = r; }); }));
+  if (tab === "sc") ready(G8_SC.map(s=>"sc_" + s[0]).concat("bg_" + C.bg)).then(()=>{ if (G8S && G8S.tab === "sc"){ P.innerHTML = ""; G8_SC.forEach(([k,n])=>opt(n, C.sc === k, ()=>{ C.sc = k; save(); }, g8Thumb(x=>g8Circle(x, C.bg, k)))); } });
+  if (tab === "bg") ready(G8_BG.map(s=>"bg_" + s[0]).concat("sc_" + C.sc)).then(()=>{ if (G8S && G8S.tab === "bg"){ P.innerHTML = ""; G8_BG.forEach(([k,n])=>opt(n, C.bg === k, ()=>{ C.bg = k; save(); }, g8Thumb(x=>g8Circle(x, k, C.sc)))); } });
+  if (tab === "bs") ready(G8_BS.map(s=>"base_" + s[0])).then(()=>{ if (G8S && G8S.tab === "bs"){ P.innerHTML = ""; G8_BS.forEach(([k,n])=>opt(n, C.bs === k, ()=>{ C.bs = k; save(); }, g8Thumb(x=>{ const b = g8Img("base_" + k); x.drawImage(b, 0, 14, 64, 30); }))); } });
+  if (tab === "sn") G8_SN.forEach(([k,n])=>opt(n, C.sn === k, ()=>{ C.sn = k; save(); if (G8S){ G8S.sn = k; G8S.P = g8Parts(k, k === "snow" ? 420 : 340); g8Shake(4); } }, g8Thumb(x=>{ const g = x.createRadialGradient(32, 28, 4, 32, 32, 30); g.addColorStop(0, "#3a4a8a"); g.addColorStop(1, "#141a40"); x.fillStyle = g; x.beginPath(); x.arc(32, 32, 30, 0, 7); x.fill(); for (let i=0;i<22;i++){ const a = i*2.4, r = 6 + (i*7) % 22, sz = k === "snow" ? 3 : 4.5; x.save(); x.translate(32 + Math.cos(a)*r, 32 + Math.sin(a)*r); x.rotate(a); x.drawImage(g8Sprite(k, i % 2), -sz, -sz, sz*2, sz*2); x.restore(); } })));
+  if (tab === "tx"){ const w = document.createElement("div"); w.className = "g8-in"; w.innerHTML = `<input id="g8Inp" maxlength="16" placeholder="Sau scrie tu ce vrei…" value="${G8_TXT.includes(C.tx) ? "" : (C.tx || "").replace(/"/g, "")}"><button id="g8Clr">Fără gravură</button>`; P.appendChild(w);
+    const inp = w.querySelector("input"); inp.oninput = ()=>{ C.tx = inp.value.slice(0, 16); save(); }; inp.onclick = e=>e.stopPropagation(); w.querySelector("#g8Clr").onclick = e=>{ e.stopPropagation(); C.tx = ""; save(); g8Tab("tx"); }; G8_TXT.forEach(tx=>{ if (tx) opt(tx, C.tx === tx, ()=>{ C.tx = tx; save(); }); }); }
+}
+G8.querySelectorAll(".g8-tab").forEach(b=>b.onclick = e=>{ e.stopPropagation(); g8Tab(b.dataset.t); });
+/* ---------- screens ---------- */
+function g8Scr(id){ G8.querySelectorAll(".g8-scr").forEach(s=>s.classList.toggle("on", s.id === id)); }
+function g8Open(mode){ g8Scr(mode === "play" ? "g8Play" : "g8Build"); const cv = document.getElementById(mode === "play" ? "g8PCv" : "g8BCv"); const S = G8S = g8Setup(cv, mode); S.ix = 0; S.iy = 0;
+  ["bg_" + g8St().bg, "sc_" + g8St().sc, "base_" + g8St().bs].forEach(n=>{ const i = g8Img(n); if (!i.complete) i.addEventListener("load", ()=>{ S.innerKey = null; }, { once:true }); });
+  if (mode !== "play") g8Tab(S.tab || "sc"); else { const st = g8St(); document.getElementById("g8NoteBtn").style.display = st.note ? "" : "none"; document.getElementById("g8Mot").style.display = (typeof DeviceMotionEvent !== "undefined" && DeviceMotionEvent.requestPermission && !g8MotionOn) ? "" : "none"; }
+  g8Loop(S); setTimeout(()=>g8Shake(mode === "play" ? 5 : 2.5), 300); }
+(function(){ let drag = null;
+  ["g8BCv","g8PCv"].forEach(id=>{ const cv = document.getElementById(id);
+    cv.addEventListener("pointerdown", e=>{ if (!G8S) return; const r = cv.getBoundingClientRect(), lx = (e.clientX - r.left)/G8S.k, ly = (e.clientY - r.top)/G8S.k;
+      if (Math.hypot(lx - 337, ly - (G8_BASEY + 92)) < 26){ g8Play(); return; }
+      drag = { x:e.clientX, y:e.clientY, t:performance.now() }; try { cv.setPointerCapture(e.pointerId); } catch(_){} });
+    cv.addEventListener("pointermove", e=>{ if (!drag || !G8S) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y, dtm = Math.max(8, performance.now() - drag.t); const sp = Math.hypot(dx, dy)/dtm; if (sp > .3){ g8Shake(Math.min(1.2, sp*.35), dx/Math.hypot(dx, dy + .01), dy/Math.hypot(dx + .01, dy)); G8S.shake = Math.min(1, (G8S.shake || 0) + sp*.08); } drag = { x:e.clientX, y:e.clientY, t:performance.now() }; });
+    const up = ()=>{ drag = null; }; cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up); }); })();
+document.getElementById("g8Start").onclick = e=>{ e.stopPropagation(); g8EnableMotion(); g8Open("build"); };
+document.getElementById("g8Done").onclick = e=>{ e.stopPropagation(); g8St().made = 1; save(); g8Open("play"); };
+document.getElementById("g8Edit").onclick = e=>{ e.stopPropagation(); g8Open("build"); };
+document.getElementById("g8Shk").onclick = e=>{ e.stopPropagation(); g8Shake(6); if (G8S) G8S.shake = 1; if (navigator.vibrate) navigator.vibrate([30, 40, 30, 40, 30]); };
+document.getElementById("g8Mus").onclick = e=>{ e.stopPropagation(); g8Play(); };
+document.getElementById("g8Mot").onclick = async e=>{ e.stopPropagation(); const ok = await g8EnableMotion(); e.currentTarget.style.display = "none"; toast(ok ? "Acum scutură telefonul!" : "Telefonul nu a permis mișcarea. Scutură cu degetul."); };
+document.getElementById("g8Save").onclick = e=>{ e.stopPropagation(); muShareCanvas(document.getElementById("g8PCv"), "globul-meu.png", "Globul meu de zăpadă", "Globul meu de zăpadă ❄"); };
+document.getElementById("g8NoteBtn").onclick = e=>{ e.stopPropagation(); document.getElementById("g8Note").classList.add("show"); };
+document.getElementById("g8NoteX").onclick = e=>{ e.stopPropagation(); document.getElementById("g8Note").classList.remove("show"); document.getElementById("g8NoteBtn").style.display = ""; };
+document.getElementById("g8X").onclick = e=>{ e.stopPropagation(); closeGlob(); };
+function openGlob(){ G8.classList.add("show"); const st = g8St(); if (st.made) g8Open("play"); else g8Scr("g8Intro"); }
+function closeGlob(){ G8.classList.remove("show"); G8S = null; if (g8AC) try { g8AC.suspend(); } catch(_){} }
+addEventListener("keydown", e=>{ if (e.key === "Escape" && G8.classList.contains("show")) closeGlob(); });
 /* ---------- toast ---------- */
 const toastEl = document.getElementById("toast"); let toastT;
 function toast(msg){ toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(()=>toastEl.classList.remove("show"), 2600); }
@@ -6361,7 +6559,7 @@ function burst(x, y, n, glyphs){
   }
 }
 document.addEventListener("pointerdown", e=>{
-  if (e.target.closest(".gift, .letter, .ticket, .wcard, .qcard, .fwrap, .fzoom, .nwrap, .gwrap, .vwrap, .rwrap, .ctwrap, .ct-bonus, .cert-ov, .dwrap, .interro, .twrap, #xp, #tama, #tamaFab, #bradFab, #mus, #esc, #wrap, #home16, #d17, #d18, #bradFab, h1")) return;
+  if (e.target.closest(".gift, .letter, .ticket, .wcard, .qcard, .fwrap, .fzoom, .nwrap, .gwrap, .vwrap, .rwrap, .ctwrap, .ct-bonus, .cert-ov, .dwrap, .interro, .twrap, #xp, #tama, #tamaFab, #bradFab, #mus, #esc, #wrap, #home16, #d17, #d18, #d18g, #bradFab, h1")) return;
   burst(e.clientX, e.clientY, 9, ["❄","✦","❅","♥"]);
 });
 
@@ -6398,7 +6596,7 @@ initSnow(); addEventListener("resize", initSnow);
 let fxDirty = true;
 function loop(){
   requestAnimationFrame(loop);
-  const cover = document.querySelector("#home16.show, #d17.show, #d18.show");
+  const cover = document.querySelector("#home16.show, #d17.show, #d18.show, #d18g.show");
   if (cover){ if (!loop.hid){ sx.clearRect(0,0,W,H); loop.hid = 1; } } else {
   loop.hid = 0;
   sx.clearRect(0,0,W,H);
