@@ -6385,7 +6385,7 @@ document.getElementById("b8Go").onclick = e=>{ e.stopPropagation(); b8Start(B8_M
 document.getElementById("b8X").onclick = e=>{ e.stopPropagation(); closeDay18(); };
 addEventListener("keydown", e=>{ if (e.key === "Escape" && B8.classList.contains("show")) closeDay18(); });
 /* ================= ZIUA 18: Globul de zăpadă ================= */
-const G8_READY = new URLSearchParams(location.search).has("preview");
+const G8_READY = true;
 const G8 = document.getElementById("d18g");
 const G8_MK = [["timisoara","Catedrala","Timișoara"],["bega","Pontonul de pe Bega","Timișoara"],["eiffel","Turnul Eiffel","Paris"],["arche","Grande Arche","Paris"],["como","Vila de pe Como","Italia"],["giralda","Giralda","Sevilla"],["palma","Catedrala La Seu","Mallorca"],["budapest","Parlamentul","Budapesta"],["valencia","Hemisfèric","Valencia"],["alcala","Puerta de Alcalá","Madrid"],["malaga","Farul","Málaga"],["malta","Barca luzzu","Malta"]];
 const G8_DEC = [["pine","Brad"],["lamp","Felinar"],["bench","Bancă"],["snowman","Om de zăpadă"],["house","Căsuță"],["gifts","Cadouri"]];
