@@ -1880,6 +1880,9 @@ button.claim{border:0;cursor:pointer}
 .g8-x{position:absolute;top:10px;right:10px;z-index:7;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:21px;cursor:pointer}
 .g8-scr{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;padding:14px 10px;box-sizing:border-box;overflow-y:auto}
 .g8-scr.on{display:flex;animation:f7In .45s both}
+#g8Build,#g8Play{background:#120c16 url(glob/room.webp) no-repeat center 0/100% auto}
+.g8-orb{display:none}
+.g8-hero{width:min(240px,64vw);filter:drop-shadow(0 18px 30px rgba(0,0,0,.55));animation:g8Bob 4s ease-in-out infinite}
 #g8Intro{justify-content:center;text-align:center}
 #g8Intro h2{font-size:32px;font-weight:600;margin:14px 0 10px}
 #g8Intro p{font-size:15.5px;line-height:1.55;max-width:330px;color:#e2d8e8;margin:0 0 24px}
@@ -2965,7 +2968,7 @@ Te iubesc tare, tare și îți doresc un advent calendar drăguț!</p>
 <div class="g8" id="d18g">
   <button class="g8-x" id="g8X" aria-label="Închide">×</button>
   <section class="g8-scr" id="g8Intro">
-    <div class="g8-orb"></div>
+    <div class="g8-orb"></div><img class="g8-hero" src="glob/hero.webp" alt="">
     <h2>Globul de zăpadă</h2>
     <p>Azi îți faci un glob de zăpadă al tău. Înăuntru pui locurile prin care am fost noi doi, cum vrei tu: Parisul lângă Timișoara, Sevilla lângă Como.<br><br>Alegi cerul, ce ninge, soclul și ce scrie pe plăcuță. Apoi îl scuturi, cu telefonul în mână, și mi-l trimiți să-i dau o notă.</p>
     <button class="g8-btn" id="g8Start">Hai să-l facem</button>
@@ -6399,8 +6402,13 @@ const G8_CX = 180, G8_CY = 190, G8_R = 150, G8_BASEY = 318;
 const g8Gy = x=>40 + 206 + ((x - 30 - 150)/150)**2*40;
 let G8S = null;
 function g8St(){ const C = state.d18g || (state.d18g = { bg:"night", gr:"hill", bs:"wood", sn:"snow", gl:"clear", mu:"noapte", tx:"Diuța", it:[{ m:"timisoara", x:180, y:286, s:1, f:0 }, { m:"pine", x:104, y:276, s:.9, f:0 }, { m:"pine", x:258, y:272, s:.8, f:0 }] });
-  if (!C.it){ C.it = [{ m:"timisoara", x:180, y:286, s:1, f:0 }]; C.gr = C.gr || "hill"; C.gl = C.gl || "clear"; C.mu = C.mu || "noapte"; } return C; }
+  if (!C.it){ C.it = [{ m:"timisoara", x:180, y:286, s:1, f:0 }]; C.gr = C.gr || "hill"; C.gl = C.gl || "clear"; C.mu = C.mu || "noapte"; } if (!C._ck){ C.it.forEach(g8Clamp); C._ck = 1; } return C; }
 const g8Depth = y=>.55 + Math.max(0, Math.min(1, (y - 240)/90))*.55;
+const G8_YMAX = 304;
+function g8Clamp(it){ it.x = Math.max(G8_CX - 110, Math.min(G8_CX + 110, it.x)); it.y = Math.max(g8Gy(it.x) + 4, Math.min(G8_YMAX, it.y)); const sc = .92*g8Depth(it.y)*it.s, hw = 52*sc, top = it.y - 150*sc;
+  const half = y=>Math.sqrt(Math.max(0, G8_R*G8_R - (y - G8_CY)**2)) - 6;
+  const lim = Math.min(half(it.y), half(Math.max(top, G8_CY - G8_R + 10))) - hw; it.x = Math.max(G8_CX - Math.max(0, lim), Math.min(G8_CX + Math.max(0, lim), it.x));
+  if (top < G8_CY - G8_R + 14) it.s = Math.max(.55, it.s*.92); }
 function g8ItemBox(it){ const sc = .92*g8Depth(it.y)*it.s; return { sc, x0: it.x - 70*sc, x1: it.x + 70*sc, y0: it.y - 152*sc, y1: it.y + 8*sc }; }
 function g8DrawItems(x, items, sel){ [...items].sort((a,b)=>a.y - b.y).forEach(it=>{ const im = g8Img("m_" + it.m); if (!im.complete || !im.naturalWidth) return; const sc = .92*g8Depth(it.y)*it.s;
   if (it === sel){ x.save(); x.strokeStyle = "rgba(255,255,255,.9)"; x.setLineDash([3, 3]); x.lineWidth = 1.2; x.beginPath(); x.ellipse(it.x, it.y + 2, 46*sc + 6, 8*sc + 3, 0, 0, 7); x.stroke(); x.restore(); }
@@ -6424,6 +6432,8 @@ function g8Parts(type, n){ const P = [], heavy = type === "snow" ? 1 : type === 
 function g8Inner(S){ const C = g8St(), key = C.bg + C.gr + JSON.stringify(C.it) + (S.sel ? C.it.indexOf(S.sel) : -1); if (S.innerKey === key && S.inner) return S.inner; const bg = g8Img("bg_" + C.bg), gr = g8Img("gr_" + C.gr); if (!bg.complete || !gr.complete || !bg.naturalWidth || !gr.naturalWidth) return null;
   const d = S.d, c = S.inner || document.createElement("canvas"); if (!S.inner){ c.width = 360*S.k*d; c.height = 340*S.k*d; } const x = c.getContext("2d"); x.setTransform(S.k*d, 0, 0, S.k*d, 0, 0); x.imageSmoothingQuality = "high"; x.clearRect(0, 0, 360, 340);
   x.drawImage(bg, 30, 40, 300, 300); x.drawImage(gr, 30, 40, 300, 300); g8DrawItems(x, C.it, S.sel);
+  let g = x.createRadialGradient(G8_CX - 30, G8_CY - 40, 40, G8_CX, G8_CY, G8_R); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(.72, "rgba(10,6,30,0)"); g.addColorStop(1, "rgba(10,6,30,.38)"); x.fillStyle = g; x.fillRect(0, 0, 360, 340);
+  g = x.createLinearGradient(0, G8_CY + 60, 0, G8_CY + G8_R); g.addColorStop(0, "rgba(255,210,150,0)"); g.addColorStop(1, "rgba(255,210,150,.16)"); x.fillStyle = g; x.fillRect(0, G8_CY + 60, 360, 100);
   S.inner = c; S.innerKey = key; return c; }
 function g8Setup(cv, mode){ const W = Math.min(innerWidth - 16, 420), k = W/360, H = 488*k, d = Math.min(2, devicePixelRatio || 1);
   cv.width = W*d; cv.height = H*d; cv.style.width = W + "px"; cv.style.height = H + "px"; const x = cv.getContext("2d"); x.imageSmoothingQuality = "high";
@@ -6455,15 +6465,20 @@ function g8Draw(S, t){
   const inner = g8Inner(S); if (inner){ x.save(); x.setTransform(S.d, 0, 0, S.d, ox*S.k*S.d, oy*S.k*S.d); x.drawImage(inner, 0, 0, 360*S.k, 340*S.k); x.restore(); } else { x.fillStyle = "#1a2450"; x.fillRect(30, 40, 300, 300); }
   g8Anim(S, x, t);
   const type = S.sn;
-  for (const p of S.P){ const spr = g8Sprite(type, p.v), sz = p.s*(type === "snow" ? 2.2 : type === "big" ? 2.6 : 3.2);
-    if (type === "snow"){ x.globalAlpha = .85; x.drawImage(spr, p.x - sz, p.y - sz, sz*2, sz*2); }
-    else { const fl = type === "gold" || type === "silver" ? .45 + .55*Math.abs(Math.sin(p.r)) : 1; x.globalAlpha = fl; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.scale(type === "gold" ? Math.max(.15, Math.abs(Math.cos(p.r*1.3))) : 1, 1); x.drawImage(spr, -sz, -sz, sz*2, sz*2); x.restore(); } }
+  const K = S.d*S.k, tx0 = ox*K, ty0 = oy*K;
+  if (type === "snow"){ x.globalAlpha = .85; for (const p of S.P){ const sz = p.s*2.2; x.drawImage(g8Sprite(type, p.v), p.x - sz, p.y - sz, sz*2, sz*2); } }
+  else { for (const p of S.P){ const spr = g8Sprite(type, p.v), sz = p.s*(type === "big" ? 2.6 : 3.2), c = Math.cos(p.r), sn = Math.sin(p.r), fx = type === "gold" ? Math.max(.15, Math.abs(Math.cos(p.r*1.3))) : 1;
+      x.globalAlpha = type === "gold" || type === "silver" ? .45 + .55*Math.abs(sn) : 1; x.setTransform(K*c*fx, K*sn*fx, -K*sn, K*c, p.x*K + tx0, p.y*K + ty0); x.drawImage(spr, -sz, -sz, sz*2, sz*2); }
+    x.setTransform(K, 0, 0, K, 0, 0); x.translate(ox, oy); }
   x.globalAlpha = 1; if (C.gl && C.gl !== "clear"){ x.fillStyle = C.gl === "ice" ? "rgba(140,200,255,.13)" : "rgba(255,150,190,.13)"; x.fillRect(0, 0, 360, 340); } x.restore();
   const gl = g8Img("glass"); if (gl.complete && gl.naturalWidth) x.drawImage(gl, 0, 0, 360, 340);
+  const dl = g8Img("doily"); if (dl.complete && dl.naturalWidth) x.drawImage(dl, -10, G8_BASEY + 132, 380, 70);
   const bs = g8Img("base_" + C.bs); if (bs.complete && bs.naturalWidth) x.drawImage(bs, 0, G8_BASEY, 360, 170);
+  { const g = x.createRadialGradient(180, G8_BASEY + 22, 10, 180, G8_BASEY + 22, 120); g.addColorStop(0, "rgba(255,235,190,.35)"); g.addColorStop(1, "rgba(255,235,190,0)"); x.fillStyle = g; x.beginPath(); x.ellipse(180, G8_BASEY + 22, 120, 12, 0, 0, 7); x.fill(); }
   if (C.tx){ x.save(); x.font = `600 ${C.tx.length > 11 ? 11 : 13.5}px Fraunces, Georgia, serif`; x.textAlign = "center"; x.textBaseline = "middle";
     const ty = G8_BASEY + 95; x.fillStyle = "rgba(255,255,255,.55)"; x.fillText(C.tx, 180, ty + .7); x.fillStyle = C.bs === "porc" ? "#3a4a7a" : "#5a3a10"; x.fillText(C.tx, 180, ty); x.restore(); }
-  const key = g8Img("key"); if (key.complete && key.naturalWidth){ x.save(); x.translate(337, G8_BASEY + 92); x.rotate(S.keyA); x.scale(Math.max(.25, Math.abs(Math.cos(S.keyA))), 1); x.drawImage(key, -14, -14, 28, 28); x.restore(); }
+  const key = g8Img("key"); if (key.complete && key.naturalWidth){ x.save(); x.fillStyle = "#8a6a1a"; x.fillRect(311, G8_BASEY + 90, 13, 4); x.translate(328, G8_BASEY + 92); x.scale(Math.max(.22, Math.abs(Math.cos(S.keyA))), 1); x.drawImage(key, -15, -15, 30, 30); x.restore();
+    if (!S.music && S.mode === "play" && !g8St().note){ const a = .5 + .5*Math.sin(t*3); x.strokeStyle = `rgba(255,230,160,${a})`; x.lineWidth = 1.5; x.beginPath(); x.arc(328, G8_BASEY + 92, 17 + a*3, 0, 7); x.stroke(); } }
   x.restore();
 }
 function g8Anim(S, x, t){ const C = g8St(); x.save(); x.globalCompositeOperation = "lighter";
@@ -6471,7 +6486,7 @@ function g8Anim(S, x, t){ const C = g8St(); x.save(); x.globalCompositeOperation
     const R = (it.m === "eiffel" ? 50 : 26)*sc*2, cy = it.y - ly*sc, g = x.createRadialGradient(it.x, cy, 0, it.x, cy, R); g.addColorStop(0, `rgba(255,200,120,${.32 + .06*Math.sin(t*5 + it.x)})`); g.addColorStop(1, "rgba(255,200,120,0)"); x.fillStyle = g; x.fillRect(it.x - R, cy - R, 2*R, 2*R); });
   x.restore(); }
 function gy0(xb){ return 206 + ((xb - 150)/150)**2*40; }
-function g8Loop(S){ const f = now=>{ if (G8S !== S || !G8.classList.contains("show")) return; const dt = Math.min(.04, (now - S.last)/1000), t = (now - S.t0)/1000; S.last = now; if (S.shake > 0) S.shake = Math.max(0, S.shake - dt*1.6); S.keyA += S.music ? dt*2.2 : 0; g8Step(S, dt, t); g8Draw(S, t); requestAnimationFrame(f); }; requestAnimationFrame(f); }
+function g8Loop(S){ let odd = 0; const f = now=>{ if (G8S !== S || !G8.classList.contains("show")) return; if (S.E < .04 && !S.music && !(S.shake > 0) && (odd ^= 1)){ requestAnimationFrame(f); return; } const dt = Math.min(.05, (now - S.last)/1000), t = (now - S.t0)/1000; S.last = now; if (S.shake > 0) S.shake = Math.max(0, S.shake - dt*1.6); S.keyA += S.music ? dt*2.2 : 0; g8Step(S, dt, t); g8Draw(S, t); requestAnimationFrame(f); }; requestAnimationFrame(f); }
 function g8Shake(power, dx, dy){ const S = G8S; if (!S) return; S.E = Math.min(9, S.E + power); S.ix = (S.ix || 0) + (dx || (Math.random() - .5))*40; S.iy = (S.iy || 0) + (dy || -1)*40; }
 /* ---------- motion ---------- */
 let g8Acc = null, g8MotionOn = false;
@@ -6486,15 +6501,17 @@ const G8_TANNE = [["D4",4],["G4",3],["G4",1],["G4",6],["A4",2],["B4",3],["B4",1]
 const G8_JING = [["E4",2],["E4",2],["E4",4],["E4",2],["E4",2],["E4",4],["E4",2],["G4",2],["C4",3],["D4",1],["E4",8],["F4",2],["F4",2],["F4",3],["F4",1],["F4",2],["E4",2],["E4",2],["E4",1],["E4",1],["E4",2],["D4",2],["D4",2],["E4",2],["D4",4],["G4",4],["E4",2],["E4",2],["E4",4],["E4",2],["E4",2],["E4",4],["E4",2],["G4",2],["C4",3],["D4",1],["E4",8],["F4",2],["F4",2],["F4",3],["F4",1],["F4",2],["E4",2],["E4",2],["E4",1],["E4",1],["G4",2],["G4",2],["F4",2],["D4",2],["C4",8]];
 const G8_SONGS = { noapte:[G8_MEL, .3], brad:[G8_TANNE, .15], jingle:[G8_JING, .2] };
 const g8F = n=>{ const sh = n[1] === "#" ? 1 : 0, m = { C:0, D:2, E:4, F:5, G:7, A:9, B:11 }[n[0]] + sh + (+n[1 + sh] + 1)*12; return 440*Math.pow(2, (m - 69)/12); };
-function g8Tine(ac, f, t, v){ [[1, 1], [3.97, .18], [7.1, .05]].forEach(([m, a])=>{ const o = ac.createOscillator(), g = ac.createGain(); o.type = "sine"; o.frequency.value = f*m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v*a, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + (m === 1 ? 2.2 : .5)); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 2.4); }); }
-function g8Play(){ const S = G8S; if (!S || S.music) return; try { g8AC = g8AC || new (window.AudioContext || window.webkitAudioContext)(); g8AC.resume(); } catch(_){ return; }
+function g8Tine(ac, f, t, v){ [[1, 1], [3.97, .18], [7.1, .05]].forEach(([m, a])=>{ const o = ac.createOscillator(), g = ac.createGain(); o.type = "sine"; o.frequency.value = f*m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v*a, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + (m === 1 ? 2.2 : .5)); o.connect(g).connect(g8Bus || ac.destination); o.start(t); o.stop(t + 2.4); }); }
+let g8Bus = null;
+function g8Stop(){ if (g8Bus){ try { g8Bus.gain.setTargetAtTime(0, g8AC.currentTime, .05); const b = g8Bus; setTimeout(()=>{ try { b.disconnect(); } catch(_){} }, 300); } catch(_){} g8Bus = null; } if (G8S){ G8S.music = 0; clearTimeout(G8S.mt); } }
+function g8Play(){ const S = G8S; if (!S || S.music) return; try { g8AC = g8AC || new (window.AudioContext || window.webkitAudioContext)(); g8AC.resume(); } catch(_){ return; } g8Bus = g8AC.createGain(); g8Bus.gain.value = 1; g8Bus.connect(g8AC.destination);
   const ac = g8AC, [MEL, e8] = G8_SONGS[g8St().mu] || G8_SONGS.noapte; let t = ac.currentTime + .1, beat = 0;
   MEL.forEach(([n, d], i)=>{ g8Tine(ac, g8F(n), t, .22); if (beat % 6 === 0) g8Tine(ac, 130.81*(beat % 12 ? 1.498 : 1), t, .06); t += d*e8*(i > MEL.length - 3 ? 1.25 : 1); beat += d; });
   S.music = 1; const total = (t - ac.currentTime)*1000; clearTimeout(S.mt); S.mt = setTimeout(()=>{ if (G8S === S){ S.music = 0; if (!g8St().note){ g8St().note = 1; save(); setTimeout(()=>document.getElementById("g8Note").classList.add("show"), 600); } } }, total); }
 /* ---------- panel ---------- */
 function g8Thumb(draw){ const c = document.createElement("canvas"), d = Math.min(2, devicePixelRatio || 1); c.width = c.height = 64*d; c.style.width = c.style.height = "64px"; const x = c.getContext("2d"); x.scale(d, d); draw(x); return c; }
 function g8Circle(x, bg, gr){ x.save(); x.beginPath(); x.arc(32, 32, 30, 0, 7); x.clip(); const b = g8Img("bg_" + bg), g = g8Img("gr_" + gr); if (b.complete) x.drawImage(b, 2, 2, 60, 60); if (g.complete) x.drawImage(g, 2, 2, 60, 60); x.restore(); x.strokeStyle = "rgba(255,255,255,.7)"; x.lineWidth = 1.2; x.beginPath(); x.arc(32, 32, 30, 0, 7); x.stroke(); }
-function g8AddItem(m){ const C = g8St(); if (C.it.length >= 10){ toast("Încap maximum 10 lucruri în glob."); return; } const it = { m, x: 120 + Math.random()*120, y: 262 + Math.random()*36, s: 1, f: 0 }; C.it.push(it); if (G8S) G8S.sel = it; save(); g8SelBar(); g8Shake(1.2); }
+function g8AddItem(m){ const C = g8St(); if (C.it.length >= 10){ toast("Încap maximum 10 lucruri în glob."); return; } const it = { m, x: 130 + Math.random()*100, y: 268 + Math.random()*30, s: 1, f: 0 }; g8Clamp(it); C.it.push(it); if (G8S) G8S.sel = it; save(); g8SelBar(); g8Shake(1.2); }
 function g8SelBar(){ const b = document.getElementById("g8Sel"), S = G8S; b.classList.toggle("show", !!(S && S.sel && S.mode !== "play")); if (S && S.sel){ const f = G8_MK.find(q=>q[0] === S.sel.m) || G8_DEC.find(q=>q[0] === S.sel.m); document.getElementById("g8SelN").textContent = f ? f[1] : ""; } }
 function g8Tab(tab){ const P = document.getElementById("g8Pan"), C = g8St(); G8.querySelectorAll(".g8-tab").forEach(b=>b.classList.toggle("on", b.dataset.t === tab)); P.querySelectorAll("canvas").forEach(c=>{ c.width = c.height = 0; }); P.innerHTML = ""; G8S && (G8S.tab = tab);
   const opt = (label, on, fn, el, sub)=>{ const b = document.createElement("button"); b.className = "g8-op" + (on ? " on" : ""); if (el) b.appendChild(el); const s = document.createElement("span"); s.innerHTML = label + (sub ? `<small>${sub}</small>` : ""); b.appendChild(s); b.onclick = e=>{ e.stopPropagation(); fn(); g8Tab(tab); }; P.appendChild(b); };
@@ -6506,7 +6523,7 @@ function g8Tab(tab){ const P = document.getElementById("g8Pan"), C = g8St(); G8.
   if (tab === "gr") ready(G8_GR.map(s=>"gr_" + s[0]).concat("bg_" + C.bg)).then(()=>{ if (G8S && G8S.tab === "gr"){ P.innerHTML = ""; G8_GR.forEach(([k,n])=>opt(n, C.gr === k, ()=>{ C.gr = k; save(); }, g8Thumb(x=>g8Circle(x, C.bg, k)))); } });
   if (tab === "bs") G8_BS.forEach(([k,n])=>opt(n, C.bs === k, ()=>{ C.bs = k; save(); }, img("base_" + k)));
   if (tab === "gl") G8_GL.forEach(([k,n])=>opt(n, C.gl === k, ()=>{ C.gl = k; save(); }, g8Thumb(x=>{ x.fillStyle = k === "ice" ? "#cfe8ff" : k === "rose" ? "#ffd6e4" : "#eef2f8"; x.beginPath(); x.arc(32, 32, 28, 0, 7); x.fill(); x.fillStyle = "rgba(255,255,255,.9)"; x.beginPath(); x.ellipse(22, 20, 8, 4, -.6, 0, 7); x.fill(); x.strokeStyle = "rgba(255,255,255,.9)"; x.lineWidth = 1.4; x.beginPath(); x.arc(32, 32, 28, 0, 7); x.stroke(); })));
-  if (tab === "mu") G8_MU.forEach(([k,n])=>opt("♪ " + n, C.mu === k, ()=>{ C.mu = k; save(); if (G8S){ G8S.music = 0; } g8Play(); }));
+  if (tab === "mu") G8_MU.forEach(([k,n])=>opt("♪ " + n, C.mu === k, ()=>{ C.mu = k; save(); g8Stop(); g8Play(); }));
   if (tab === "sn") G8_SN.forEach(([k,n])=>opt(n, C.sn === k, ()=>{ C.sn = k; save(); if (G8S){ G8S.sn = k; G8S.P = g8Parts(k, k === "snow" ? 520 : 380); g8Shake(4); } }, g8Thumb(x=>{ const g = x.createRadialGradient(32, 28, 4, 32, 32, 30); g.addColorStop(0, "#3a4a8a"); g.addColorStop(1, "#141a40"); x.fillStyle = g; x.beginPath(); x.arc(32, 32, 30, 0, 7); x.fill(); for (let i=0;i<22;i++){ const a = i*2.4, r = 6 + (i*7) % 22, sz = k === "snow" ? 3 : 4.5; x.save(); x.translate(32 + Math.cos(a)*r, 32 + Math.sin(a)*r); x.rotate(a); x.drawImage(g8Sprite(k, i % 2), -sz, -sz, sz*2, sz*2); x.restore(); } })));
   if (tab === "tx"){ G8_TXT.forEach(tx=>{ if (tx) opt(tx, C.tx === tx, ()=>{ C.tx = tx; save(); }); });
     const w = document.createElement("div"); w.className = "g8-in"; w.innerHTML = `<input id="g8Inp" maxlength="16" placeholder="Sau scrie tu ce vrei…" value="${G8_TXT.includes(C.tx) ? "" : (C.tx || "").replace(/"/g, "")}"><button id="g8Clr">Fără gravură</button>`; P.appendChild(w);
@@ -6515,19 +6532,20 @@ function g8Tab(tab){ const P = document.getElementById("g8Pan"), C = g8St(); G8.
 G8.querySelectorAll(".g8-tab").forEach(b=>b.onclick = e=>{ e.stopPropagation(); g8Tab(b.dataset.t); });
 /* ---------- screens ---------- */
 function g8Scr(id){ G8.querySelectorAll(".g8-scr").forEach(s=>s.classList.toggle("on", s.id === id)); }
-function g8Open(mode){ g8Scr(mode === "play" ? "g8Play" : "g8Build"); const cv = document.getElementById(mode === "play" ? "g8PCv" : "g8BCv"); const S = G8S = g8Setup(cv, mode); S.ix = 0; S.iy = 0;
+function g8Open(mode){ g8Stop(); g8Scr(mode === "play" ? "g8Play" : "g8Build"); const cv = document.getElementById(mode === "play" ? "g8PCv" : "g8BCv"); const S = G8S = g8Setup(cv, mode); S.ix = 0; S.iy = 0;
   ["bg_" + g8St().bg, "gr_" + g8St().gr, "base_" + g8St().bs, ...g8St().it.map(i=>"m_" + i.m)].forEach(n=>{ const i = g8Img(n); if (!i.complete) i.addEventListener("load", ()=>{ S.innerKey = null; }, { once:true }); });
   if (mode !== "play"){ g8Tab(S.tab || "mk"); g8SelBar(); } else { const st = g8St(); document.getElementById("g8NoteBtn").style.display = st.note ? "" : "none"; document.getElementById("g8Mot").style.display = (typeof DeviceMotionEvent !== "undefined" && DeviceMotionEvent.requestPermission && !g8MotionOn) ? "" : "none"; }
-  g8Loop(S); setTimeout(()=>g8Shake(mode === "play" ? 5 : 2.5), 300); }
+  g8Loop(S); setTimeout(()=>g8Shake(mode === "play" ? 5 : 2.5), 300);
+  requestAnimationFrame(()=>{ const sc = cv.closest(".g8-scr"), r = cv.getBoundingClientRect(), rs = sc.getBoundingClientRect(), bw = rs.width, scale = bw/420; sc.style.backgroundSize = bw + "px auto"; sc.style.backgroundPositionY = (r.top - rs.top + sc.scrollTop + (G8_BASEY + 70)*S.k - 600*scale) + "px"; }); }
 (function(){ let drag = null;
   ["g8BCv","g8PCv"].forEach(id=>{ const cv = document.getElementById(id);
     cv.addEventListener("pointerdown", e=>{ if (!G8S) return; const r = cv.getBoundingClientRect(), lx = (e.clientX - r.left)/G8S.k, ly = (e.clientY - r.top)/G8S.k;
-      if (Math.hypot(lx - 337, ly - (G8_BASEY + 92)) < 26){ g8Play(); return; }
+      if (Math.hypot(lx - 326, ly - (G8_BASEY + 92)) < 26){ g8Play(); return; }
       if (G8S.mode !== "play"){ const C = g8St(); const hit = [...C.it].sort((a,b)=>b.y - a.y).find(it=>{ const B = g8ItemBox(it); return lx > B.x0 && lx < B.x1 && ly > B.y0 && ly < B.y1; });
         if (hit){ G8S.sel = hit; g8SelBar(); drag = { item:hit, dx:lx - hit.x, dy:ly - hit.y }; try { cv.setPointerCapture(e.pointerId); } catch(_){} return; } else if (Math.hypot(lx - G8_CX, ly - G8_CY) < G8_R && G8S.sel){ G8S.sel = null; g8SelBar(); } }
       drag = { x:e.clientX, y:e.clientY, t:performance.now() }; try { cv.setPointerCapture(e.pointerId); } catch(_){} });
     cv.addEventListener("pointermove", e=>{ if (!drag || !G8S) return;
-      if (drag.item){ const r = cv.getBoundingClientRect(), lx = (e.clientX - r.left)/G8S.k - drag.dx, ly = (e.clientY - r.top)/G8S.k - drag.dy, it = drag.item; it.x = Math.max(G8_CX - G8_R + 20, Math.min(G8_CX + G8_R - 20, lx)); it.y = Math.max(g8Gy(it.x) + 4, Math.min(334, ly)); const dx_ = it.x - G8_CX, dy_ = it.y - G8_CY, D = Math.hypot(dx_, dy_); if (D > G8_R - 14){ it.x = G8_CX + dx_/D*(G8_R - 14); it.y = G8_CY + dy_/D*(G8_R - 14); } return; }
+      if (drag.item){ const r = cv.getBoundingClientRect(), it = drag.item; it.x = (e.clientX - r.left)/G8S.k - drag.dx; it.y = (e.clientY - r.top)/G8S.k - drag.dy; g8Clamp(it); return; }
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y, dtm = Math.max(8, performance.now() - drag.t); const sp = Math.hypot(dx, dy)/dtm; if (sp > .3){ g8Shake(Math.min(1.2, sp*.35), dx/Math.hypot(dx, dy + .01), dy/Math.hypot(dx + .01, dy)); G8S.shake = Math.min(1, (G8S.shake || 0) + sp*.08); } drag = { x:e.clientX, y:e.clientY, t:performance.now() }; });
     const up = ()=>{ if (drag && drag.item){ const it = drag.item; it.x = Math.round(it.x); it.y = Math.round(it.y); save(); } drag = null; }; cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up); }); })();
 document.getElementById("g8Start").onclick = e=>{ e.stopPropagation(); g8EnableMotion(); g8Open("build"); };
@@ -6541,11 +6559,11 @@ document.getElementById("g8NoteBtn").onclick = e=>{ e.stopPropagation(); documen
 document.getElementById("g8NoteX").onclick = e=>{ e.stopPropagation(); document.getElementById("g8Note").classList.remove("show"); document.getElementById("g8NoteBtn").style.display = ""; };
 document.getElementById("g8X").onclick = e=>{ e.stopPropagation(); closeGlob(); };
 function openGlob(){ if (B8_ME === "b"){ g8OpenBobi(); return; } G8.classList.add("show"); const st = g8St(); if (st.made){ g8Open("play"); g8CheckGrade(); } else g8Scr("g8Intro"); }
-function closeGlob(){ G8.classList.remove("show", "judge"); document.getElementById("g8Rate").classList.remove("show"); G8S = null; if (g8AC) try { g8AC.suspend(); } catch(_){} }
+function closeGlob(){ g8Stop(); G8.classList.remove("show", "judge"); document.getElementById("g8Rate").classList.remove("show"); G8S = null; if (g8AC) try { g8AC.suspend(); } catch(_){} }
 addEventListener("keydown", e=>{ if (e.key === "Escape" && G8.classList.contains("show")) closeGlob(); });
 
 document.getElementById("g8SelM").onclick = e=>{ e.stopPropagation(); const it = G8S && G8S.sel; if (it){ it.s = Math.max(.55, +(it.s - .12).toFixed(2)); save(); } };
-document.getElementById("g8SelP").onclick = e=>{ e.stopPropagation(); const it = G8S && G8S.sel; if (it){ it.s = Math.min(1.7, +(it.s + .12).toFixed(2)); save(); } };
+document.getElementById("g8SelP").onclick = e=>{ e.stopPropagation(); const it = G8S && G8S.sel; if (it){ it.s = Math.min(1.5, +(it.s + .12).toFixed(2)); g8Clamp(it); save(); } };
 document.getElementById("g8SelF").onclick = e=>{ e.stopPropagation(); const it = G8S && G8S.sel; if (it){ it.f = it.f ? 0 : 1; save(); } };
 document.getElementById("g8SelX").onclick = e=>{ e.stopPropagation(); const C = g8St(), it = G8S && G8S.sel; if (it){ C.it.splice(C.it.indexOf(it), 1); G8S.sel = null; save(); g8SelBar(); } };
 const G8_DB = B8_DB;
