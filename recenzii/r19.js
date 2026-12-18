@@ -1,6 +1,6 @@
 /* ziua 19: Recenziile Diuței (pagină de tip hartă cu recenzii) */
 (function(){
-const R9_READY = new URLSearchParams(location.search).has("preview");
+const R9_READY = true;
 const DB = (typeof B8_DB !== "undefined" ? B8_DB : "");
 const ME = (typeof B8_ME !== "undefined" ? B8_ME : "d");
 const ZILE = Math.floor((new Date(2026,11,19) - new Date(2023,2,13)) / 864e5); /* zile de la prima întâlnire */
@@ -30,10 +30,10 @@ const RV = [
   { n:"Veev-ul cu piersică", av:"💨", c:"#ffd9bf", m:"prima variantă · 1 recenzie", s:3, t:"din când în când",
     x:"îmi schimbă capătul cum o apucă, încearcă tot felul de arome și până la urmă tot la piersică se întoarce. uneori mă uită zile întregi, apoi iar mă caută. 3 stele, e complicat între noi.\nbobi zice că ar fi mai bine să renunțe la mine de tot. și sincer… are dreptate" },
   { n:"Cartofii prăjiți din Palma", av:"🍟", c:"#ffe7a3", m:"Mallorca · 1 recenzie", s:1, t:"acum un an",
-    x:"eram liniștiți lângă burger în camera din palma. și vine bobi cu perna. am zburat toți pe jos 💀 ea s-a supărat pe el, noi am rămas pe covor.\no stea. pentru el. ei îi mulțumim că i-a părut rău de noi" },
+    x:"burgerul era deja mâncat, mai rămăseserăm doar noi pe masă în camera din palma. și vine bobi cu perna. am zburat toți pe jos 💀 ea s-a supărat pe el, noi am rămas pe covor.\no stea. pentru el. ei îi mulțumim că i-a părut rău de noi" },
 ];
 const BOBI = { n:"Bobi", av:"B", c:"linear-gradient(135deg,#c8323c,#e76f51)", m:`Local Guide · Nivelul 10 · ${fmt(ZILE)} de vizite`, s:5, t:"acum 1 minut", ph:["recenzii/p/b1.webp","recenzii/p/b2.webp","muzeu/sevilla-1-noi.jpg"],
-  x:`vin aici de ${fmt(ZILE)} de zile și n-am găsit nimic mai bun. nici în timișoara, nici prin celelalte orașe prin care am fost cu ea de mână.\n\n[Aici vine recenzia lui Bobi: ce iubește la ea, ce s-a schimbat la el de când e ea, anul acesta și fraza de final.]\n\nCinci stele, pentru că atât se poate da. Te iubesc, Diuța.` };
+  x:`vin aici de ${fmt(ZILE)} de zile și n-am găsit nimic mai bun. nici în timișoara, nici prin celelalte orașe prin care am fost cu ea de mână.\n\n5 stele, că mai multe nu se poate. te iubesc, diuța ❤️` };
 const QA = [
   { q:"Acceptă rezervări pe viață?", a:"da. am făcut una pe 13 martie 2023, la bordură. n-o anulez 😌" },
   { q:"Se poate veni fără programare?", a:"da, dar dacă vii cu o matcha sau o cafea cu mult lapte intri mai repede 😄" },
@@ -41,9 +41,9 @@ const QA = [
   { q:"Merită drumul de la București?", a:"fiecare kilometru. și în curând nici nu mai e nevoie de drum" },
 ];
 const POP = [ /* ora, înălțime, comentariu */
-  [8,14,"Încă doarme. Nu deranjați."],[10,30,"Prima cafea cu mult lapte."],[12,48,"Ora prânzului, ceva vegetarian."],
-  [14,40,"Randează proiecte, cocoșată."],[16,62,"Pofta de matcha."],[18,74,"Face prăjituri. Cel mai bun moment să treci."],
-  [20,88,"Seara cu Bobi și cu Harry Potter."],[22,100,"Cel mai aglomerat: Bobi la telefon."],[24,70,"🐛❤️ și noapte bună."]];
+  [8,12,"Încă doarme. Nu deranjați."],[10,22,"Încă stă în pat 🛏️"],[12,45,"Ora micului dejun: ochiuri făcute de Bobi 🍳"],
+  [14,55,"Se apucă de lucru. Cocoșată la laptop."],[16,66,"Stă și mai cocoșată."],[18,76,"Lucrează cu și mai mult spor (și mai cocoșată)."],
+  [20,84,"Ultimele randări. Umerii cer o pauză."],[22,100,"Cel mai aglomerat: Bobi la telefon 📞"],[24,60,"🐛❤️ și noapte bună."]];
 
 /* ---------- harta ---------- */
 function mapSvg(){
@@ -146,7 +146,7 @@ function build(){
 }
 
 /* ---------- interacțiuni ---------- */
-let ioEnd = null, bellShown = false, starPick = 0;
+let bellT = 0, bellShown = false, starPick = 0;
 function wire(){
   const $ = s => root.querySelector(s), sc = $("#r9Sc");
   $(".r9-x").onclick = close;
@@ -178,7 +178,7 @@ function wire(){
   root.querySelectorAll(".r9-chip").forEach(ch=>ch.onclick = ()=>{ root.querySelectorAll(".r9-chip").forEach(x=>x.classList.toggle("on", x === ch)); filter(ch.dataset.f); });
   /* mai multe recenzii */
   const rest = [...root.querySelectorAll("#r9List .r9-rv")].slice(6); rest.forEach(r=>r.classList.add("hide"));
-  $("#r9MoreRv").onclick = ()=>{ rest.forEach((r,i)=>{ r.classList.remove("hide"); r.style.animationDelay = (i*.08)+"s"; }); $("#r9MoreRv").style.display = "none"; armBell(); };
+  $("#r9MoreRv").onclick = ()=>{ rest.forEach((r,i)=>{ r.classList.remove("hide"); r.style.animationDelay = (i*.08)+"s"; }); $("#r9MoreRv").style.display = "none"; };
   /* întrebare */
   $("#r9QGo").onclick = async ()=>{ const v = $("#r9Q").value.trim(); if (!v) { toast("Scrie întâi întrebarea 🙂"); return; }
     const ok = await send(`recenzii/q/${Date.now()}.json`, { q:v, ts:Date.now() }); $("#r9QOk").textContent = ok ? "Trimisă! Bobi îți răspunde personal." : "Nu s-a putut trimite. Mai încearcă o dată."; if (ok) $("#r9Q").value = ""; };
@@ -192,8 +192,7 @@ function wire(){
     if (ok){ S().mine = { s:starPick, x }; save(); $("#r9Ok").textContent = "Publicată! Bobi o poate citi acum ♥"; confetti(e.clientX, e.clientY, 90); }
     else $("#r9Ok").textContent = "Nu s-a putut trimite. Verifică internetul și mai încearcă."; };
   /* clopoțelul cu recenzia nouă */
-  ioEnd = new IntersectionObserver(es=>{ if (es[0].isIntersecting && $("#r9MoreRv").style.display === "none") showBell(); }, { root:sc });
-  ioEnd.observe($("#r9End"));
+  clearTimeout(bellT); bellT = setTimeout(showBell, +(new URLSearchParams(location.search).get("r9t")||60000));
   if (S().seen) addBobi(false);
   $("#r9Bell").onclick = ()=>{ $("#r9Bell").classList.remove("on"); addBobi(true); };
 }
@@ -215,8 +214,7 @@ function filter(f){
     rv.style.display = ok ? "" : "none"; if (ok && f !== "all") rv.classList.remove("hide"); });
   if (f !== "all") root.querySelector("#r9MoreRv").style.display = "none";
 }
-function armBell(){ setTimeout(()=>{ const e = root.querySelector("#r9End").getBoundingClientRect(); if (e.top < innerHeight) showBell(); }, 1800); }
-function showBell(){ if (bellShown || S().seen) return; bellShown = true; setTimeout(()=>{ root.querySelector("#r9Bell").classList.add("on"); if (navigator.vibrate) navigator.vibrate([20,60,20]); }, 900); }
+function showBell(){ if (bellShown || S().seen || !root.classList.contains("show")) return; bellShown = true; root.querySelector("#r9Bell").classList.add("on"); if (navigator.vibrate) navigator.vibrate([20,60,20]); }
 function addBobi(scroll){
   if (!root.querySelector('#r9List [data-i="b"]')){ const w = document.createElement("div"); w.innerHTML = card(BOBI, "b"); root.querySelector("#r9List").prepend(w.firstElementChild); listWire(); }
   root.querySelector(".r9-chip").textContent = "Cele mai noi";
@@ -243,7 +241,7 @@ async function bobiView(){
 }
 
 function open(){ build(); root.classList.add("show"); if (ME === "b") bobiView(); }
-function close(){ root.classList.remove("show"); if (ioEnd) ioEnd.disconnect(); bellShown = false; root.innerHTML = ""; }
+function close(){ root.classList.remove("show"); clearTimeout(bellT); bellShown = false; root.innerHTML = ""; }
 addEventListener("keydown", e=>{ if (e.key === "Escape" && root.classList.contains("show")) close(); });
 window.R9_READY = R9_READY; window.openDay19 = open;
 })();
