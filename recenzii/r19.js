@@ -33,7 +33,7 @@ const RV = [
     x:"burgerul era deja mâncat, mai rămăseserăm doar noi pe masă în camera din palma. și vine bobi cu perna. am zburat toți pe jos 💀 ea s-a supărat pe el, noi am rămas pe covor.\no stea. pentru el. ei îi mulțumim că i-a părut rău de noi" },
 ];
 const BOBI = { n:"Bobi", av:"B", c:"linear-gradient(135deg,#c8323c,#e76f51)", m:`Local Guide · Nivelul 10 · ${fmt(ZILE)} de vizite`, s:5, t:"acum 1 minut", ph:["recenzii/p/b1.webp","recenzii/p/b2.webp","muzeu/sevilla-1-noi.jpg"],
-  x:`vin aici de ${fmt(ZILE)} de zile și n-am găsit nimic mai bun. nici în timișoara, nici prin celelalte orașe prin care am fost cu ea de mână.\n\n5 stele, că mai multe nu se poate. te iubesc, diuța ❤️` };
+  x:`vin aici de ${fmt(ZILE)} de zile. ok, nu chiar în fiecare zi, dar de fiecare dată când vin mă simt ca acasă. mă bag în pătuț, mă culcușesc cu diuța, stăm și ne drăgălim și e cel mai frumos.\n\ndimineața îi fac eu de mâncare (de obicei ochiuri 🍳), sau face ea dacă am meetinguri.\n\naici e locul unde mă simt bine și unde mă descarc după o zi lungă și grea. am fost prin multe locuri și toate au fost frumoase, dar nicăieri nu mă simt cum mă simt cu diuța în brațe, în pătuț.\n\n5 stele, că mai multe nu se poate. te iubesc, bebeule ❤️` };
 const QA = [
   { q:"Acceptă rezervări pe viață?", a:"da. am făcut una pe 13 martie 2023, la bordură. n-o anulez 😌" },
   { q:"Se poate veni fără programare?", a:"da, dar dacă vii cu o matcha sau o cafea cu mult lapte intri mai repede 😄" },
