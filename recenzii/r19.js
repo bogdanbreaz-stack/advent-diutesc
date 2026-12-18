@@ -9,36 +9,36 @@ const fmt = n => n.toLocaleString("ro-RO");
 /* ---------- conținut (texte provizorii, se înlocuiesc cu ale lui Bobi) ---------- */
 const HERO = ["hero","g1","g2","g3","g4","g5","g6"].map(n=>`recenzii/p/${n}.webp`);
 const RV = [
-  { n:"Morsa de pluș maro", av:"🦭", c:"#d9c2a3", m:"Recenzent din 2023 · primul cadou", s:5, t:"acum 3 ani",
-    x:"Am fost primul cadou de la Bobi, de ziua ei, împreună cu o brățară subțire de argint și o floare făcută dintr-o sticlă verde de Tușnad.\nBrățara a primit locul de onoare. Eu am primit patul și toate îmbrățișările. Nu m-a dat niciodată mai departe, nu m-a uitat în niciun sertar.\nRecomand cu toată blana." },
-  { n:"Cheesecake-ul cu zmeură", av:"🍰", c:"#f6c9d3", m:"Local Guide · 1 recenzie", s:5, t:"de ziua lui Bobi",
-    x:"Am fost făcut de mâna ei, cu glazură roz de zmeură, pentru ziua lui Bobi.\nEl a crezut că sunt CUMPĂRAT.\nAm stat o seară întreagă la frigider ca să arăt așa, și el m-a comparat cu o vitrină. Cinci stele pentru ea. Pentru simțul lui de detectiv, mai discutăm." },
-  { n:"Shumi", av:"🐢", c:"#b9dcb0", m:"Țestoasă · 1 recenzie · a scris-o în 3 luni", s:5, t:"acum foarte mult timp",
-    x:"Sunt cu ea de dinainte de el. Mă hrănește, îmi vorbește, mă scoate la soare.\nDe ceva vreme vine des un băiat. Nu mă salută. Nici eu pe el.\nDar o face să râdă, așa că îl tolerez. Încet. Ca tot ce fac." },
-  { n:"Pisica de la bunici", av:"🐈", c:"#f2d7a8", m:"Locuiește la sat · 2 recenzii", s:5, t:"anul acesta",
-    x:"Locuiesc la bunicii ei. M-au găsit și m-au luat la ei, iar ea m-a iubit din prima zi.\nCând vine, primesc mai multe mângâieri decât tot restul anului.\nȘtiu un secret: își dorește de mult o pisică a ei. Sper că cineva important citește asta." },
-  { n:"Diuța-mobilul", av:"🚗", c:"#cfe3f5", m:"Chevrolet Spark · parcat de mult", s:2, t:"de când și-a luat carnetul",
-    x:"Sunt mașina ei de când și-a luat carnetul. De atunci stau parcat.\nAm roți, am benzină, am toate dotările. Îmi lipsește un singur lucru: șoferița.\nÎntre timp, un băiat pe nume Bobi se tot uită la mine și spune că mă cumpără el. Tatăl ei zice că nu. Ea zice că nu.\nDouă stele. Nu pentru ea, pentru că nu mă plimbă. Diuța, te rog, o tură. Promit că sunt cuminte." },
-  { n:"Papucii Adidas gri", av:"👟", c:"#d7d7dc", m:"Piele întoarsă · veterani de vacanță", s:5, t:"în fiecare vacanță",
-    x:"Am fost cu ea în vacanțe și, ca orice pereche de papuci din istoria ei, i-am făcut bășici și bătături.\nNu e ceva personal. E tradiție.\nEa ne poartă oricum, cu mândrie, și nu ne lasă acasă. Cinci stele pentru curaj." },
-  { n:"Mănușa de schi", av:"🧤", c:"#cfd8f7", m:"Echipament de iarnă · 1 recenzie", s:5, t:"sezonul trecut",
-    x:"Patru degete intră perfect. Degetul mic ajunge doar pe la jumătate, așa că restul stă gol și toată lumea crede că are un deget mic uriaș.\nAdevărul e că are cel mai mic și mai drăguț deget din toată stațiunea.\nBobi râde de fiecare dată. Eu îl țin la cald oricum." },
-  { n:"Salata de castraveți", av:"🥒", c:"#cbe9c0", m:"cu tahini, Philadelphia, ceapă și avocado", s:5, t:"de câteva ori pe lună",
-    x:"Vreau să se știe adevărul: rețeta e a EI. Ea m-a inventat și ea l-a învățat pe Bobi să mă facă.\nDe atunci el spune tuturor că sunt rețeta LUI.\nMama mea e Diuța. Bobi e doar tatăl vitreg care mă face des." },
-  { n:"Laptopul de facultate", av:"💻", c:"#dde1e6", m:"Randează din 2022 · ventilatoare obosite", s:5, t:"în sesiunea de predări",
-    x:"Am fost cumpărat ca să-i randez proiectele de design interior. Am randat camere, mobilă, lumini, case întregi.\nEa a stat lângă mine nopți la rând, cocoșată, cu umerii încordați. Eu mă încingeam, ea se încorda.\nBobi îi recomandă pauze și un masaj la umeri. Eu îi recomand să mă mai închidă din când în când.\nRezultatul: o absolventă de design interior. A meritat fiecare ventilator." },
-  { n:"Veev-ul cu piersică", av:"💨", c:"#ffd9bf", m:"Prima versiune · capete schimbate des", s:3, t:"din când în când",
-    x:"Mă schimbă după chef: capăt nou, aromă nouă, iar la final tot la piersică ajunge.\nUneori mă uită zile întregi, apoi se întoarce. E o relație complicată, de aici cele trei stele.\nBobi zice că ar trebui să mă lase de tot. Sincer… are dreptate. Ar fi cea mai frumoasă recenzie pe care aș putea s-o scriu." },
-  { n:"Cartofii prăjiți din Palma", av:"🍟", c:"#ffe7a3", m:"Victime · Mallorca, 2025", s:1, t:"toamna trecută",
-    x:"Stăteam liniștiți lângă burger, în camera din Palma. Apoi a venit perna lui Bobi.\nAm zburat. Ea s-a enervat pe el, noi am rămas pe jos.\nO stea, dar nu pentru ea. Ea a fost singura care ne-a plâns de milă." },
+  { n:"Morsa de pluș maro", av:"🦭", c:"#d9c2a3", m:"1 recenzie", s:5, t:"acum 3 ani",
+    x:"eu am fost primul cadou de la el, de ziua ei. a mai venit și cu o brățară de argint și cu o floare făcută dintr-o sticlă de tușnad (da, din sticlă de tușnad 😅). brățara a ajuns la mână, eu am ajuns în patul ei. sincer cred că eu am ieșit mai bine" },
+  { n:"Cheesecake-ul cu zmeură", av:"🍰", c:"#f6c9d3", m:"Local Guide · 2 recenzii", s:5, t:"de ziua lui Bobi",
+    x:"m-a făcut ea, de la zero, cu glazură roz de zmeură, de ziua lui bobi. și el ce zice? „de unde l-ai luat?” 😐\nde unde l-ai luat?? m-a făcut cu mâna ei omule\n5 stele pt ea. lui îi dau 2 la spirit de observație" },
+  { n:"Shumi", av:"🐢", c:"#b9dcb0", m:"1 recenzie · scrisă în vreo 3 luni", s:5, t:"acum mult timp",
+    x:"stau cu ea de dinainte să apară ăsta. de ceva vreme vine des pe aici un băiat cu păr creț. nu mă salută, nici eu pe el. dar o face să râdă, așa că îl las în pace. deocamdată" },
+  { n:"Pisica de la bunici", av:"🐈", c:"#f2d7a8", m:"locuiește la țară · 2 recenzii", s:5, t:"anul ăsta",
+    x:"stau la bunicii ei, m-au găsit și m-au luat la ei. când vine ea nu mai scap din brațe 😌 și văd cum se uită la mine… vrea și ea o pisică a ei de mult. bobi, eu doar transmit 🐾" },
+  { n:"Diuța-mobilul", av:"🚗", c:"#cfe3f5", m:"Chevrolet Spark · 1 recenzie", s:2, t:"de când și-a luat carnetul",
+    x:"am fost cumpărat pentru ea. de când și-a luat carnetul am mers cu ea la volan de exact zero ori. stau parcat și aștept.\nîntre timp vine bobi, se uită la mine și zice „pe asta o iau eu”. tatăl ei zice nu. ea zice nu.\ndiuța, o tură. una singură. te rog.\n2 stele, nu pt ea, pt că mă ține în parcare" },
+  { n:"Papucii Adidas gri", av:"👟", c:"#d7d7dc", m:"piele întoarsă · 3 recenzii", s:5, t:"în fiecare vacanță",
+    x:"ne-a luat în vacanță și i-am făcut bășici. știu, știu. dar nu luați personal, orice pereche de papuci îi face asta, am întrebat și pe ceilalți. pe noi ne poartă în continuare, respect 🫡" },
+  { n:"Mănușa de schi", av:"🧤", c:"#cfd8f7", m:"1 recenzie", s:5, t:"iarna trecută",
+    x:"4 degete intră perfect. degetul mic ajunge doar până la jumătate și restul stă gol, deci din afară pare că are un deget mic imens 😂 în realitate e cel mai mic deget pe care l-am văzut. bobi râde de fiecare dată, eu îl țin la cald oricum" },
+  { n:"Salata de castraveți", av:"🥒", c:"#cbe9c0", m:"cu tahini, philadelphia, ceapă și avocado", s:5, t:"săptămâna trecută",
+    x:"vreau să lămuresc ceva. EA m-a inventat. ea l-a învățat pe bobi să mă facă. acum el umblă și zice la toată lumea că e rețeta lui. nu e. am dovezi" },
+  { n:"Laptopul de facultate", av:"💻", c:"#dde1e6", m:"Local Guide · 4 recenzii", s:5, t:"în sesiune",
+    x:"m-a luat pentru facultate, să-i randez proiectele de design interior. am randat camere, bucătării, lumini, de toate. ea stătea lângă mine ore întregi, cocoșată, și seara o dureau umerii. bobi îi tot zice să ia pauze și să stea dreaptă. eu îi zic același lucru, doar că prin ventilatoare.\na terminat facultatea, deci a meritat 💻" },
+  { n:"Veev-ul cu piersică", av:"💨", c:"#ffd9bf", m:"prima variantă · 1 recenzie", s:3, t:"din când în când",
+    x:"îmi schimbă capătul cum o apucă, încearcă tot felul de arome și până la urmă tot la piersică se întoarce. uneori mă uită zile întregi, apoi iar mă caută. 3 stele, e complicat între noi.\nbobi zice că ar fi mai bine să renunțe la mine de tot. și sincer… are dreptate" },
+  { n:"Cartofii prăjiți din Palma", av:"🍟", c:"#ffe7a3", m:"Mallorca · 1 recenzie", s:1, t:"acum un an",
+    x:"eram liniștiți lângă burger în camera din palma. și vine bobi cu perna. am zburat toți pe jos 💀 ea s-a supărat pe el, noi am rămas pe covor.\no stea. pentru el. ei îi mulțumim că i-a părut rău de noi" },
 ];
 const BOBI = { n:"Bobi", av:"B", c:"linear-gradient(135deg,#c8323c,#e76f51)", m:`Local Guide · Nivelul 10 · ${fmt(ZILE)} de vizite`, s:5, t:"acum 1 minut", ph:["recenzii/p/b1.webp","recenzii/p/b2.webp","muzeu/sevilla-1-noi.jpg"],
-  x:`Vin aici de ${fmt(ZILE)} de zile și încă n-am găsit nimic mai bun în tot orașul. Nici în alte orașe, și am căutat prin multe, cu ea de mână.\n\n[Aici vine recenzia lui Bobi: ce iubește la ea, ce s-a schimbat la el de când e ea, anul acesta și fraza de final.]\n\nCinci stele, pentru că atât se poate da. Te iubesc, Diuța.` };
+  x:`vin aici de ${fmt(ZILE)} de zile și n-am găsit nimic mai bun. nici în timișoara, nici prin celelalte orașe prin care am fost cu ea de mână.\n\n[Aici vine recenzia lui Bobi: ce iubește la ea, ce s-a schimbat la el de când e ea, anul acesta și fraza de final.]\n\nCinci stele, pentru că atât se poate da. Te iubesc, Diuța.` };
 const QA = [
-  { q:"Acceptă rezervări pe viață?", a:"Da. Am făcut deja una, pe 13 martie 2023, la bordură. Nu o anulez." },
-  { q:"Se poate veni fără programare?", a:"Da, dar e recomandat să aduci o matcha sau o cafea cu mult lapte." },
-  { q:"E pet-friendly?", a:"Foarte. Shumi e rezidentă permanentă, iar o pisică e pe lista de așteptare." },
-  { q:"Merită drumul de la București?", a:"Fiecare kilometru. Și curând nu mai e nevoie de drum." },
+  { q:"Acceptă rezervări pe viață?", a:"da. am făcut una pe 13 martie 2023, la bordură. n-o anulez 😌" },
+  { q:"Se poate veni fără programare?", a:"da, dar dacă vii cu o matcha sau o cafea cu mult lapte intri mai repede 😄" },
+  { q:"E pet-friendly?", a:"foarte. shumi stă aici permanent, iar pisica e pe lista de așteptare" },
+  { q:"Merită drumul de la București?", a:"fiecare kilometru. și în curând nici nu mai e nevoie de drum" },
 ];
 const POP = [ /* ora, înălțime, comentariu */
   [8,14,"Încă doarme. Nu deranjați."],[10,30,"Prima cafea cu mult lapte."],[12,48,"Ora prânzului, ceva vegetarian."],
@@ -59,7 +59,7 @@ function mapSvg(){
   <rect width="400" height="300" fill="url(#r9g)"/>
   <g font-family="system-ui,sans-serif" font-size="9" fill="#5f7d91" font-style="italic"><text x="20" y="163">Bega</text></g>
   <g font-family="system-ui,sans-serif" font-size="8.5" fill="#5a7a55"><text x="20" y="70">Parcul Pădurice</text><text x="270" y="45">Dumbrăvița</text><text x="320" y="250">spre Flonta</text></g>
-  <g font-family="system-ui,sans-serif" font-size="8" fill="#80868b"><text x="160" y="40" transform="rotate(78 160 40)">Strada Răbdării</text><text x="250" y="72" transform="rotate(-4 250 72)">Bulevardul Dorului</text></g>
+  <g font-family="system-ui,sans-serif" font-size="8" fill="#80868b"><text x="160" y="40" transform="rotate(78 160 40)">Strada Uranus</text><text x="250" y="72" transform="rotate(-4 250 72)">Bulevardul Dorului</text></g>
   </svg>`;
 }
 function pinSvg(){
@@ -104,7 +104,7 @@ function build(){
       <button class="r9-act" data-a="call">✆ Sună</button><button class="r9-act" data-a="share">⤴ Distribuie</button></div>
     <div class="r9-tabs"><button class="r9-tab on" data-s="r9Pre">Prezentare</button><button class="r9-tab" data-s="r9Rev">Recenzii</button><button class="r9-tab" data-s="r9Qa">Întrebări</button><button class="r9-tab" data-s="r9Abt">Despre</button></div>
     <div class="r9-sec" id="r9Pre">
-      <div class="r9-row"><span class="ic">📍</span><div>Inima lui Bobi, nr. 1<small>Timișoara, România · și oriunde e el</small></div></div>
+      <div class="r9-row"><span class="ic">📍</span><div>Strada Uranus 9, Timișoara<small>adresa unde stă inima lui Bobi</small></div></div>
       <div class="r9-row" id="r9HrsBtn" style="cursor:pointer"><span class="ic">🕒</span><div style="flex:1"><b style="color:#188038">Deschis</b> · Non-stop ▾
         <div class="r9-hours" id="r9Hrs">${["Luni","Marți","Miercuri","Joi","Vineri"].map(d=>`<div><span>${d}</span><span>Non-stop</span></div>`).join("")}<div><span>Sâmbătă</span><span>Non-stop (după ce se trezește)</span></div><div><span>Duminică</span><span>Non-stop, cu prăjituri</span></div></div></div></div>
       <div class="r9-row"><span class="ic">✆</span><div>Bebeu<small>Răspunde mereu, mai ales la 🐛❤️</small></div></div>
