@@ -238,4 +238,5 @@ function open(){ build(); root.classList.add("show"); show("s20Lobby"); lastPh =
 function leave(){ try { navigator.sendBeacon && fetch(`${ROOM}/on/${ME}.json`, { method:"PUT", body:"0", keepalive:true }); } catch(_){} }
 function close(){ root.classList.remove("show"); [sP, sG, sT].forEach(s=>s && s.close()); sP = sG = sT = null; sTk = ""; clearInterval(beatI); clearInterval(tickI); clearInterval(flushI); clearTimeout(revT); leave(); root.innerHTML = ""; G = null; }
 window.R20_READY = R20_READY; window.openDay20 = open;
+if (Q.get("auto") === "20" && R20_READY) addEventListener("load", ()=>setTimeout(open, 400)); /* doar pentru testare */
 })();
