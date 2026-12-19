@@ -109,3 +109,4 @@
 .s20-hint i,.s20-hint b{display:inline-block;width:.78em;text-align:center;margin:0 .06em}
 .s20-hint i{border-bottom:2px solid rgba(255,255,255,.7);height:1.05em;vertical-align:-.15em;color:transparent}
 .s20-hint u{width:.6em}
+.s20-hint.done b{color:#9df0a8}

@@ -6,29 +6,102 @@ const ME = Q.get("cine") === "b" || Q.get("cine") === "d" ? Q.get("cine") : (loc
 const OT = ME === "b" ? "d" : "b";
 const ROOM = `${DB}/scr/${Q.get("camera") ? "test-" + Q.get("camera").replace(/\W/g,"") : "diuta-bobi-2026-p4w8"}`;
 const NM = { b:"Bobi", d:"Diuța" };
-const R20_READY = Q.has("preview");
+const R20_READY = true;
 const SEC = +Q.get("sec") || 60, TURNS = 10, GAMES = 3;
 const ORDER = ["b","d","d","b","b","d","d","b","b","d"]; /* alternează cine începe în fiecare rundă */
 
 /* 90 de cuvinte: 3 jocuri × 30 (10 desene × 3 variante). Primul nume se afișează, restul sunt variante acceptate. */
 const WORDS = [
- ["Grinch"],["Shrek"],["Dumbo"],["Pisica de Cheshire","cheshire","pisica cheshire"],["Buzz Lightyear","buzz"],["Omul de turtă dulce","gingy","om de turta dulce"],
- ["Mowgli"],["Stitch"],["Titanic"],["Căpitanul Hook","capitanul hook","hook"],["Pumbaa"],["Spărgătorul de nuci","spargatorul de nuci"],
- ["Bambi"],["Știrbul","stirbul","toothless"],["Scooby-Doo","scooby doo","scooby"],["Rudolf","rudolph"],["Ursula"],["Statuia Libertății","statuia libertatii"],
- ["Pinocchio","pinochio"],["Motanul Încălțat","motanul incaltat","puss in boots"],["Nemo"],["Olaf"],["Jafar"],["Aurora boreală","aurora boreala","aurora"],
- ["Winnie the Pooh","winnie","pooh","winnie de plus"],["Măgărușul din Shrek","magarusul","magarul","donkey","magarusul din shrek"],["Ariel","mica sirena","mica sirenă"],["Moș Crăciun","mos craciun","mosul"],["Wall-E","walle","wall e"],["Turnul din Pisa","turnul din pisa","turnul inclinat din pisa","pisa"],
-
- ["Simba"],["Po din Kung Fu Panda","po","kung fu panda","panda"],["Mickey Mouse","mickey"],["Jack Skellington","jack"],["Tigrișor","tigrisor","tigger"],["Vulcan"],
- ["Aladdin","aladin"],["Fulger McQueen","fulger","mcqueen","lightning mcqueen"],["Clopoțica","clopotica","tinker bell","tinkerbell"],["Sanie cu reni","sanie","sania lui mos craciun"],["Sebastian"],["Piramide","piramida","piramidele"],
- ["Timon"],["Regele Julien","julien"],["Geniul din lampă","geniul","genie","duhul din lampa"],["Om de zăpadă","om de zapada","omul de zapada"],["Cruella"],["Dinozaur"],
- ["Lumière","lumiere"],["Pinguinii din Madagascar","pinguinii","pinguini"],["Peter Pan"],["Spiriduș","spiridus","elf"],["Remy din Ratatouille","remy","ratatouille","sobolanul"],["Astronaut"],
- ["Mulan"],["Mike Wazowski","mike","wazowski"],["Bestia","bestia din frumoasa si bestia"],["Turtă dulce","turta dulce","casa din turta dulce"],["Rafiki"],["Extraterestru","extraterestrul","alien","ozn"],
-
- ["Mushu"],["Fiona","printesa fiona"],["Dory"],["Albă ca Zăpada","alba ca zapada"],["Baloo"],["Glob de Crăciun","glob","glob de craciun"],
- ["Scar"],["Sulley"],["Woody"],["Cenușăreasa","cenusareasa","cinderella"],["Casa din Up","up","casa cu baloane"],["Unicorn"],
- ["Lilo"],["Shere Khan","sherekhan"],["Bugs Bunny","bugs"],["Tom și Jerry","tom si jerry","tom and jerry"],["Hercule","hercules"],["Pirat"],
- ["Robin Hood"],["Quasimodo","cocosatul de la notre dame"],["Spongebob","sponge bob"],["Pantera Roz","pantera roz","pink panther"],["Kuzco","imparatul"],["Mumie","mumia"],
- ["Pluto"],["Donald Duck","donald","ratoiul donald"],["Ștrumfii","strumfii","strumf","strumful"],["Garfield"],["Cal de mare","calut de mare","calul de mare"],["Șoseta de Crăciun","soseta de craciun","soseta","ciorap de craciun"]
+ ["Ștrumfii", "strumfii", "strumf", "strumful"],
+ ["Unicorn"],
+ ["Pumbaa"],
+ ["Insulă pustie", "insula pustie", "insula"],
+ ["Motanul Încălțat", "motanul incaltat", "puss in boots"],
+ ["Extraterestru", "extraterestrul", "alien", "ozn"],
+ ["Tom și Jerry", "tom si jerry", "tom and jerry"],
+ ["Statuia Libertății", "statuia libertatii"],
+ ["Mowgli"],
+ ["Parașută", "parasuta"],
+ ["Măgărușul din Shrek", "magarusul", "magarul", "donkey"],
+ ["Clepsidră", "clepsidra"],
+ ["Remy din Ratatouille", "remy", "ratatouille"],
+ ["Magician", "magicianul"],
+ ["Bambi"],
+ ["Avalanșă", "avalansa"],
+ ["Shrek"],
+ ["Labirint"],
+ ["Mickey Mouse", "mickey"],
+ ["Turnul din Pisa", "turnul inclinat din pisa", "pisa"],
+ ["Peter Pan"],
+ ["Titanic"],
+ ["Buzz Lightyear", "buzz"],
+ ["Busolă", "busola", "compas"],
+ ["Pantera Roz", "pink panther"],
+ ["Vâsc", "vasc"],
+ ["Căpitanul Hook", "capitanul hook", "hook"],
+ ["Sanie cu reni", "sanie", "sania lui mos craciun"],
+ ["Mike Wazowski", "mike", "wazowski"],
+ ["Sughiț", "sughit"],
+ ["Pinocchio", "pinochio"],
+ ["Cameleon"],
+ ["Olaf"],
+ ["Dinozaur"],
+ ["Ursula"],
+ ["Selfie"],
+ ["Rudolf", "rudolph"],
+ ["Coșmar", "cosmar"],
+ ["Geniul din lampă", "geniul", "genie", "duhul din lampa"],
+ ["Deșert", "desert"],
+ ["Po din Kung Fu Panda", "po", "kung fu panda", "panda"],
+ ["Vulcan"],
+ ["Fulger McQueen", "fulger", "mcqueen", "lightning mcqueen"],
+ ["Hipnoză", "hipnoza", "hipnotizare"],
+ ["Spongebob", "sponge bob"],
+ ["Gravitație", "gravitatie", "gravitatia"],
+ ["Ariel", "mica sirena"],
+ ["Somnambul", "somnambulism"],
+ ["Wall-E", "walle", "wall e"],
+ ["Șoseta de Crăciun", "soseta de craciun", "soseta", "ciorap"],
+ ["Moș Crăciun", "mos craciun", "mosul"],
+ ["Piramide", "piramida", "piramidele"],
+ ["Pinguinii din Madagascar", "pinguinii", "pinguini"],
+ ["Eclipsă", "eclipsa", "eclipsa de soare"],
+ ["Dumbo"],
+ ["Cal de mare", "calut de mare", "calul de mare"],
+ ["Garfield"],
+ ["Patinoar"],
+ ["Aladdin", "aladin"],
+ ["Iglu"],
+ ["Simba"],
+ ["Felinar"],
+ ["Bestia"],
+ ["Casă din turtă dulce", "casa din turta dulce", "turta dulce"],
+ ["Pisica de Cheshire", "cheshire", "pisica cheshire"],
+ ["Astronaut"],
+ ["Donald Duck", "donald", "ratoiul donald"],
+ ["Hamac"],
+ ["Scooby-Doo", "scooby doo", "scooby"],
+ ["Telescop"],
+ ["Grinch"],
+ ["Sobă", "soba", "semineu"],
+ ["Winnie the Pooh", "winnie", "pooh"],
+ ["Karaoke"],
+ ["Tigrișor", "tigrisor", "tigger"],
+ ["Caracatiță", "caracatita"],
+ ["Știrbul", "stirbul", "toothless"],
+ ["Zodiac", "horoscop", "zodie"],
+ ["Stitch"],
+ ["Cutremur"],
+ ["Nemo"],
+ ["Mumie", "mumia"],
+ ["Cruella"],
+ ["Teleportare", "teleportarea", "teleportat"],
+ ["Omul de turtă dulce", "gingy", "om de turta dulce"],
+ ["Balon cu aer cald", "balon"],
+ ["Clopoțica", "clopotica", "tinker bell", "tinkerbell"],
+ ["Tornadă", "tornada", "tornado"],
+ ["Jack Skellington", "jack"],
+ ["Aurora boreală", "aurora boreala", "aurora"]
 ];
 const COLORS = ["#1f1f24","#7d7f87","#ffffff","#e53935","#fb8c00","#fdd835","#9ccc65","#2e7d32","#00acc1","#64b5f6","#1e40af","#8e44ad","#f48fb1","#795548","#f2c6a0"];
 const SIZES = [5, 12, 26]; /* în miimi din lățimea pânzei */
@@ -177,9 +250,11 @@ async function endTurn(){ /* doar desenatorul închide tura și dă punctele */
   try { await api("game", "PATCH", { ph:"rev", sc, pts:{ g:pg, d:pd } }); } catch(_){} }
 async function nextTurn(){ if (!G || G.ph !== "rev" || ORDER[G.k] !== ME) return; const k = G.k + 1;
   try { await api("game", "PATCH", k >= TURNS ? { ph:"end", w:null, t0:null, ok:null, pts:null } : { k, ph:"pick", w:null, t0:null, ok:null, pts:null }); } catch(_){} }
-function hint(w, el){ const s = [...w], letters = s.map((c,i)=>/[\p{L}\p{N}]/u.test(c) ? i : -1).filter(i=>i >= 0);
-  let h = 0; for (const c of w) h = (h * 31 + c.charCodeAt(0)) >>> 0; const show = new Set(); const n = el > SEC * .75 ? 2 : el > SEC * .5 ? 1 : 0;
-  for (let i=0;i<n && letters.length > 3;i++){ show.add(letters[(h + i * 7) % letters.length]); }
+function hint(w, el, full){ const s = [...w], letters = s.map((c,i)=>/[\p{L}\p{N}]/u.test(c) ? i : -1).filter(i=>i >= 0);
+  let h = 0; for (const c of w) h = (h * 31 + c.charCodeAt(0)) >>> 0; const show = new Set();
+  const step = SEC / 6, cap = Math.max(1, Math.floor(letters.length * .6)), n = full ? letters.length : Math.min(cap, el < step * 1.5 ? 0 : Math.floor((el - step * 1.5) / step) + 1);
+  const order = letters.slice().sort((a,b)=>((a * 7919 + h) % 97) - ((b * 7919 + h) % 97));
+  for (let i=0;i<n && (full || letters.length > 2);i++) show.add(order[i]);
   return s.map((c,i)=>/[\p{L}\p{N}]/u.test(c) ? (show.has(i) ? `<b>${esc(c)}</b>` : "<i>_</i>") : c === " " ? "<u></u>" : esc(c)).join(""); }
 
 function render(){
@@ -199,14 +274,14 @@ function render(){
     $("#s20Word").innerHTML = drawer ? "Alege un cuvânt" : `Desenează ${dn}`;
   } else if (G.ph === "draw"){
     const w = word(G.n, G.k, G.w)[0];
-    $("#s20Word").innerHTML = drawer ? `Desenezi: <b>${esc(w)}</b>` : `<span class="s20-hint">${hint(w, SEC - remain())}</span>`;
+    $("#s20Word").innerHTML = drawer ? `Desenezi: <b>${esc(w)}</b>` : `<span class="s20-hint">${hint(w, SEC - remain(), G.ok > 1)}</span>`;
     if (G.ok && G.ok > 1) h = `<div class="s20-card mini"><div class="s20-ch">${drawer ? gn + " a ghicit! 🎉" : "Ai ghicit! 🎉"}</div></div>`;
   } else if (G.ph === "rev"){
     const w = word(G.n, G.k, G.w)[0], pt = G.pts || { g:0, d:0 };
     h = `<div class="s20-card"><div class="s20-ch">${pt.g ? (drawer ? `${gn} a ghicit!` : "Ai ghicit! 🎉") : "Timpul a expirat ⏰"}</div>
       <p>Era: <b class="s20-big">${esc(w)}</b></p>${pt.g ? `<p class="s20-pts">+${pt.g} ${gn} · +${pt.d} ${dn}</p>` : `<p>Nimeni nu primește puncte de data asta.</p>`}
       <p class="s20-mut">${G.k + 1 >= TURNS ? "Gata! Vedem cine a câștigat…" : `Urmează: desenează ${NM[ORDER[G.k + 1]]}`}</p></div>`;
-    $("#s20Word").innerHTML = "";
+    $("#s20Word").innerHTML = `<span class="s20-hint done">${hint(w, SEC, true)}</span>`;
     if (lastPh !== "rev" && pt.g) confetti(innerWidth/2, innerHeight/2.6, 60);
     clearTimeout(revT); if (drawer) revT = setTimeout(nextTurn, 4500);
   }
@@ -219,7 +294,7 @@ function tick(){ if (!G || !$("#s20Game").classList.contains("on")) return;
   const r = G.ph === "draw" ? remain() : G.ph === "pick" ? SEC : 0, el = $("#s20Tm"), ring = $("#s20Ring");
   el.textContent = Math.ceil(r); ring.style.strokeDashoffset = (1 - r / SEC) * 106.8; root.classList.toggle("late", G.ph === "draw" && r < 10);
   if (G.ph === "draw"){
-    if (ORDER[G.k] !== ME){ const w = word(G.n, G.k, G.w)[0]; const hs = $(".s20-hint"); if (hs && !(G.ok > 1)) hs.innerHTML = hint(w, SEC - r); }
+    if (ORDER[G.k] !== ME){ const w = word(G.n, G.k, G.w)[0]; const hs = $(".s20-hint"); if (hs) hs.innerHTML = hint(w, SEC - r, G.ok > 1); }
     if (ORDER[G.k] === ME && ((G.ok && G.ok > 1) || r <= 0)){ if (!tick.busy){ tick.busy = true; flush(); setTimeout(()=>{ endTurn().finally(()=>{ tick.busy = false; }); }, G.ok > 1 ? 1200 : 300); } }
     if (ORDER[G.k] !== ME && r <= 0 && now() - G.t0 > (SEC + 6) * 1000 && !tick.busy2){ /* desenatorul s-a deconectat: închidem noi tura */
       tick.busy2 = true; const sc = Object.assign({ b:0, d:0 }, G.sc); api("game", "PATCH", { ph:"rev", sc, pts:{ g:0, d:0 } }).finally(()=>{ tick.busy2 = false; }); }
