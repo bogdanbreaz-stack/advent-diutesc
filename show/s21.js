@@ -4,7 +4,7 @@ const Q = new URLSearchParams(location.search);
 const DB = localStorage.getItem("b8db") || "https://advent-diuta-default-rtdb.europe-west1.firebasedatabase.app";
 const ME = Q.get("cine") === "b" || Q.get("cine") === "d" ? Q.get("cine") : (localStorage.getItem("b8me") || "d");
 const ROOM = `${DB}/show/${Q.get("camera") ? "test-" + Q.get("camera").replace(/\W/g,"") : "diuta-bobi-2026"}`;
-const R21_READY = Q.has("preview");
+const R21_READY = true;
 const SEC = +Q.get("sec") || 7;
 const CARDS = [ /* [id, text]: răspunsurile se salvează după id, ca să poată fi înlocuite întrebări fără să se amestece */
  [0,"plângă la un film de animație"],[1,"supraviețuiască mai mult într-o apocalipsă zombi"],[2,"trimită primul mesaj după o ceartă"],
