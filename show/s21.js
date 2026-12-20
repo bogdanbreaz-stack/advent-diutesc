@@ -6,17 +6,13 @@ const ME = Q.get("cine") === "b" || Q.get("cine") === "d" ? Q.get("cine") : (loc
 const ROOM = `${DB}/show/${Q.get("camera") ? "test-" + Q.get("camera").replace(/\W/g,"") : "diuta-bobi-2026"}`;
 const R21_READY = Q.has("preview");
 const SEC = +Q.get("sec") || 7;
-const CARDS = [
- "plângă la un film de animație","supraviețuiască mai mult într-o apocalipsă zombi","trimită primul mesaj după o ceartă",
- "mănânce pe ascuns ultima prăjitură din frigider","fie un vrăjitor mai bun la Hogwarts","se rătăcească prin IKEA",
- "adopte 5 pisici fără să-l întrebe pe celălalt","devină celebru pe TikTok fără să vrea","facă mai multă dramă la Insula Iubirii",
- "deschidă cadourile înainte de Crăciun","doarmă până la prânz în ziua de Crăciun","câștige o întrecere de mâncat sushi",
- "conducă primul Diuța-mobilul","reziste mai mult o zi întreagă fără telefon","uite unde a pus cheile de 3 ori în aceeași zi"];
-const PRIZES = [ /* prag minim de sincronizare, premiu */
- [90, "Ziua Diuței", "Când vine Bobi acasă, o zi întreagă decizi tu tot: ce mâncăm, unde mergem, ce vedem. Bobi zice doar „da”."],
- [75, "Bobi merge la Matchaty", "Te duce la Matchaty, bea o matcha întreagă și nu comentează deloc."],
- [50, "Ucenicul de prăjituri", "Faceți împreună prăjitura ta preferată. Tu ești șefa, Bobi e ucenicul cu șorț."],
- [0, "Premiul de consolare", "Bobi te duce tot la Matchaty… dar cu comentarii 😅"]];
+const CARDS = [ /* [id, text]: răspunsurile se salvează după id, ca să poată fi înlocuite întrebări fără să se amestece */
+ [0,"plângă la un film de animație"],[1,"supraviețuiască mai mult într-o apocalipsă zombi"],[2,"trimită primul mesaj după o ceartă"],
+ [3,"mănânce pe ascuns ultima prăjitură din frigider"],[15,"cânte tare în mașină la semafor, cu geamul deschis"],[5,"se rătăcească prin IKEA"],
+ [6,"adopte 5 pisici fără să-l întrebe pe celălalt"],[7,"devină celebru pe TikTok fără să vrea"],[8,"facă mai multă dramă la Insula Iubirii"],
+ [9,"deschidă cadourile înainte de Crăciun"],[10,"doarmă până la prânz în ziua de Crăciun"],[16,"uite pașaportul acasă înainte de un zbor"],
+ [17,"cadă primul pe gheață la patinoar"],[13,"reziste mai mult o zi întreagă fără telefon"],[14,"uite unde a pus cheile de 3 ori în aceeași zi"]];
+const PRIZE = ["Ieșire la Matchaty ☕", "Bobi te scoate la Matchaty, face cinste și nu comentează absolut nimic despre matcha. Nici măcar o grimasă."];
 const TITLES = [[90,"Suflete pereche 💞"],[75,"Aproape telepați ✨"],[50,"Pe aceeași lungime de undă 📻"],[0,"Mai avem de lucru 😅"]];
 const NM = { b:"Bobi", d:"Diuța" };
 
@@ -62,20 +58,21 @@ async function open(){ root.classList.add("show"); frame(`<div class="t21-load">
   try { [B, D] = await Promise.all([api("b"), api("d")]); } catch(_){ frame(`<div class="t21-load">Nu s-a putut conecta. Verifică internetul și mai încearcă.</div>`); return; }
   if (ME === "b") return bobiIntro();
   if (D && D.done) return results();
-  if (!B || !B.done) return waitBobi();
+  if (!bReady()) return waitBobi();
   intro(); }
 function intro(){
   frame(`<div class="t21-host">🎙️</div><h2 class="t21-h">Bine ai venit în emisiune, ${NM[ME]}!</h2>
     <p class="t21-p">${ME === "d" ? `Bobi a ridicat deja paletele în culise. Acum e rândul tău: la fiecare întrebare ai <b>${SEC} secunde</b> să ridici paleta. Apoi vezi ce a ales el.<br><br><b>MECI</b> înseamnă puncte și aplauze. <b>DISPUTĂ</b>… vezi tu 😏` : ""}</p>
-    <div class="t21-prz"><b>În joc:</b> ${PRIZES.slice(0,3).map(p=>`<span>${p[0]}%+ · ${esc(p[1])}</span>`).join("")}</div>
+    <div class="t21-prz"><b>Premiul emisiunii:</b><span>${esc(PRIZE[0])}</span></div>
     <div class="t21-pads demo">${paddle("b")}${paddle("d")}</div>
     <button class="t21-btn" id="t21Go">Intră în emisiune ✨</button>`);
   $("#t21Go").onclick = ()=>{ ac(); SND.fan(); cheer(); i = firstUnanswered(); setTimeout(card, 900); };
 }
-function firstUnanswered(){ const a = (D && D.a) || {}; let k = 0; while (k < CARDS.length && a[k]) k++; score = (D && D.sc) || 0; return k; }
+function firstUnanswered(){ const a = (D && D.a) || {}; let k = 0; while (k < CARDS.length && a[CARDS[k][0]]) k++; score = (D && D.sc) || 0; return k; }
+function bReady(){ return !!(B && B.done && B.a && CARDS.every(([id])=>B.a[id])); }
 function waitBobi(){
   frame(`<div class="t21-host">🎬</div><h2 class="t21-h">Culisele sunt încă ocupate…</h2><p class="t21-p">Bobi își pregătește paletele pentru emisiune. Imediat ce termină, se aprind reflectoarele și intri tu.</p><div class="t21-dots"><i></i><i></i><i></i></div>`);
-  watch("b/done", v=>{ if (v){ es.close(); api("b").then(b=>{ B = b; intro(); }); } });
+  watch("b", v=>{ B = v; if (bReady()){ es.close(); intro(); } });
 }
 
 /* ---------- jocul Diuței ---------- */
@@ -84,7 +81,7 @@ function card(){
   picked = false; clearInterval(timer); clearTimeout(autoT);
   const mult = streak >= 2 ? 3 : streak === 1 ? 2 : 1;
   frame(`<div class="t21-top"><span>Întrebarea ${i+1}/${CARDS.length}</span><span class="t21-sc">⭐ <b id="t21Sc">${score}</b>${mult > 1 ? ` <em>x${mult}</em>` : ""}</span></div>
-    <div class="t21-card" id="t21Card"><small>Cine e mai probabil să…</small><p>${esc(CARDS[i])}?</p><div class="t21-time"><i id="t21T"></i></div></div>
+    <div class="t21-card" id="t21Card"><small>Cine e mai probabil să…</small><p>${esc(CARDS[i][1])}?</p><div class="t21-time"><i id="t21T"></i></div></div>
     <div class="t21-mid" id="t21Mid"></div>
     <div class="t21-pads" id="t21Pads">${paddle("b")}${paddle("d")}</div>`);
   root.querySelectorAll("#t21Pads .t21-pad").forEach(p=>p.onclick = ()=>pick(p.classList.contains("b") ? "b" : "d"));
@@ -96,7 +93,7 @@ function card(){
 }
 function pick(x){
   if (picked) return; picked = true; clearInterval(timer);
-  const left = Math.max(0, SEC - (performance.now() - tStart) / 1000), bx = B.a && B.a[i], com = B.c && B.c[i];
+  const left = Math.max(0, SEC - (performance.now() - tStart) / 1000), id = CARDS[i][0], bx = B.a && B.a[id], com = B.c && B.c[id];
   const pads = root.querySelectorAll("#t21Pads .t21-pad");
   pads.forEach(p=>{ const me = p.classList.contains(x || "-"); p.classList.toggle("up", me); p.classList.toggle("dim", !me); p.onclick = null; });
   if (x){ SND.pick(); if (navigator.vibrate) navigator.vibrate(15); } else SND.late();
@@ -111,8 +108,8 @@ function pick(x){
       <button class="t21-btn sm" id="t21Next">${i + 1 >= CARDS.length ? "Vezi rezultatul 🏆" : "Următoarea ➜"}</button>`;
     if (ok){ streak++; score += pts; SND.match(); cheer(); confetti(innerWidth/2, innerHeight*.42, 70); } else { streak = 0; SND.miss(); }
     const sc = $("#t21Sc"); if (sc) sc.textContent = score;
-    api(`d/a/${i}`, "PUT", x || "-").catch(()=>{}); api("d/sc", "PUT", score).catch(()=>{});
-    D = D || {}; D.a = D.a || {}; D.a[i] = x || "-";
+    api(`d/a/${id}`, "PUT", x || "-").catch(()=>{}); api("d/sc", "PUT", score).catch(()=>{});
+    D = D || {}; D.a = D.a || {}; D.a[id] = x || "-";
     $("#t21Next").onclick = ()=>{ i++; card(); };
   }, 650);
 }
@@ -121,16 +118,16 @@ async function finish(){
   try { await api("d", "PATCH", { done:{ ".sv":"timestamp" }, sc:score, sync }); } catch(_){}
   D = Object.assign(D || {}, { done:Date.now(), sc:score, sync }); results(true);
 }
-function matches(){ let m = 0; for (let k=0;k<CARDS.length;k++) if (D && D.a && B && B.a && D.a[k] && D.a[k] === B.a[k]) m++; return m; }
+function matches(){ let m = 0; for (const [id] of CARDS) if (D && D.a && B && B.a && D.a[id] && D.a[id] === B.a[id]) m++; return m; }
 
 /* ---------- rezultat (pentru amândoi) ---------- */
 function results(fresh){
-  const m = matches(), sync = Math.round(m / CARDS.length * 100), t = TITLES.find(x=>sync >= x[0])[1], pr = PRIZES.find(x=>sync >= x[0]);
+  const m = matches(), sync = Math.round(m / CARDS.length * 100), t = TITLES.find(x=>sync >= x[0])[1], pr = [0, PRIZE[0], PRIZE[1]];
   frame(`<div class="t21-res"><div class="t21-eye">Rezultatul emisiunii</div>
     <div class="t21-ring" style="--p:${sync}"><b id="t21Pc">0%</b><small>sincronizare</small></div>
     <h2 class="t21-h">${t}</h2><p class="t21-p">${m} din ${CARDS.length} meciuri · ⭐ ${D.sc || 0} puncte</p>
     <div class="t21-win"><small>${ME === "d" ? "Ai câștigat" : "Diuța a câștigat"}</small><b>🎁 ${esc(pr[1])}</b><p>${esc(pr[2])}</p></div>
-    <div class="t21-list">${CARDS.map((c,k)=>{ const a = D.a && D.a[k], b = B && B.a && B.a[k], ok = a && a === b;
+    <div class="t21-list">${CARDS.map(([id,c])=>{ const a = D.a && D.a[id], b = B && B.a && B.a[id], ok = a && a === b;
       return `<div class="${ok ? "ok" : ""}"><span>${esc(c)}</span><em><i class="d">${a === "-" || !a ? "–" : NM[a]}</i><i class="b">${b ? NM[b] : "–"}</i></em></div>`; }).join("")}
       <div class="t21-leg"><i class="d">Diuța</i><i class="b">Bobi</i></div></div>
     <button class="t21-btn sm" id="t21Done">Închide</button></div>`);
@@ -141,26 +138,26 @@ function results(fresh){
 
 /* ---------- Bobi joacă primul (fără cronometru, cu comentarii opționale) ---------- */
 function bobiIntro(){
-  if (B && B.done){ if (D && D.done) return results();
-    frame(`<div class="t21-host">✅</div><h2 class="t21-h">Paletele tale sunt gata!</h2><p class="t21-p">Ai răspuns la toate. Când joacă Diuța, aici vezi rezultatul vostru.</p>${D && D.a ? `<p class="t21-p">Diuța e la întrebarea ${Object.keys(D.a).length}/${CARDS.length}…</p>` : ""}
+  if (bReady()){ if (D && D.done) return results();
+    frame(`<div class="t21-host">✅</div><h2 class="t21-h">Paletele tale sunt gata!</h2><p class="t21-p">Ai răspuns la toate. Când joacă Diuța, aici vezi rezultatul vostru.</p>${D && D.a ? `<p class="t21-p">Diuța a răspuns la ${CARDS.filter(([id])=>D.a[id]).length}/${CARDS.length} întrebări…</p>` : ""}
       <button class="t21-btn sm" id="t21Redo">Schimbă răspunsurile</button>`);
     $("#t21Redo").onclick = ()=>{ i = 0; bobiCard(); }; return; }
   frame(`<div class="t21-host">🎙️</div><h2 class="t21-h">Culisele, Bobi</h2><p class="t21-p">Tu joci primul. Ridică paleta la fiecare întrebare, cum crezi tu sincer. Dacă vrei, scrie și un comentariu scurt: Diuța îl vede după ce își ridică paleta.</p>
     <button class="t21-btn" id="t21Go">Încep ✨</button>`);
-  $("#t21Go").onclick = ()=>{ ac(); i = 0; while (B && B.a && B.a[i]) i++; if (i >= CARDS.length) i = 0; bobiCard(); };
+  $("#t21Go").onclick = ()=>{ ac(); i = 0; while (B && B.a && i < CARDS.length && B.a[CARDS[i][0]]) i++; if (i >= CARDS.length) i = 0; bobiCard(); };
 }
 function bobiCard(){
   if (i >= CARDS.length){ api("b/done", "PUT", { ".sv":"timestamp" }).then(()=>{ B.done = 1; SND.fan(); bobiIntro(); }).catch(()=>toast("Nu s-a putut salva. Mai încearcă.")); return; }
-  B = B || {}; B.a = B.a || {}; B.c = B.c || {}; const cur = B.a[i];
+  B = B || {}; B.a = B.a || {}; B.c = B.c || {}; const id = CARDS[i][0], cur = B.a[id];
   frame(`<div class="t21-top"><span>Culise · ${i+1}/${CARDS.length}</span></div>
-    <div class="t21-card"><small>Cine e mai probabil să…</small><p>${esc(CARDS[i])}?</p></div>
-    <div class="t21-mid"><input class="t21-in" id="t21Com" maxlength="120" placeholder="Comentariu pentru Diuța (opțional)" value="${esc(B.c[i] || "")}"></div>
+    <div class="t21-card"><small>Cine e mai probabil să…</small><p>${esc(CARDS[i][1])}?</p></div>
+    <div class="t21-mid"><input class="t21-in" id="t21Com" maxlength="120" placeholder="Comentariu pentru Diuța (opțional)" value="${esc(B.c[id] || "")}"></div>
     <div class="t21-pads" id="t21Pads">${paddle("b", cur === "b" ? "up" : "")}${paddle("d", cur === "d" ? "up" : "")}</div>
     <div class="t21-nav">${i ? `<button class="t21-btn sm ghost" id="t21Prev">⟵ Înapoi</button>` : ""}<button class="t21-btn sm" id="t21Nx" ${cur ? "" : "disabled"}>${i + 1 >= CARDS.length ? "Gata ✓" : "Următoarea ➜"}</button></div>`);
-  root.querySelectorAll("#t21Pads .t21-pad").forEach(p=>p.onclick = ()=>{ const x = p.classList.contains("b") ? "b" : "d"; B.a[i] = x; SND.pick();
+  root.querySelectorAll("#t21Pads .t21-pad").forEach(p=>p.onclick = ()=>{ const x = p.classList.contains("b") ? "b" : "d"; B.a[id] = x; SND.pick();
     root.querySelectorAll("#t21Pads .t21-pad").forEach(q=>q.classList.toggle("up", q === p)); $("#t21Nx").disabled = false; });
-  $("#t21Nx").onclick = async ()=>{ const c = $("#t21Com").value.trim(); B.c[i] = c;
-    try { await api(`b/a/${i}`, "PUT", B.a[i]); await api(`b/c/${i}`, "PUT", c || null); } catch(_){ toast("Nu s-a putut salva. Verifică internetul."); return; } i++; bobiCard(); };
+  $("#t21Nx").onclick = async ()=>{ const c = $("#t21Com").value.trim(); B.c[id] = c;
+    try { await api(`b/a/${id}`, "PUT", B.a[id]); await api(`b/c/${id}`, "PUT", c || null); } catch(_){ toast("Nu s-a putut salva. Verifică internetul."); return; } i++; bobiCard(); };
   const pv = $("#t21Prev"); if (pv) pv.onclick = ()=>{ i--; bobiCard(); };
 }
 
