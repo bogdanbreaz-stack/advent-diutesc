@@ -1950,6 +1950,7 @@ footer span{color:var(--red)}
 </style>
 <link rel="stylesheet" href="recenzii/r19.css">
 <link rel="stylesheet" href="desen/w20.css">
+<link rel="stylesheet" href="show/s21.css">
 </head>
 <body>
 <canvas id="snow"></canvas>
@@ -3175,6 +3176,7 @@ function openLetter(d, type){
   if (d === 9){ openCase(); return; }
   if (d === 16){ if (typeof D16_READY!=="undefined" && D16_READY) openDay16(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 16"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea. 🤍"; m.classList.add("show"); } return; }
   if (d === 17){ if (typeof D18_READY!=="undefined" && D18_READY) openDay18(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 17"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea. 🤍"; m.classList.add("show"); } return; }
+  if (d === 21){ if (window.R21_READY) openDay21(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 21"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea."; m.classList.add("show"); } return; }
   if (d === 20){ if (window.R20_READY) openDay20(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 20"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea."; m.classList.add("show"); } return; }
   if (d === 19){ if (window.R9_READY) openDay19(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 19"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea."; m.classList.add("show"); } return; }
   if (d === 18){ if (typeof G8_READY!=="undefined" && G8_READY) openGlob(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 18"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea. 🤍"; m.classList.add("show"); } return; }
@@ -6709,5 +6711,6 @@ loop();
 </script>
 <script src="recenzii/r19.js"></script>
 <script src="desen/w20.js"></script>
+<script src="show/s21.js"></script>
 </body>
 </html>
