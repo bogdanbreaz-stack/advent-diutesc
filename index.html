@@ -1952,6 +1952,7 @@ footer span{color:var(--red)}
 <link rel="stylesheet" href="desen/w20.css">
 <link rel="stylesheet" href="show/s21.css">
 <link rel="stylesheet" href="drum/d22.css">
+<link rel="stylesheet" href="agenti/a23.css">
 </head>
 <body>
 <canvas id="snow"></canvas>
@@ -3177,6 +3178,7 @@ function openLetter(d, type){
   if (d === 9){ openCase(); return; }
   if (d === 16){ if (typeof D16_READY!=="undefined" && D16_READY) openDay16(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 16"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea. 🤍"; m.classList.add("show"); } return; }
   if (d === 17){ if (typeof D18_READY!=="undefined" && D18_READY) openDay18(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 17"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea. 🤍"; m.classList.add("show"); } return; }
+  if (d === 23){ if (window.R23_READY) openDay23(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 23"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea."; m.classList.add("show"); } return; }
   if (d === 22){ if (window.R22_READY) openDay22(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 22"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea."; m.classList.add("show"); } return; }
   if (d === 21){ if (window.R21_READY) openDay21(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 21"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea."; m.classList.add("show"); } return; }
   if (d === 20){ if (window.R20_READY) openDay20(); else { const m = document.getElementById("soonModal"); m.querySelector("h2").textContent = "Se pregătește ceva… ✨"; m.querySelector(".w-eyebrow").textContent = "ziua 20"; m.querySelector(".w-sub").innerHTML = "Cadoul de azi încă primește ultimele retușuri.<br><br><b>Revino puțin mai târziu.</b> Merită așteptarea."; m.classList.add("show"); } return; }
@@ -6715,5 +6717,6 @@ loop();
 <script src="desen/w20.js"></script>
 <script src="show/s21.js"></script>
 <script src="drum/d22.js?v=3"></script>
+<script src="agenti/a23.js"></script>
 </body>
 </html>
