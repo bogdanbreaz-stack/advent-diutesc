@@ -1,6 +1,6 @@
 /* ziua 22: „Drumul spre tine” (film; textele și contorul sunt sincronizate cu video.currentTime) */
 (function(){
-const READY = false; /* true = live */
+const READY = true; /* true = live */
 const Q = new URLSearchParams(location.search);
 const MESAJ = "bucureștiul are milioane de lumini, dar niciuna nu e mai strălucitoare ca dobița ta!!\nte iubesc, bebeuleee ❤️";
 const CAP = [[1.8,5.3,"pe Pământ sunt vreo 8 miliarde de oameni"],[5.9,9.6,"eu mă grăbeam spre unul singur"],[12.6,16,"hai că nu-i așa departe"],[26.6,30,"gata, aproape am ajuns"],[49.3,52.4,"maimuța de la ușă zice bună"]];
