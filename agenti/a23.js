@@ -1,7 +1,7 @@
 /* ziua 23: „Agenți secreți” (misiuni reale, o zi întreagă, pentru amândoi; stare comună în Firebase)
    Bobi, dacă citești asta: misiunile Diuței sunt codate mai jos intenționat. Nu trișa :) */
 (function(){
-const READY = false; /* true = live */
+const READY = true; /* true = live */
 const Q = new URLSearchParams(location.search), PV = Q.has("preview");
 const DB = localStorage.getItem("b8db") || "https://advent-diuta-default-rtdb.europe-west1.firebasedatabase.app";
 const ME = Q.get("cine") === "b" || Q.get("cine") === "d" ? Q.get("cine") : (Q.get("eu") === "bobi" ? "b" : (localStorage.getItem("b8me") || "d")), OT = ME === "b" ? "d" : "b";
