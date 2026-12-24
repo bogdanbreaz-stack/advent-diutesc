@@ -210,7 +210,11 @@ function devOn(){ const r = $(".a24-dev input"), b = $('[data-v="play"]'); r.oni
   $('[data-v="more"]').onclick = ()=>{ const [d, off] = sheet(`<h3>Doar în preview</h3><p>Ea nu vede bara de sus și nici butoanele de aici. Ce faci aici nu intră în ziua adevărată.</p><button class="p" data-e="land">Arată-mi aterizarea, cum o vede ea</button><button class="g" data-e="sw">${ME === "b" ? "Vezi partea ei" : "Vezi partea ta (panoul)"}</button><button class="g" data-e="rs">Ia-o de la capăt</button>`); d.querySelectorAll("[data-e]").forEach(q=>q.onclick = ()=>{ const k = q.dataset.e; off(); if (k === "land"){ landing = false; land(); } else if (k === "sw"){ const u = new URL(location.href); u.searchParams.set("cine", ME === "b" ? "d" : "b"); location.href = u; } else { L = { in:1 }; save(); landing = false; $$(".a24-ld").forEach(x=>x.remove()); api("", "DELETE").catch(()=>{}); sim = H(13); paint(); center(false); toast("Gata, ziua e din nou la 13:00."); } }); }; }
 
 window.R24_READY = READY || PV;
-window.openDay24 = open;
+/* deschidere sigură: dacă lipsește stilul (memorie veche a telefonului) îl reîncarcă; în preview erorile se văd și se notează */
+const diag = (k, x)=>{ if (PV) fetch(`${DB}/ajun/diag.json`, { method:"POST", body:JSON.stringify({ k, x:String(x || "").slice(0,600), ua:navigator.userAgent, w:innerWidth, t:TS }) }).catch(()=>{}); };
+const css = ()=>{ if (getComputedStyle(el).position !== "fixed"){ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = U + "s24.css?r=" + Date.now(); document.head.appendChild(l); el.style.cssText = "position:fixed;top:0;left:0;right:0;bottom:0;z-index:63;background:#101d40"; l.onload = ()=>{ el.style.cssText = ""; paint(); center(false); }; diag("css"); } };
+window.openDay24 = ()=>{ try { open(); css(); const b = el.getBoundingClientRect(); diag("ok", [b.top, b.width, b.height, getComputedStyle(el).display].join(" ")); } catch(e){ diag("err", e && (e.message + " | " + e.stack)); if (PV) alert("Eroare ziua 24: " + (e && e.message)); } };
+if (PV){ addEventListener("error", e=>diag("onerror", e.message + " " + e.filename + ":" + e.lineno)); diag("load"); if (Q.get("zi") === "24") setTimeout(()=>window.openDay24(), 500); }
 if (window.R24_READY && L.in && T() < H(24 + 48)) connect(); /* aterizarea se vede și dacă e pe pagina calendarului */
 let hid = 0;
 document.addEventListener("visibilitychange", ()=>{ if (document.hidden){ hid = Date.now(); return; } if (es && (es.readyState === 2 || Date.now() - hid > 20000)){ es.close(); es = null; connect(); } });
