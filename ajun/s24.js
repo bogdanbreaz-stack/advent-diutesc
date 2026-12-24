@@ -1,6 +1,6 @@
 /* ziua 24: „Urmărește sania” (o hartă vie, o zi întreagă; stare comună în Firebase) */
 (function(){
-const READY = false; /* true = live */
+const READY = true; /* true = live */
 const Q = new URLSearchParams(location.search), PV = Q.has("preview"), V = "?v=1", U = "ajun/";
 const DB = localStorage.getItem("b8db") || "https://advent-diuta-default-rtdb.europe-west1.firebasedatabase.app";
 const ME = Q.get("cine") === "b" || Q.get("cine") === "d" ? Q.get("cine") : (Q.get("eu") === "bobi" ? "b" : (localStorage.getItem("b8me") || "d"));
@@ -214,7 +214,8 @@ window.R24_READY = READY || PV;
 const diag = (k, x)=>{ if (PV) fetch(`${DB}/ajun/diag.json`, { method:"POST", body:JSON.stringify({ k, x:String(x || "").slice(0,600), ua:navigator.userAgent, w:innerWidth, t:TS }) }).catch(()=>{}); };
 const css = ()=>{ if (getComputedStyle(el).position !== "fixed"){ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = U + "s24.css?r=" + Date.now(); document.head.appendChild(l); el.style.cssText = "position:fixed;top:0;left:0;right:0;bottom:0;z-index:63;background:#101d40"; l.onload = ()=>{ el.style.cssText = ""; paint(); center(false); }; diag("css"); } };
 window.openDay24 = ()=>{ try { open(); css(); const b = el.getBoundingClientRect(); diag("ok", [b.top, b.width, b.height, getComputedStyle(el).display].join(" ")); } catch(e){ diag("err", e && (e.message + " | " + e.stack)); if (PV) alert("Eroare ziua 24: " + (e && e.message)); } };
-if (PV){ addEventListener("error", e=>diag("onerror", e.message + " " + e.filename + ":" + e.lineno)); diag("load"); if (Q.get("zi") === "24") setTimeout(()=>window.openDay24(), 500); }
+if (PV){ addEventListener("error", e=>diag("onerror", e.message + " " + e.filename + ":" + e.lineno)); diag("load"); }
+if (window.R24_READY && Q.get("zi") === "24" && T() >= H(0)) setTimeout(()=>window.openDay24(), 500);
 if (window.R24_READY && L.in && T() < H(24 + 48)) connect(); /* aterizarea se vede și dacă e pe pagina calendarului */
 let hid = 0;
 document.addEventListener("visibilitychange", ()=>{ if (document.hidden){ hid = Date.now(); return; } if (es && (es.readyState === 2 || Date.now() - hid > 20000)){ es.close(); es = null; connect(); } });
