@@ -1,6 +1,6 @@
 /* ziua 25: cadoul care nu vrea să fie deschis (urmărire prin zilele adevărate ale calendarului) */
 (function(){
-const READY = false; /* true = live */
+const READY = true; /* true = live */
 const Q = new URLSearchParams(location.search), PV = Q.has("preview"), V = "?v=1", U = "cursa/", RM = matchMedia("(prefers-reduced-motion:reduce)").matches;
 /* mesajul lui Bobi */
 const MSG = ["Gata, Diuța, nu mai avem cutii.",
@@ -131,11 +131,8 @@ const GEN = [["În rolul principal","Diuța"],["În rolul celui care a tot aște
 function generic(st){ const my = tok; const g = document.createElement("div"); g.className = "f25-gen"; g.innerHTML = `<div class="f25-ro"><h2>Advent Diutesc</h2><p class="f25-su">un film în 25 de zile</p>${GEN.map(([a,b])=>`<dl><dt>${a}</dt><dd>${b}</dd></dl>`).join("")}<p class="f25-su">Niciun ren nu a fost trezit<br>în timpul filmărilor.</p><p class="f25-su">Orice asemănare cu persoane reale<br>e exact ce am vrut.</p></div><div class="f25-fi">Va urma.</div><button class="f25-x" aria-label="Închide genericul">✕</button>`; st.appendChild(g); const ro = $(".f25-ro", g); hush(); song(2); const DU = 46000; const H = g.clientHeight, h = ro.offsetHeight; let end = false; const an = ro.animate([{ transform:`translateY(${H}px)` }, { transform:`translateY(${-h - 40}px)` }], { duration:DU, easing:"linear", fill:"both" }); if (PV){ const v = +Q.get("gen"); if (v) an.playbackRate = v; }
   an.onfinish = ()=>{ if (end) return; g.classList.add("end"); chime(); }; $(".f25-x", g).onclick = ()=>{ end = true; an.cancel(); hush(); g.remove(); }; }
 
-/* ---------- preview ---------- */
-function dev(){ init(); const b = document.createElement("div"); b.className = "f25-dev"; b.innerHTML = `<button data-k="0">Început</button>${STEP.map((d,i)=>`<button data-k="${i}" data-d="${d}">${d}</button>`).join("")}<button data-k="6">Final</button><button data-k="7">Mesaj</button><button data-k="x">▾</button>`; document.body.appendChild(b); b.onclick = e=>{ const t = e.target, k = t.dataset.k; if (!k) return; ac(); if (k === "x"){ b.classList.toggle("min"); return; } busy = false; pause(); undark(); L = {}; if (t.dataset.d){ L.s = +k; keep(); mode(true); tok++; enter(+t.dataset.d); } else if (k === "0"){ keep(); start(); } else if (k === "6"){ L.s = 6; keep(); tok++; final(); } else { L = { s:6, done:1 }; keep(); finalView(); } }; }
 window.R25_READY = READY || PV;
 window.openDay25 = ()=>{ start(); };
-if (PV && now() >= unlockAt(25)) dev();
 if (window.R25_READY && Q.get("zi") === "25" && now() >= unlockAt(25)) setTimeout(start, 2600);
 window.f25 = { get L(){ return L; }, get busy(){ return busy; } };
 })();

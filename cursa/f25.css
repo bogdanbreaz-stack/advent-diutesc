@@ -81,7 +81,6 @@ svg.f25-fr{cursor:pointer;overflow:hidden}
 .f25-gen .f25-ro{position:absolute;left:18px;right:18px;top:0;text-align:center;will-change:transform}.f25-gen h2{font:700 2.5rem/1.1 "Mountains of Christmas","Fraunces",cursive;color:#ffd99a}
 .f25-gen .f25-su{color:#b9c6e6;font-style:italic;margin:10px 0 52px;line-height:1.5}.f25-gen dl{margin-bottom:34px}.f25-gen dt{color:#9fb0d8;font-size:.98rem}.f25-gen dd{font-size:1.32rem;font-weight:600;line-height:1.3;text-wrap:balance}.f25-gen dl+.f25-su{margin-top:60px}
 .f25-gen .f25-fi{position:absolute;inset:0;display:grid;place-items:center;font:700 3rem/1 "Caveat",cursive;color:#ffd99a;opacity:0;transition:opacity 2s .6s;pointer-events:none}.f25-gen.end .f25-fi{opacity:1}
-.f25-dev{position:fixed;left:0;right:0;top:0;z-index:99;display:flex;gap:4px;padding:5px;background:#17244c;overflow-x:auto}.f25-dev button{flex:none;min-height:34px;padding:0 10px;border:0;border-radius:7px;background:#2c3f78;color:#fff;font:600 13px Fraunces,serif}.f25-dev.min{right:auto}.f25-dev.min button:not(:last-child){display:none}
 @media (prefers-reduced-motion:reduce){.f25-st *,.f25 *{animation-duration:.01s!important}.f25-gen .f25-ro{animation-duration:46s!important}}
 /* capacul mare deschis nu mai lărgește pagina pe telefon */
 .gift.big.opened .lid{transform:translate(4%,-62%) rotate(9deg)}
